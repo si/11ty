@@ -16,7 +16,7 @@ Use the most recent weeknotes post (e.g. `posts/weeknotes/2026-41.md`) as the te
 - **Spotify** - Google Drive sheets named `Spotify - Week <ISO week> <year>` (columns: time, track, artist, id, url, isrc, duration, tempo). A week can span two sheets. Note any gaps in the log rather than treating them as quiet listening.
 - **Movies** - Si's Letterboxd feed: https://letterboxd.com/si/rss. Use it as the reference point for films watched in the week (title, watched date, rating, review text). If it can't be fetched from the session, say so in the PR and leave a `TODO(Si)`.
 - **TV** - Netflix and BBC iPlayer exports when Si provides them, otherwise ask.
-- **Side projects** - recent commits and merged PRs in `petals-team/app`, `petals-team/marketingsite`, `si/hf` and any other repo attached to the session (for example `si/okr-habits`). For PETALS, link the published blog posts and content updates on https://usepetals.com, and say when app changes went to production.
+- **Side projects** - recent commits and merged PRs in `petals-team/app`, `petals-team/marketingsite`, `si/hf`, `si/rams` and any other repo attached to the session (for example `si/okr-habits`). For PETALS, link the published blog posts and content updates on https://usepetals.com, and say when app changes went to production.
 - **House Finesse** - this week's episode post in `si/hf` (`src/posts/<year>/`) and any site changes. Don't call out contrasts with other residents in the copy.
 
 ## Components
