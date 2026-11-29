@@ -2544,3 +2544,9 @@ header:has(~ main .micro-post) {
   display: block;
   color: #666;
 }
+
+/* Lists in article content: tighter, balanced indent (same space either side) */
+article > ul:not([class]),
+article > ol:not([class]) {
+  padding-inline: 1.25em;
+}

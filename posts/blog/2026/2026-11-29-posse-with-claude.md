@@ -1,5 +1,5 @@
 ---
-title: "Write once, publish everywhere, from a Claude chat"
+title: "POSSE with Claude"
 date: 2026-11-29
 description: "I type a thought into a Claude chat and it lands on my own site, then goes out to my favourite social channels. Here's the POSSE flow, why it works from my phone, and how you could copy it."
 categories:
@@ -41,7 +41,7 @@ Here's the finished post on my site:
 
 </figure>
 
-And the same thought on Bluesky, split into a thread because of the 300 character limit, with the screenshot on the first post:
+And the same thought [on Bluesky](https://bsky.app/profile/sijobling.com/post/3n3hwvrqhmo2b), split into a thread because of the 300 character limit, with the screenshot on the first post:
 
 <figure>
 
