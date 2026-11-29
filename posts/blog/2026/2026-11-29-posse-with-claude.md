@@ -24,7 +24,7 @@ A chat window removes most of that friction. The real blocker for me was always 
 
 ## What actually happens
 
-1. I tell Claude it's micro post time and paste the thought. Last time it was a rant about the Podcast Hall of Fame not having a podcast.
+1. I tell Claude it's micro post time and paste the thought, which ends up in the [micro section](https://sijobling.com/micro/) of my site. Last time it was [a rant about the Podcast Hall of Fame not having a podcast](https://sijobling.com/micro/2026-11-29-1912/).
 2. Claude turns it into a short post for my site, using my words as written, with a title, timestamp and permanent link.
 3. If I want a screenshot, it grabs one from the live website and writes the alt text.
 4. It publishes to my site and gives me the link.
@@ -37,7 +37,7 @@ Here's the finished post on my site:
 
 <figure>
 
-![The micro post live on sijobling.com, with the text, inline links and the Podcast Hall of Fame screenshot.](/img/assets/2026/11/posse-micro-post-on-site.png)
+[![The micro post live on sijobling.com, with the text, inline links and the Podcast Hall of Fame screenshot.](/img/assets/2026/11/posse-micro-post-on-site.png)](https://sijobling.com/micro/2026-11-29-1912/)
 
 </figure>
 
