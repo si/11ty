@@ -5,14 +5,14 @@ description: Use when asked to assemble or draft a new WeekNotes post for sijobl
 
 # WeekNotes draft
 
-Assemble a first-pass `posts/weeknotes/<year>-<week>.md` covering the 7 days up to and including today. Open it as a **draft** pull request against `main`. Never merge it, mark it ready, or post it anywhere else - Si edits it line by line.
+Assemble a first-pass `posts/weeknotes/<year>-<week>.md` covering the Monday-to-Sunday ISO week that has just ended. The routine runs just after midnight on Sunday night (early Monday, UK time), after Si's Sunday-evening side project work, so "this week" means the Monday to Sunday before the run date, not the 7 days up to the run date. Name the file after that week's ISO number and date the post on its Sunday. If the skill is run by hand mid-week, cover the 7 days up to and including today instead. Open it as a **draft** pull request against `main`. Never merge it, mark it ready, or post it anywhere else - Si edits it line by line.
 
 Use the most recent weeknotes post (e.g. `posts/weeknotes/2026-41.md`) as the template for tone, front matter and section order: intro line, the main topic of the week first, HF, PETALS, Habits, Entertainment, "How this is made".
 
 ## Sources
 
 - **Strava** - the "Strava log" Google Sheet, sheet `Data from IFTTT` (columns: created, type, name, distance m, elapsed time, seconds). Compare this week with the previous 7 days. Show walking, running, swimming, total time and total distance as stat cards. If Google Drive isn't connected, skip the section and say so in the PR description.
-- **Habits** - `_data/habits/*.json`. Always give week-on-week change, not just the current figure. Check the last entry date for each habit; if the log is behind, say so and flag it for Si rather than guessing.
+- **Habits** - `_data/habits/*.json` on the latest `main` (`git fetch origin main` first: a separate scheduled job on Si's Mac Mini processes habit screenshots into these files and pushes them, ideally before this routine runs). Always give week-on-week change, not just the current figure. Check the last entry date for each habit against the week's Sunday; if a log is behind, it usually means the Mac Mini job hasn't run yet, so say so and flag it for Si rather than guessing.
 - **Spotify** - Google Drive sheets named `Spotify - Week <ISO week> <year>` (columns: time, track, artist, id, url, isrc, duration, tempo). A week can span two sheets. Note any gaps in the log rather than treating them as quiet listening.
 - **Movies** - Si's Letterboxd feed: https://letterboxd.com/si/rss. Use it as the reference point for films watched in the week (title, watched date, rating, review text). If it can't be fetched from the session, say so in the PR and leave a `TODO(Si)`.
 - **TV** - Netflix and BBC iPlayer exports when Si provides them, otherwise ask.
