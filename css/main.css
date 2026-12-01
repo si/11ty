@@ -1632,8 +1632,18 @@ a {
 }
 .category-weeknotes { background: #b8b8b8; color: #111; }
 
+/* Override the global section { width: 900px } so weeknote sections
+   never push the page wider than the viewport on small screens. */
 .wn-section {
+  width: auto;
+  max-width: 100%;
   margin-bottom: 2.5rem;
+}
+
+.wn-section img,
+.wn-section video,
+.wn-section iframe {
+  max-width: 100%;
 }
 
 .wn-section > h2 {
