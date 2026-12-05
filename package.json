@@ -70,6 +70,8 @@
     "postcss": "^8.5.34",
     "terser": "^5.51.4",
     "cross-spawn": "^7.0.6",
-    "image-size": "^2.3.0"
+    "image-size": "^2.3.0",
+    "minimatch": "^11.0.10",
+    "glob": "^15.0.0"
   }
 }
