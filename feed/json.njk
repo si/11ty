@@ -33,6 +33,9 @@ eleventyExcludeFromCollections: true
       {%- endif %}
       "content_html": {% if post.templateContent %}{{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) | dump | safe }}{% else %}""{% endif %},
       "date_published": "{{ post.date | dateToRfc3339 }}",
+      {%- if post.data.updated %}
+      "date_modified": "{{ post | lastUpdated | dateToRfc3339 }}",
+      {%- endif %}
       "tags": {{ post.data.tags | feedTags | dump | safe }}
     }
     {%- if not loop.last -%}

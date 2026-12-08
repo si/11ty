@@ -209,6 +209,7 @@ tags:
 - `date` - Publication date (YYYY-MM-DD format)
 - `tags` - Array of tags for categorization
 - `description` - Optional meta description
+- `updated` - Optional ISO datetime; set it after a meaningful change to a published post (not typo fixes). Feeds use it for Atom `<updated>` and JSON Feed `date_modified`
 - `layout` - Template to use (defaults set in `.11tydata.js`)
 
 ---

@@ -9,7 +9,7 @@ eleventyExcludeFromCollections: true
 	{% set absoluteUrl %}{{ metadata.microfeed.path | url | absoluteUrl(metadata.url) }}{% endset %}
 	<link href="{{ absoluteUrl }}" rel="self" type="application/atom+xml"/>
 	<link href="{{ '/micro/' | url | absoluteUrl(metadata.url) }}" rel="alternate" type="text/html"/>
-	<updated>{{ collections.microPosts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+	<updated>{{ collections.microPosts | newestUpdated | dateToRfc3339 }}</updated>
 	<id>{{ '/micro/' | url | absoluteUrl(metadata.url) }}</id>
 	<icon>{{ '/img/favicon/favicon-192x192.png' | url | absoluteUrl(metadata.url) }}</icon>
 	<author>
@@ -22,7 +22,7 @@ eleventyExcludeFromCollections: true
 		<title>{{ post.data.title }}</title>
 		<link href="{{ absolutePostUrl }}"/>
 		<published>{{ post.date | dateToRfc3339 }}</published>
-		<updated>{{ post.date | dateToRfc3339 }}</updated>
+		<updated>{{ post | lastUpdated | dateToRfc3339 }}</updated>
 		<id>{{ absolutePostUrl }}</id>
 		{%- for tag in post.data.tags | feedTags %}
 		<category term="{{ tag }}"/>
