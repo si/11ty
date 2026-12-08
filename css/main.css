@@ -1667,6 +1667,33 @@ a {
   }
 }
 
+/* {% carousel %} shortcode: one scrolling strip of images at a shared height.
+   The vw term stops a landscape image being wider than a phone screen. */
+.figure-carousel {
+  --carousel-height: min(20rem, 55vw);
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.5em 0;
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.figure-carousel .figure-row__item {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  scroll-snap-align: start;
+}
+
+.figure-carousel .figure-row__item img {
+  width: auto;
+  max-width: none;
+  height: var(--carousel-height);
+  content-visibility: visible;
+}
+
 /* {% statCard %} / {% statCards %} shortcodes: quick metric cards for
    dropping habit and fitness week-on-week numbers into post content. */
 .stat-cards {

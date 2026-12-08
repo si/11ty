@@ -295,6 +295,10 @@ Use for two or more images that belong together (e.g. phone screenshots, before/
 - Prefer this over stacked `<figure>` blocks whenever a post has a pair or set of screenshots.
 - Source: `/_11ty/figure-row.js`, styles under `.figure-row` in `/css/main.css`.
 
+### Carousel (horizontally scrolling images)
+
+`{% carousel "Label" %}` wrapping `{% rowFigure %}` calls renders one swipeable strip at a shared height (`min(20rem, 55vw)`, set by `--carousel-height`). Use it for three or more images of mixed shapes. No blank lines inside the block. Source: `/_11ty/figure-row.js`, styles under `.figure-carousel` in `/css/main.css`.
+
 ### Stat cards
 
 `{% statCards %}` wrapping `{% statCard "emoji", "Label", "Value", "up|down|flat", "delta text" %}` renders a grid of metric cards (used in weeknotes). Source: `/_11ty/stat-cards.js`.

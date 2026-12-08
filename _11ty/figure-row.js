@@ -11,6 +11,12 @@
  *   {% rowFigure "/img/assets/2026/10/one.png", "Alt text", "Optional caption" %}
  *   {% rowFigure "/img/assets/2026/10/two.png", "Alt text", "Optional caption" %}
  *   {% endfigureRow %}
+ *
+ * "Carousel": the same {% rowFigure %} items in a single horizontally
+ * scrolling strip at a fixed height, for sets of images with mixed shapes:
+ *   {% carousel "Label for screen readers" %}
+ *   {% rowFigure "/img/assets/2026/10/one.jpg", "Alt text" %}
+ *   {% endcarousel %}
  */
 
 const escapeHtml = (value = "") =>
@@ -36,6 +42,11 @@ const figureRow = (content) => `<div class="figure-row">
 ${content.trim()}
 </div>`;
 
+// Focusable so keyboard users can scroll it with the arrow keys.
+const carousel = (content, label = "Image gallery") => `<div class="figure-carousel" role="region" aria-label="${escapeHtml(label)}" tabindex="0">
+${content.trim()}
+</div>`;
+
 module.exports = {
   initArguments: {},
   configFunction: (eleventyConfig) => {
@@ -46,5 +57,9 @@ module.exports = {
     eleventyConfig.addPairedShortcode("figureRow", figureRow);
     eleventyConfig.addPairedNunjucksShortcode("figureRow", figureRow);
     eleventyConfig.addPairedLiquidShortcode("figureRow", figureRow);
+
+    eleventyConfig.addPairedShortcode("carousel", carousel);
+    eleventyConfig.addPairedNunjucksShortcode("carousel", carousel);
+    eleventyConfig.addPairedLiquidShortcode("carousel", carousel);
   },
 };
