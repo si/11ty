@@ -32,6 +32,6 @@ describe("countdown posts", () => {
     assert.ok(bare.includes('title: "Day 25… \\"quoted\\""'));
     assert.ok(bare.includes("description: \"Day 25 of my countdown to leaving Rightmove on 18 December 2026.\""));
     const full = buildPost(episode, { duration: "PT1M", description: "Hi there.\n\n#Scrum", transcript: "[0:01] yo" });
-    assert.ok(full.includes('  - "Scrum"') && full.includes("durationSeconds: 60") && full.includes("<summary>Transcript</summary>"));
+    assert.ok(full.includes('  - "scrum"') && full.includes("durationSeconds: 60") && full.includes("<summary>Transcript</summary>"));
   });
 });

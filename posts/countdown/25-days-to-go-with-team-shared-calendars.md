@@ -6,10 +6,10 @@ image: "https://i.ytimg.com/vi/CdFL3M4W9o8/maxresdefault.jpg"
 imageAlt: "Thumbnail for \"25 days to go… with team shared calendars\""
 tags:
   - "countdown"
-  - "EngineeringManagement"
-  - "Scrum"
-  - "AgileTeams"
-  - "TeamMeetings"
+  - "engineeringmanagement"
+  - "scrum"
+  - "agileteams"
+  - "teammeetings"
 youtubeId: "CdFL3M4W9o8"
 daysToGo: 25
 durationSeconds: 328

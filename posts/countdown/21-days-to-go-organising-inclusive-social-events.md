@@ -6,9 +6,9 @@ image: "https://i.ytimg.com/vi/wRKJFhauBws/maxresdefault.jpg"
 imageAlt: "Thumbnail for \"21 days to go… organising inclusive social events\""
 tags:
   - "countdown"
-  - "Leadership"
-  - "InclusiveWorkplace"
-  - "EngineeringManagement"
+  - "leadership"
+  - "inclusiveworkplace"
+  - "engineeringmanagement"
 youtubeId: "wRKJFhauBws"
 daysToGo: 21
 durationSeconds: 388

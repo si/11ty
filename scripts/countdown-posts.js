@@ -110,7 +110,12 @@ function summary(episode, bodyText) {
 
 function buildPost(episode, details = {}) {
   const { body, hashtags } = convertDescription(details.description, episode.url);
-  const tags = ["countdown", ...hashtags.filter((tag) => !IGNORED_HASHTAGS.has(tag.toLowerCase()))];
+  // Lower case, like every other tag on the site: "Leadership" and "leadership"
+  // both publish /tags/leadership/, and Eleventy fails the build on the clash.
+  const tags = [
+    "countdown",
+    ...hashtags.map((tag) => tag.toLowerCase()).filter((tag) => !IGNORED_HASHTAGS.has(tag)),
+  ];
   const seconds = isoSeconds(details.duration);
 
   const front = [
