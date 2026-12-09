@@ -2577,3 +2577,43 @@ article > ul:not([class]),
 article > ol:not([class]) {
   padding-inline: 1.25em;
 }
+
+/* Countdown episode posts: a full-width video replaces the cover image, and
+   previous/next links sit under the article. */
+.episode-video {
+  /* The header is a centred flex column, so pin to its start edge before
+     breaking out to the full viewport width. */
+  align-self: flex-start;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: #000;
+}
+
+.episode-video .countdown-player {
+  width: 100%;
+  max-width: calc(75vh * 16 / 9);
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+.episode-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5em 1.5em;
+  margin: 2em 0;
+}
+
+.episode-nav__prev,
+.episode-nav__next {
+  flex: 1 1 14em;
+}
+
+.episode-nav__next {
+  text-align: right;
+}
+
+.episode-transcript summary {
+  cursor: pointer;
+  font-weight: 700;
+}

@@ -1,0 +1,52 @@
+{% extends "layouts/post.njk" %}
+
+{#- Countdown episode: the usual post layout, but the cover image is replaced by
+    a full-width video. It is a facade (thumbnail first, iframe on click, see
+    js/countdown.js) so no YouTube code loads until it is played. #}
+{% block coverImage %}
+{% set watchUrl = "https://www.youtube.com/watch?v=" + youtubeId %}
+<div class="episode-video">
+  <div class="countdown-player">
+    <a class="countdown-facade" href="{{ watchUrl }}" data-embed="https://www.youtube-nocookie.com/embed/{{ youtubeId }}" data-title="{{ title }}">
+      <img src="{{ image }}" alt="" width="1280" height="720" decoding="async" fetchpriority="high">
+      <span class="countdown-facade__play" aria-hidden="true">▶</span>
+      <span class="countdown-facade__label">Play: {{ title }}</span>
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+{% block extraArticleHeader %}
+<aside>
+  {% if durationSeconds %}~{{ ((durationSeconds / 60) + 0.5) | round }} min watch {% endif %}
+  <time datetime="{{ page.date | htmlDateString }}">{{ page.date | longPublishedDate }}</time>
+</aside>
+{% endblock %}
+
+{% block article %}
+{{ super() }}
+
+{% set previousEpisode = collections.countdown | getPreviousCollectionItem(page) %}
+{% set nextEpisode = collections.countdown | getNextCollectionItem(page) %}
+<nav class="episode-nav" aria-label="Countdown episodes">
+  {% if previousEpisode %}<a class="episode-nav__prev" rel="prev" href="{{ previousEpisode.url | url }}">&larr; {{ previousEpisode.data.title }}</a>{% endif %}
+  <a class="episode-nav__all" href="{{ '/countdown/' | url }}">All episodes</a>
+  {% if nextEpisode %}<a class="episode-nav__next" rel="next" href="{{ nextEpisode.url | url }}">{{ nextEpisode.data.title }} &rarr;</a>{% endif %}
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": {{ title | dump | safe }},
+  "description": {{ description | dump | safe }},
+  "thumbnailUrl": {{ image | dump | safe }},
+  "uploadDate": "{{ page.date | htmlDateString }}",
+  {% if durationSeconds %}"duration": "PT{{ durationSeconds }}S",{% endif %}
+  "embedUrl": "https://www.youtube-nocookie.com/embed/{{ youtubeId }}",
+  "contentUrl": "https://www.youtube.com/watch?v={{ youtubeId }}"
+}
+</script>
+
+<script defer src="{{ '/js/countdown.js' | addHash }}"></script>
+{% endblock %}

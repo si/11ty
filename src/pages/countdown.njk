@@ -23,13 +23,13 @@ date: 2026-10-13
     <span class="countdown-facade__label">Play: {{ countdown.latest.title }}</span>
   </a>
 </div>
-<p><strong>{{ countdown.latest.title }}</strong></p>
+<p><strong><a href="{{ ('/countdown/' + countdown.latest.slug + '/') | url }}">{{ countdown.latest.title }}</a></strong></p>
 
 <h2>All episodes</h2>
 <ol class="countdown-list">
   {% for video in countdown.list %}
   <li class="countdown-list__item" id="days-{{ video.daysToGo }}">
-    <h3 class="countdown-list__title">{{ video.title }}</h3>
+    <h3 class="countdown-list__title"><a href="{{ ('/countdown/' + video.slug + '/') | url }}">{{ video.title }}</a></h3>
     <p class="countdown-list__meta"><time datetime="{{ video.recorded }}">Recorded {{ video.recorded | readableIsoDate }}</time></p>
     <div class="countdown-player">
       <a class="countdown-facade" href="{{ video.url }}" data-embed="{{ video.embedUrl }}" data-title="{{ video.title }}">
