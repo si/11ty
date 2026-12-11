@@ -5,7 +5,8 @@
  *
  *   - Episodes and slugs come from _data/countdownVideos.json.
  *   - YouTube show notes, duration and transcript come from
- *     scripts/countdown-details.json (keyed by youtubeId; every field optional).
+ *     scripts/countdown-details.json (keyed by youtubeId; every field optional),
+ *     filled in from YouTube by scripts/countdown-fetch-details.js.
  *   - Existing posts are left alone so hand edits survive; pass --update to
  *     rebuild them from the data instead.
  *
