@@ -369,11 +369,13 @@ module.exports = async function (eleventyConfig) {
     });
   });
   // Feeds skip the reading log so moving the Goodreads posts to /reading/
-  // doesn't re-announce 100+ old books to subscribers under new URLs.
+  // doesn't re-announce 100+ old books to subscribers under new URLs. They also
+  // skip the countdown episodes, which would otherwise fill the 50-item cap
+  // with a back catalogue of videos.
   eleventyConfig.addCollection("feedPosts", function (collectionApi) {
     return collectionApi.getFilteredByTag("posts").filter((post) => {
       const inputPath = post.inputPath || "";
-      return !/^[.\\/]*posts[\\/]reading[\\/]/.test(inputPath);
+      return !/^[.\\/]*posts[\\/](reading|countdown)[\\/]/.test(inputPath);
     });
   });
   eleventyConfig.addCollection("readingPosts", function (collectionApi) {

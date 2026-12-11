@@ -6,6 +6,8 @@
  *   - Only videos titled like "66 days to go..." are kept.
  *   - Merged by youtubeId: new episodes are added, and titles (plus the
  *     daysToGo parsed from them) are refreshed if renamed on YouTube.
+ *   - Each episode gets a permanent `slug` (days to go plus topic) the first
+ *     time it is seen; it is the URL of its post at /countdown/<slug>/.
  *   - Existing entries are never deleted; the file stays sorted by daysToGo,
  *     highest first. YouTube publish dates are ignored on purpose.
  *
@@ -29,6 +31,20 @@ const TITLE_PATTERN = /(\d+)\s+days?\s+to\s+go/i;
 function parseDaysToGo(title) {
   const match = TITLE_PATTERN.exec(title || "");
   return match ? Number(match[1]) : null;
+}
+
+// Stable URL slug from the title at the moment an episode is first seen, e.g.
+// "66 days to go… to use the right delivery model" ->
+// "66-days-to-go-to-use-the-right-delivery-model". It is stored in the data file
+// and never regenerated, so renaming a video on YouTube cannot break its URL.
+function slugify(title) {
+  return String(title || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/['\u2019]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 function decodeXml(text) {
@@ -59,12 +75,15 @@ function parseFeed(xml) {
 function toEpisode({ youtubeId, title }) {
   const daysToGo = parseDaysToGo(title);
   if (daysToGo === null) return null;
-  return { daysToGo, title, youtubeId, url: `https://www.youtube.com/watch?v=${youtubeId}` };
+  return { daysToGo, slug: slugify(title), title, youtubeId, url: `https://www.youtube.com/watch?v=${youtubeId}` };
 }
 
 // Returns a new, sorted array; never mutates or drops `existing`.
 function mergeEpisodes(existing, feedEntries) {
-  const byId = new Map(existing.map((episode) => [episode.youtubeId, { ...episode }]));
+  // Entries from before slugs existed get one now; an existing slug is kept.
+  const byId = new Map(
+    existing.map((episode) => [episode.youtubeId, { ...episode, slug: episode.slug || slugify(episode.title) }])
+  );
 
   for (const feedEntry of feedEntries) {
     const incoming = toEpisode(feedEntry);
@@ -74,6 +93,9 @@ function mergeEpisodes(existing, feedEntries) {
       current.title = incoming.title;
       current.daysToGo = incoming.daysToGo;
     } else {
+      // A repeated title (say, a re-upload) would otherwise share a post URL.
+      const taken = [...byId.values()].some((episode) => episode.slug === incoming.slug);
+      if (taken) incoming.slug = `${incoming.slug}-${slugify(incoming.youtubeId)}`;
       byId.set(incoming.youtubeId, incoming);
     }
   }
@@ -86,7 +108,7 @@ function mergeEpisodes(existing, feedEntries) {
 function serialize(episodes) {
   const lines = episodes.map(
     (e) =>
-      `  { "daysToGo": ${e.daysToGo}, "title": ${JSON.stringify(e.title)}, "youtubeId": ${JSON.stringify(e.youtubeId)}, "url": ${JSON.stringify(e.url)} }`
+      `  { "daysToGo": ${e.daysToGo}, "slug": ${JSON.stringify(e.slug)}, "title": ${JSON.stringify(e.title)}, "youtubeId": ${JSON.stringify(e.youtubeId)}, "url": ${JSON.stringify(e.url)} }`
   );
   return `[\n${lines.join(",\n")}\n]\n`;
 }
@@ -122,4 +144,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseDaysToGo, parseFeed, toEpisode, mergeEpisodes, serialize };
+module.exports = { slugify, parseDaysToGo, parseFeed, toEpisode, mergeEpisodes, serialize };

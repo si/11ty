@@ -27,11 +27,16 @@ jobs:
       - name: Fetch channel feed and merge
         run: node scripts/countdown-sync.js
 
+      # New episodes get a post at /countdown/<slug>/. Existing posts are
+      # never overwritten, so hand edits on main survive every sync.
+      - name: Create posts for new episodes
+        run: node scripts/countdown-posts.js
+
       - name: Open or update pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- _data/countdownVideos.json; then
+          if [ -z "$(git status --porcelain -- _data/countdownVideos.json posts/countdown)" ]; then
             echo "No changes, nothing to do."
             exit 0
           fi
@@ -42,14 +47,14 @@ jobs:
           # The branch is rebuilt from main on every run (the script re-derives
           # the full result), so overwriting it is safe and keeps one PR open.
           git checkout -B "$BRANCH"
-          git add _data/countdownVideos.json
+          git add _data/countdownVideos.json posts/countdown
           git commit -m "chore: sync countdown videos"
           git push --force origin "$BRANCH"
 
           if [ -z "$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')" ]; then
             gh pr create --base main --head "$BRANCH" \
               --title "Countdown: sync new episodes" \
-              --body "Automated update of \`_data/countdownVideos.json\` from the YouTube channel feed. Merge to publish on /countdown/."
+              --body "Automated update of \`_data/countdownVideos.json\` from the YouTube channel feed, plus a post in \`posts/countdown/\` for each new episode. Merge to publish on /countdown/."
           else
             echo "Existing PR updated by the force-push."
           fi
