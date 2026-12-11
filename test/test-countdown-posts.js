@@ -1,5 +1,5 @@
 const assert = require("assert").strict;
-const { convertDescription, convertTranscript, buildPost, isoSeconds } = require("../scripts/countdown-posts.js");
+const { convertDescription, convertTranscript, buildPost, isoSeconds, assertUniqueSlugs } = require("../scripts/countdown-posts.js");
 
 const URL = "https://www.youtube.com/watch?v=abc";
 const episode = { daysToGo: 25, title: 'Day 25… "quoted"', youtubeId: "abc", url: URL, recorded: "2026-11-23" };
@@ -15,6 +15,24 @@ describe("countdown posts", () => {
     const { body } = convertDescription("CHAPTERS\n\n00:20 Intro\n01:26 Next", URL);
     assert.ok(body.includes(`- [00:20](${URL}&t=20s) Intro`));
     assert.ok(body.includes(`- [01:26](${URL}&t=86s) Next`));
+  });
+
+  it("links bare chapter lists with no CHAPTERS heading, but not a lone title line", () => {
+    const { body } = convertDescription("Intro.\n\n0:22 One\n1:41 Two", URL);
+    assert.ok(body.includes("## Chapters") && body.includes(`- [1:41](${URL}&t=101s) Two`));
+    assert.equal(convertDescription("00:00 Just the title", URL).body, "00:00 Just the title");
+  });
+
+  it("does not repeat a tag that is also a hashtag", () => {
+    const post = buildPost(episode, { description: "Hi.\n\n#Countdown #AI #ai" });
+    assert.equal((post.match(/  - "countdown"/g) || []).length, 1);
+    assert.equal((post.match(/  - "ai"/g) || []).length, 1);
+  });
+
+  it("uses the always-available thumbnail unless told otherwise, and rejects duplicate slugs", () => {
+    assert.ok(buildPost(episode).includes('image: "https://i.ytimg.com/vi/abc/hqdefault.jpg"'));
+    assert.ok(buildPost(episode, {}, { image: "x.jpg" }).includes('image: "x.jpg"'));
+    assert.throws(() => assertUniqueSlugs([{ slug: "a", youtubeId: "1" }, { slug: "a", youtubeId: "2" }]), /Duplicate slug "a"/);
   });
 
   it("makes unmarked lists after a colon into bullets", () => {

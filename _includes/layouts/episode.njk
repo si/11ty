@@ -18,7 +18,7 @@
 
 {% block extraArticleHeader %}
 <aside>
-  {% if durationSeconds %}~{{ ((durationSeconds / 60) + 0.5) | round }} min watch {% endif %}
+  {% if durationSeconds %}{% set watchMinutes = (durationSeconds / 60) | round %}~{{ watchMinutes if watchMinutes > 0 else 1 }} min watch {% endif %}
   <time datetime="{{ page.date | htmlDateString }}">{{ page.date | longPublishedDate }}</time>
 </aside>
 {% endblock %}

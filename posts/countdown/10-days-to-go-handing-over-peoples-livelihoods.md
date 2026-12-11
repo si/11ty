@@ -10,7 +10,6 @@ tags:
   - "leadership"
   - "linemanagement"
   - "careerchange"
-  - "countdown"
 youtubeId: "m9uzWSOxauM"
 daysToGo: 10
 durationSeconds: 284
@@ -26,12 +25,14 @@ Don't forget the people behind the work. We're working with people's lives, not 
 
 How have you handled a line management handover, on either side? Let me know in the comments.
 
-0:22 Awkward handover conversations
-0:54 Leaving at the end of the year
-1:41 How much to hand over
-2:22 Where handovers go wrong
-3:04 Seeing people open up straight away
-3:54 Don't forget the people behind the work
-4:26 Wrapping up
+## Chapters
+
+- [0:22](https://www.youtube.com/watch?v=m9uzWSOxauM&t=22s) Awkward handover conversations
+- [0:54](https://www.youtube.com/watch?v=m9uzWSOxauM&t=54s) Leaving at the end of the year
+- [1:41](https://www.youtube.com/watch?v=m9uzWSOxauM&t=101s) How much to hand over
+- [2:22](https://www.youtube.com/watch?v=m9uzWSOxauM&t=142s) Where handovers go wrong
+- [3:04](https://www.youtube.com/watch?v=m9uzWSOxauM&t=184s) Seeing people open up straight away
+- [3:54](https://www.youtube.com/watch?v=m9uzWSOxauM&t=234s) Don't forget the people behind the work
+- [4:26](https://www.youtube.com/watch?v=m9uzWSOxauM&t=266s) Wrapping up
 
 Back tomorrow with 9 days to go. Single figures!

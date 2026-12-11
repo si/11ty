@@ -110,4 +110,10 @@ describe("countdown sync", () => {
       assert.equal(new Set(slugs).size, slugs.length);
     });
   });
+
+  it("gives a repeated title its own slug", () => {
+    const existing = [episode(5, "5 days to go… wrapping up", "aaa")];
+    const merged = mergeEpisodes(existing, [{ youtubeId: "B_b", title: "5 days to go… wrapping up" }]);
+    assert.deepEqual(merged.map((e) => e.slug), ["5-days-to-go-wrapping-up", "5-days-to-go-wrapping-up-b-b"]);
+  });
 });

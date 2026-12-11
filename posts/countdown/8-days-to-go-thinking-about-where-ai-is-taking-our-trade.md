@@ -11,7 +11,6 @@ tags:
   - "techcareers"
   - "specdrivendevelopment"
   - "apprenticeships"
-  - "countdown"
 youtubeId: "JfD9ikZaFXI"
 daysToGo: 8
 durationSeconds: 360

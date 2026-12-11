@@ -93,6 +93,9 @@ function mergeEpisodes(existing, feedEntries) {
       current.title = incoming.title;
       current.daysToGo = incoming.daysToGo;
     } else {
+      // A repeated title (say, a re-upload) would otherwise share a post URL.
+      const taken = [...byId.values()].some((episode) => episode.slug === incoming.slug);
+      if (taken) incoming.slug = `${incoming.slug}-${slugify(incoming.youtubeId)}`;
       byId.set(incoming.youtubeId, incoming);
     }
   }

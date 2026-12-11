@@ -10,7 +10,6 @@ tags:
   - "leadership"
   - "psychologicalsafety"
   - "techleadership"
-  - "countdown"
 youtubeId: "II7SEyF2cWY"
 daysToGo: 15
 durationSeconds: 276
@@ -28,12 +27,14 @@ With a more senior role coming up, where I'll be managing managers, I'm thinking
 
 In this one:
 
-- 00:14 Comparing notes on the Managing Engineers podcast
-- 00:52 Why you need a safe space to be honest
-- 01:37 Retros, rants and finding improvements
-- 02:11 Making sure people can open up in a new role
-- 02:49 Skip-level one-to-ones and building connections
-- 03:48 A clean canvas to get it right
-- 04:12 Wrapping up
+## Chapters
+
+- [00:14](https://www.youtube.com/watch?v=II7SEyF2cWY&t=14s) Comparing notes on the Managing Engineers podcast
+- [00:52](https://www.youtube.com/watch?v=II7SEyF2cWY&t=52s) Why you need a safe space to be honest
+- [01:37](https://www.youtube.com/watch?v=II7SEyF2cWY&t=97s) Retros, rants and finding improvements
+- [02:11](https://www.youtube.com/watch?v=II7SEyF2cWY&t=131s) Making sure people can open up in a new role
+- [02:49](https://www.youtube.com/watch?v=II7SEyF2cWY&t=169s) Skip-level one-to-ones and building connections
+- [03:48](https://www.youtube.com/watch?v=II7SEyF2cWY&t=228s) A clean canvas to get it right
+- [04:12](https://www.youtube.com/watch?v=II7SEyF2cWY&t=252s) Wrapping up
 
 Back tomorrow with 14 days to go. Two weeks!

@@ -15,16 +15,18 @@ Day 29 of the countdown. This one’s about logs, alerts and notifications: wher
 
 Topics covered:
 
-- 00:03 Where the series has got to
-- 00:18 Why traces, logs and telemetry matter
-- 01:00 Who looks after the data, and what I’m taking on
-- 01:31 Where data should live, and how much to keep
-- 02:08 Inbox noise and sending everything “just in case”
-- 02:50 Using an LLM with logs and a knowledge base
-- 03:13 Alerts, thresholds and whether we’ve stopped reading them
-- 04:06 Sharing data in the right place for the right audience
-- 04:39 What a useful daily check looks like
-- 05:30 Wrap-up
+## Chapters
+
+- [00:03](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=3s) Where the series has got to
+- [00:18](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=18s) Why traces, logs and telemetry matter
+- [01:00](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=60s) Who looks after the data, and what I’m taking on
+- [01:31](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=91s) Where data should live, and how much to keep
+- [02:08](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=128s) Inbox noise and sending everything “just in case”
+- [02:50](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=170s) Using an LLM with logs and a knowledge base
+- [03:13](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=193s) Alerts, thresholds and whether we’ve stopped reading them
+- [04:06](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=246s) Sharing data in the right place for the right audience
+- [04:39](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=279s) What a useful daily check looks like
+- [05:30](https://www.youtube.com/watch?v=9Zf47FDFp_Y&t=330s) Wrap-up
 
 Follow the series for a new day every day until my last day at Rightmove on 18 December.
 

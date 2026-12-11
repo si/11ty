@@ -6,7 +6,6 @@ image: "https://i.ytimg.com/vi/rZEvezWtCxk/maxresdefault.jpg"
 imageAlt: "Thumbnail for \"18 days to go… turning performance reviews into a retro\""
 tags:
   - "countdown"
-  - "countdown"
   - "engineeringmanagement"
   - "performancereviews"
   - "feedback"

@@ -9,7 +9,6 @@ tags:
   - "engineeringleadership"
   - "leadership"
   - "careerchange"
-  - "countdown"
 youtubeId: "GYr23y1QIxA"
 daysToGo: 11
 durationSeconds: 283
@@ -23,9 +22,11 @@ A short, focused call to look at the problem, ask the silly questions, agree act
 
 How do you stay close to the detail as an engineering leader? Let me know in the comments.
 
-0:00 11 days to go
-0:37 Losing touch with the detail
-1:47 Balancing the detail in a head of role
-2:49 Avoiding micromanager mode
-3:21 Short calls, clear actions
-4:29 Letting AI do the note-taking
+## Chapters
+
+- [0:00](https://www.youtube.com/watch?v=GYr23y1QIxA&t=0s) 11 days to go
+- [0:37](https://www.youtube.com/watch?v=GYr23y1QIxA&t=37s) Losing touch with the detail
+- [1:47](https://www.youtube.com/watch?v=GYr23y1QIxA&t=107s) Balancing the detail in a head of role
+- [2:49](https://www.youtube.com/watch?v=GYr23y1QIxA&t=169s) Avoiding micromanager mode
+- [3:21](https://www.youtube.com/watch?v=GYr23y1QIxA&t=201s) Short calls, clear actions
+- [4:29](https://www.youtube.com/watch?v=GYr23y1QIxA&t=269s) Letting AI do the note-taking

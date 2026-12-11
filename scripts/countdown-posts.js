@@ -70,6 +70,9 @@ function convertDescription(text, url) {
     } else if (/^chapters\n/i.test(block)) {
       const lines = block.split("\n").slice(1);
       out.push("## Chapters", lines.map((l) => chapterLine(l, url)).join("\n"));
+    } else if (isChapterList(block)) {
+      // Timestamps with no "CHAPTERS" heading above them.
+      out.push("## Chapters", block.split("\n").map((l) => chapterLine(l, url)).join("\n"));
     } else if (/:$/.test(previous) && block.includes("\n")) {
       out.push(block.split("\n").map((line) => `- ${line.trim()}`).join("\n"));
     } else {
@@ -81,8 +84,17 @@ function convertDescription(text, url) {
   return { body: out.join("\n\n"), hashtags };
 }
 
+const CHAPTER_LINE = /^\s*((?:\d+:)?\d{1,2}:\d{2})\s+(.+?)\s*$/;
+
+// Two or more lines, every one "m:ss Title". A lone "00:00 Title" line is
+// just the video's title, so it stays as text.
+function isChapterList(block) {
+  const lines = block.split("\n");
+  return lines.length > 1 && lines.every((line) => CHAPTER_LINE.test(line));
+}
+
 function chapterLine(line, url) {
-  const m = /^\s*((?:\d+:)?\d{1,2}:\d{2})\s+(.+?)\s*$/.exec(line);
+  const m = CHAPTER_LINE.exec(line);
   return m ? `- ${link(url, m[1])} ${m[2]}` : `- ${line.trim()}`;
 }
 
@@ -106,16 +118,52 @@ function summary(episode, bodyText) {
     const sentence = cut.lastIndexOf(". ");
     return sentence > 60 ? cut.slice(0, sentence + 1) : `${cut.replace(/\s+\S*$/, "")}…`;
   }
-  return `Day ${episode.daysToGo} of my countdown to leaving Rightmove on 18 December 2026.`;
+  const lastDay = new Date(`${require("../_data/countdown.js")().lastDay}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return `Day ${episode.daysToGo} of my countdown to leaving Rightmove on ${lastDay}.`;
 }
 
-function buildPost(episode, details = {}) {
+// YouTube only makes the 1280x720 maxresdefault for some uploads (and not
+// straight away); hqdefault always exists. Without a checked image, use it.
+function thumbnailUrl(youtubeId, size = "hqdefault") {
+  return `https://i.ytimg.com/vi/${youtubeId}/${size}.jpg`;
+}
+
+// maxresdefault if YouTube has made it, else hqdefault. A missing one is a
+// 404 (with a grey placeholder body), so a HEAD request is enough.
+async function bestThumbnail(youtubeId) {
+  try {
+    const res = await fetch(thumbnailUrl(youtubeId, "maxresdefault"), { method: "HEAD" });
+    if (res.ok) return thumbnailUrl(youtubeId, "maxresdefault");
+  } catch (error) {
+    // Offline: fall back to the image that always exists.
+  }
+  return thumbnailUrl(youtubeId);
+}
+
+// Two episodes with the same title would share one post file, so one of them
+// would silently never get a page.
+function assertUniqueSlugs(list) {
+  const seen = new Map();
+  for (const episode of list) {
+    if (seen.has(episode.slug)) {
+      throw new Error(`Duplicate slug "${episode.slug}" (${seen.get(episode.slug)} and ${episode.youtubeId}); give one a different slug in _data/countdownVideos.json`);
+    }
+    seen.set(episode.slug, episode.youtubeId);
+  }
+}
+
+function buildPost(episode, details = {}, { image = thumbnailUrl(episode.youtubeId) } = {}) {
   const { body, hashtags } = convertDescription(details.description, episode.url);
   // Lower case, like every other tag on the site: "Leadership" and "leadership"
   // both publish /tags/leadership/, and Eleventy fails the build on the clash.
+  // A Set, as descriptions often end with #Countdown too.
   const tags = [
-    "countdown",
-    ...hashtags.map((tag) => tag.toLowerCase()).filter((tag) => !IGNORED_HASHTAGS.has(tag)),
+    ...new Set(["countdown", ...hashtags.map((tag) => tag.toLowerCase()).filter((tag) => !IGNORED_HASHTAGS.has(tag))]),
   ];
   const seconds = isoSeconds(details.duration);
 
@@ -124,7 +172,7 @@ function buildPost(episode, details = {}) {
     `title: ${yaml(episode.title)}`,
     `date: ${episode.recorded}`,
     `description: ${yaml(summary(episode, body))}`,
-    `image: ${yaml(`https://i.ytimg.com/vi/${episode.youtubeId}/maxresdefault.jpg`)}`,
+    `image: ${yaml(image)}`,
     `imageAlt: ${yaml(`Thumbnail for "${episode.title}"`)}`,
     "tags:",
     ...tags.map((tag) => `  - ${yaml(tag)}`),
@@ -150,13 +198,14 @@ function buildPost(episode, details = {}) {
   return parts.join("\n");
 }
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   const update = args.includes("--update");
   const dryRun = args.includes("--dry-run");
 
   const { list } = require("../_data/countdown.js")();
   const details = fs.existsSync(DETAILS_FILE) ? JSON.parse(fs.readFileSync(DETAILS_FILE, "utf8")) : {};
+  assertUniqueSlugs(list);
   fs.mkdirSync(POSTS_DIR, { recursive: true });
 
   let created = 0;
@@ -165,7 +214,8 @@ function main() {
     const file = path.join(POSTS_DIR, `${episode.slug}.md`);
     const exists = fs.existsSync(file);
     if (exists && !update) continue;
-    const next = buildPost(episode, details[episode.youtubeId]);
+    const image = await bestThumbnail(episode.youtubeId);
+    const next = buildPost(episode, details[episode.youtubeId], { image });
     if (exists && fs.readFileSync(file, "utf8") === next) continue;
     if (!dryRun) fs.writeFileSync(file, next);
     exists ? updated++ : created++;
@@ -173,6 +223,11 @@ function main() {
   console.log(`${dryRun ? "Would create" : "Created"} ${created}, ${dryRun ? "would update" : "updated"} ${updated}`);
 }
 
-if (require.main === module) main();
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+  });
+}
 
-module.exports = { convertDescription, convertTranscript, buildPost, isoSeconds };
+module.exports = { convertDescription, convertTranscript, buildPost, isoSeconds, assertUniqueSlugs };
