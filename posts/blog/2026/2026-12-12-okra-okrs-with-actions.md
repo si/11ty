@@ -10,11 +10,12 @@ tags:
   - "habits"
   - "ai"
   - "health"
+  - "music"
 ---
 
 **I've been prototyping something I'm calling Okra, and this week I accidentally road-tested it on my own diet.**
 
-The short version: Okra is OKRs with Actions. Objectives, Key Results and Actions, which also happens to spell a vegetable. I only noticed the acronym halfway through a voice chat with Claude, and I'm fully committed to it now.
+The short version: Okra is OKRs with Actions (and, as it turns out, Artefacts). Objectives, Key Results and Actions, which also happens to spell a vegetable. I only noticed the acronym halfway through a voice chat with Claude, and I'm fully committed to it now.
 
 ## The problem Okra is poking at
 
@@ -60,6 +61,22 @@ The mid-cycle ones are the early warning. If a key result is failing in the midd
 I talked it through by voice while Claude did the admin. It asked what I was really after before it asked for numbers, flagged what was missing from my model (a source of truth for each key result, and a review slot ahead of the deadline), and set up the TickTick tasks, grouped with a tag because TickTick can't nest them as parent tasks.
 
 One gap it spotted that I want to build in properly: if a number arrives automatically, like a reading from a smart scale, I should still have to acknowledge it. Otherwise the streak says "done" while nobody has actually looked.
+
+## Is the A for Actions or Artefacts?
+
+I keep going back and forth on this one. Objective and key result are both nouns describing a state, and "artefact" sits naturally alongside them. "Action" is a verb, so it shifts the register. But actions are what you actually control; the artefact is the evidence.
+
+What settled it for me was asking how I'd know an action on my to-do list is really done. A tick only says I did something. An artefact says something now exists that I can point at. So for now the A means both: each key result carries a regular action, plus the artefact that proves it. No action is "done" until I can name what it produced. It's early days and I need to see it work in real life before I trust it.
+
+## A second example: making a house track
+
+The diet plan is the tidy example. The one I'm more excited about is messier. I've always wanted to make my own house music track, and the idea is to learn one instrument at a time and layer them up: percussion first (there's a bongo in the office and my daughter's electric drum kit), then bass guitar (I started in lockdown and let it lapse), then piano for chords, then acoustic guitar for texture.
+
+The thing it exposed is that the calendar is an arbitrary container. Why does an objective have to fit into twelve months? For something like music, it's done when it sounds good, and it might well run into 2028. So the objective is the finished track, each instrument layer is a chunk, and the quarter becomes a review point rather than a deadline. At each one I ask how it's going, what's working, and whether the next layer starts or this one rolls over.
+
+Each layer's key result is an artefact: a recorded take I'm happy with. The first quarter doubles as a measuring stick for how long the rest will really take, which is the kind of honest estimate a fixed annual plan never gives you.
+
+I think the same applies to organisations. Instead of "you've got 12 months, set your OKRs", work out the outcome, break it into chunks, and see whether it's even achievable before committing to dates.
 
 ## What's next
 
