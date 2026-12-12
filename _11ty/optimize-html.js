@@ -19,7 +19,10 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-const minify = require("html-minifier").minify;
+// html-minifier 5+ is ESM-only and async, so load it lazily with import().
+let minifyPromise;
+const getMinify = () =>
+  (minifyPromise ||= import("html-minifier").then((m) => m.minify));
 const AmpOptimizer = require("@ampproject/toolbox-optimizer");
 const ampOptimizer = AmpOptimizer.create({
   blurredPlaceholders: true,
@@ -92,17 +95,16 @@ const purifyCss = async (rawContent, outputPath) => {
   return content;
 };
 
-const minifyHtml = (rawContent, outputPath) => {
+const minifyHtml = async (rawContent, outputPath) => {
   let content = rawContent;
   if (outputPath && outputPath.endsWith(".html") && !isAmp(content)) {
-    content = minify(content, {
+    const minify = await getMinify();
+    content = await minify(content, {
       removeAttributeQuotes: true,
       collapseBooleanAttributes: true,
       collapseWhitespace: true,
       removeComments: true,
-      sortClassName: true,
       sortAttributes: true,
-      html5: true,
       decodeEntities: true,
       removeOptionalTags: true,
     });
