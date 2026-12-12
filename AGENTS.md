@@ -209,6 +209,7 @@ tags:
 - `date` - Publication date (YYYY-MM-DD format)
 - `tags` - Array of tags for categorization
 - `description` - Optional meta description
+- `updated` - Optional ISO datetime; set it after a meaningful change to a published post (not typo fixes). Feeds use it for Atom `<updated>` and JSON Feed `date_modified`
 - `layout` - Template to use (defaults set in `.11tydata.js`)
 
 ---
@@ -294,6 +295,10 @@ Use for two or more images that belong together (e.g. phone screenshots, before/
 - Put no blank lines inside the block, or Markdown will break the HTML.
 - Prefer this over stacked `<figure>` blocks whenever a post has a pair or set of screenshots.
 - Source: `/_11ty/figure-row.js`, styles under `.figure-row` in `/css/main.css`.
+
+### Carousel (horizontally scrolling images)
+
+`{% carousel "Label" %}` wrapping `{% rowFigure %}` calls renders one swipeable strip at a shared height (`min(20rem, 55vw)`, set by `--carousel-height`). Use it for three or more images of mixed shapes. No blank lines inside the block. Source: `/_11ty/figure-row.js`, styles under `.figure-carousel` in `/css/main.css`.
 
 ### Stat cards
 

@@ -2,6 +2,7 @@ const assert = require("assert").strict;
 const fs = require("fs");
 const path = require("path");
 const {
+  slugify,
   parseDaysToGo,
   parseFeed,
   mergeEpisodes,
@@ -10,6 +11,7 @@ const {
 
 const episode = (daysToGo, title, youtubeId) => ({
   daysToGo,
+  slug: slugify(title),
   title,
   youtubeId,
   url: `https://www.youtube.com/watch?v=${youtubeId}`,
@@ -34,6 +36,18 @@ describe("countdown sync", () => {
     it("returns null for other videos", () => {
       assert.equal(parseDaysToGo("House Finesse 100 mix"), null);
       assert.equal(parseDaysToGo(""), null);
+    });
+  });
+
+  describe("slugify", () => {
+    it("combines the day count and the topic", () => {
+      assert.equal(slugify("66 days to go… to use the right delivery model"), "66-days-to-go-to-use-the-right-delivery-model");
+      assert.equal(slugify("81 days to go… now that it's official"), "81-days-to-go-now-that-its-official");
+    });
+
+    it("drops emoji and punctuation", () => {
+      assert.equal(slugify("78 days to go… to building my second brain 🧠"), "78-days-to-go-to-building-my-second-brain");
+      assert.equal(slugify("1 day to go… R&D (finally)!"), "1-day-to-go-r-d-finally");
     });
   });
 
@@ -63,6 +77,15 @@ describe("countdown sync", () => {
       assert.ok(merged.find((e) => e.youtubeId === "b"));
     });
 
+    it("keeps an episode's slug when it is renamed, and backfills a missing one", () => {
+      const merged = mergeEpisodes(
+        [episode(66, "66 days to go… old", "a"), { daysToGo: 65, title: "65 days to go… legacy", youtubeId: "z", url: "u" }],
+        [{ youtubeId: "a", title: "66 days to go… renamed" }]
+      );
+      assert.equal(merged.find((e) => e.youtubeId === "a").slug, "66-days-to-go-old");
+      assert.equal(merged.find((e) => e.youtubeId === "z").slug, "65-days-to-go-legacy");
+    });
+
     it("is a no-op when the feed matches, and does not mutate its input", () => {
       const before = JSON.stringify(existing);
       const merged = mergeEpisodes(existing, parseFeed(feed(["a", "66 days to go… old"])));
@@ -79,5 +102,18 @@ describe("countdown sync", () => {
       assert.equal(serialize(data), raw);
       assert.deepEqual(data.map((e) => e.daysToGo), data.map((e) => e.daysToGo).sort((a, b) => b - a));
     });
+
+    it("gives every episode a unique slug", () => {
+      const data = require("../_data/countdownVideos.json");
+      const slugs = data.map((e) => e.slug);
+      assert.ok(slugs.every(Boolean));
+      assert.equal(new Set(slugs).size, slugs.length);
+    });
+  });
+
+  it("gives a repeated title its own slug", () => {
+    const existing = [episode(5, "5 days to go… wrapping up", "aaa")];
+    const merged = mergeEpisodes(existing, [{ youtubeId: "B_b", title: "5 days to go… wrapping up" }]);
+    assert.deepEqual(merged.map((e) => e.slug), ["5-days-to-go-wrapping-up", "5-days-to-go-wrapping-up-b-b"]);
   });
 });
