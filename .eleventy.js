@@ -198,6 +198,14 @@ module.exports = async function (eleventyConfig) {
 
   // Plain-text summary of a post for feeds: the `description` front matter, or
   // the start of the body with tags stripped.
+  // Feed "last updated" dates: the optional `updated` front matter, else the
+  // publish date. Set by hand so typo fixes don't resurface posts in readers.
+  const lastUpdated = (post) => new Date(post.data.updated || post.date);
+  eleventyConfig.addFilter("lastUpdated", lastUpdated);
+  eleventyConfig.addFilter("newestUpdated", (posts) =>
+    new Date(Math.max(...posts.map(lastUpdated)))
+  );
+
   eleventyConfig.addFilter("feedSummary", (post, length = 200) => {
     if (!post) return "";
     const data = post.data || {};
@@ -361,11 +369,13 @@ module.exports = async function (eleventyConfig) {
     });
   });
   // Feeds skip the reading log so moving the Goodreads posts to /reading/
-  // doesn't re-announce 100+ old books to subscribers under new URLs.
+  // doesn't re-announce 100+ old books to subscribers under new URLs. They also
+  // skip the countdown episodes, which would otherwise fill the 50-item cap
+  // with a back catalogue of videos.
   eleventyConfig.addCollection("feedPosts", function (collectionApi) {
     return collectionApi.getFilteredByTag("posts").filter((post) => {
       const inputPath = post.inputPath || "";
-      return !/^[.\\/]*posts[\\/]reading[\\/]/.test(inputPath);
+      return !/^[.\\/]*posts[\\/](reading|countdown)[\\/]/.test(inputPath);
     });
   });
   eleventyConfig.addCollection("readingPosts", function (collectionApi) {
