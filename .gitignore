@@ -7,3 +7,6 @@ js/min.js.map
 .netlify/
 export
 .npm-cache/
+
+# Personal habit data synced from iCloud by scripts/sync-habits.sh (repo is public)
+habits-raw/
