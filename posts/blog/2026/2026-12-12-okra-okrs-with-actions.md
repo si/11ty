@@ -1,7 +1,7 @@
 ---
 title: "Okra: OKRs with actions (using my January diet as the example)"
 date: 2026-12-12
-description: "I've been prototyping Okra, a way of making OKRs stick with streaks and review points. This week I used it on something personal: a diet and fitness plan for the new year. Haribo and syrups included."
+description: "I've been prototyping Okra, a way of making OKRs stick with actions, small experiments and proof of work. This week I used it on something personal: a diet and fitness plan for the new year. Haribo and syrups included."
 categories:
   - "blog"
 tags:
@@ -15,7 +15,9 @@ tags:
 
 **I've been prototyping something I'm calling Okra, and this week I accidentally road-tested it on my own diet.**
 
-The short version: Okra is OKRs with Actions (and, as it turns out, Artefacts). Objectives, Key Results and Actions, which also happens to spell a vegetable. I only noticed the acronym halfway through a voice chat with Claude, and I'm fully committed to it now.
+The short version: Okra is OKRs with Actions. Objectives, Key Results and Actions, which also happens to spell a vegetable. I only noticed the acronym halfway through a voice chat with Claude, and I'm fully committed to it now.
+
+It's built on actions, learning, small experiments and quick feedback loops, with one aim: making sure OKRs are actually achievable.
 
 ## The problem Okra is poking at
 
@@ -64,9 +66,9 @@ One gap it spotted that I want to build in properly: if a number arrives automat
 
 ## Is the A for Actions or Artefacts?
 
-I keep going back and forth on this one. Objective and key result are both nouns describing a state, and "artefact" sits naturally alongside them. "Action" is a verb, so it shifts the register. But actions are what you actually control; the artefact is the evidence.
+I keep going back and forth on this one. Objective and key result are both nouns describing a state, and "artefact" sits naturally alongside them. "Action" is a verb, so it shifts the register. But actions are what you actually control.
 
-What settled it for me was asking how I'd know an action on my to-do list is really done. A tick only says I did something. An artefact says something now exists that I can point at. So for now the A means both: each key result carries a regular action, plus the artefact that proves it. No action is "done" until I can name what it produced. It's early days and I need to see it work in real life before I trust it.
+Where I've landed, for now, is Actions. Say what outcome you want, then make sure you've thought about the actions that will deliver it. The artefact doesn't go away: it becomes the proof attached to each action, so a tick is never an empty tick box. I wondered if making Artefacts the A would be over-engineering it, and I think it would. It's early days and I need to see it work in real life before I trust it.
 
 ## A second example: making a house track
 
@@ -78,6 +80,40 @@ Each layer's key result is an artefact: a recorded take I'm happy with. The firs
 
 I think the same applies to organisations. Instead of "you've got 12 months, set your OKRs", work out the outcome, break it into chunks, and see whether it's even achievable before committing to dates.
 
+## Start small: mini and micro Okras
+
+Big goals are where OKRs go wrong, so I want to break them down into something measurable. It's basically SMART thinking with a nicer name. You can have a high-level Okra, a mini one or a micro one, and nesting them is useful but optional.
+
+My fitness goal is the example. The big one is "feel healthy". A mini version is weight. A micro version is diet, rather than fitness in general, and my Haribo month is a micro Okra.
+
+The default is to start small. When you define an Okra, the first question is whether it's the smallest it can be. Can you name the first action and its proof in one sentence? If not, it's too big, so make a mini or micro one first. A bigger Okra shouldn't exist until a smaller one has worked, and what the small ones teach you might mean redefining the master.
+
+My worry was overhead, because three levels of everything would put anyone off. Starting small is the answer to that.
+
+## Experiments, not commitments
+
+Think of the big Okra as a hypothesis and the micro ones as the experiments that test it. Big deliveries assume one solution fixes the problem. Experiments don't.
+
+Say I cut Haribo for a month and my weight doesn't move. That isn't a failure, it's a ruled-out hypothesis. The Haribo can stay, and I try something else. A green streak with a flat outcome is exactly the false confidence I'm trying to avoid, so the review checks whether the action moved the outcome, not just whether I did it.
+
+That's also what the artefact is for. It's the evidence of the experiment, the proof I did the thing, and the learning that shapes the next one. A null result gets written down as a learning, otherwise it quietly gets buried.
+
+## It fits on a post-it
+
+The foundation is simple enough for paper. What's the outcome, what are the key results, and what are the immediate actions? Draw a quadrant on a post-it: outcome top left, key results top right, actions bottom left, progress bottom right. When the cycle ends, flip it over and write what came out, the result and the learning. The whole thing is the artefact.
+
+The point is visibility. OKRs normally get discussed in a boardroom, shared on a slide deck, and then disappear. On a post-it or a poster they're somewhere you can see them, doing the job the TV of dashboards used to do in the old office. And the cadence follows the work: daily, a sprint or a month, rather than a quarterly review with nothing in between. How long it runs is just something you agree up front, whether that's a quarter, 12 weeks or a year.
+
+My original prototype was more visual, with a ring of checkpoints, the metrics in the middle and a pie showing how it's going. I'd like to come back to that.
+
+## Where an agent comes in
+
+Okra as a framework is free and needs no tools, a bit like PETALS. An agent is a layer on top. It can help turn a fuzzy ambition into an objective with measurable key results, then work out the smallest repeatable action and artefact for each one.
+
+When a cycle ends, the artefact goes into my second brain, so the next Okra starts from what I've already learned: what moved my weight, and what didn't. If every artefact uses the same format, recording its level, its parent and its outcome, an AI can trace a micro result up to the master and compare experiments from different months.
+
+You could build an app on top as well, and I might. But the foundation is a free thing anyone could use.
+
 ## What's next
 
-Christmas first. Then January, then we see whether the Haribo ban moves anything. I'll report back at the first review on 15 January, whichever way it goes.
+Christmas first. Then January, then we see whether the Haribo ban moves anything. I'll report back at the first review on 15 January, whichever way it goes. After that I want to pull this together into something shareable, probably starting as a section on this site.
