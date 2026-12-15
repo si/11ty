@@ -13,6 +13,8 @@ tags:
   - "music"
 ---
 
+TODO(Si): this has grown to about 1,860 words, so consider breaking it down into sections (or separate posts) before publishing. Delete this note when done.
+
 **I've been prototyping something I'm calling Okra, and this week I accidentally road-tested it on my own diet.**
 
 The short version: Okra is OKRs with Actions. Objectives, Key Results and Actions, which also happens to spell a vegetable. I only noticed the acronym halfway through a voice chat with Claude, and I'm fully committed to it now.
