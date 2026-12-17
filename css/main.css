@@ -2617,3 +2617,96 @@ article > ol:not([class]) {
   cursor: pointer;
   font-weight: 700;
 }
+
+/* /okra/ section: row of section links, hub cards and the post-it quadrant */
+.okra-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+  margin: 0 0 1.5em;
+  padding-bottom: 0.8em;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  font-size: 0.9em;
+}
+
+.okra-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+
+.okra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1em;
+  margin: 1.5em 0;
+}
+
+.okra-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  padding: 1.1em 1.2em;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 0.6em;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.okra-card:hover,
+.okra-card:focus-visible {
+  border-color: var(--primary);
+  text-decoration: none;
+}
+
+.okra-card__icon {
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+.okra-card__name {
+  font-weight: 700;
+}
+
+.okra-card__meta {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.okra-postit {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6em;
+  max-width: 34rem;
+  margin: 1.5em 0;
+  padding: 0.8em;
+  background: #fff2a8;
+  color: #3a3200;
+  border-radius: 0.3em;
+  box-shadow: 0 0.4em 0.9em rgba(0, 0, 0, 0.2);
+}
+
+.okra-postit__cell {
+  min-height: 6.5rem;
+  padding: 0.7em 0.8em;
+  border: 1px dashed rgba(58, 50, 0, 0.45);
+  border-radius: 0.2em;
+}
+
+.okra-postit__cell h3 {
+  margin: 0 0 0.3em;
+  font-size: 1em;
+  color: inherit;
+}
+
+.okra-postit__cell p {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+@media (max-width: 30em) {
+  .okra-postit {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,7 @@
+{%- comment -%}Row of links across the Okra section. Used at the top of every Okra sub-page.{%- endcomment -%}
+<nav class="okra-nav" aria-label="Okra section">
+<a href="{{ '/okra/' | url }}">Okra</a>
+{%- for p in okraPages %}
+<a href="{{ p.url | url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+{%- endfor %}
+</nav>
