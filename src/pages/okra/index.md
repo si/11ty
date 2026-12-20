@@ -2,12 +2,14 @@
 title: "Okra"
 description: "OKRs with Actions: a free, post-it sized way of making OKRs visible, achievable and something you learn from."
 date: 2026-12-17
+image: "/img/assets/2026/12/okra-fruit.png"
+imageAlt: "A stylised okra pod, the icon for Okra"
 eleventyNavigation:
   key: Okra
   order: 6
 ---
 
-**Okra is OKRs with Actions.** Objectives, Key Results and Actions, which also happens to spell a vegetable. It's built on actions, a learning attitude, small experiments and quick feedback loops, with one aim: making sure OKRs are actually achievable.
+<img class="okra-icon" src="/img/assets/2026/12/okra-fruit.png" alt="A stylised okra pod, the icon for Okra" width="1000" height="1000">**Okra is OKRs with Actions.** Objectives, Key Results and Actions, which also happens to spell a vegetable. It's built on actions, a learning attitude, small experiments and quick feedback loops, with one aim: making sure OKRs are actually achievable.
 
 It's early days. I'm prototyping it on my own goals first, and this section is where the thinking lives while I do.
 

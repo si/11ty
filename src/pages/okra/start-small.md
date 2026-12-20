@@ -2,6 +2,8 @@
 title: "Okra: start small"
 description: "Master, mini and micro Okras, and why the default is the smallest Okra you can name."
 date: 2026-12-17
+image: "/img/assets/2026/12/okra-slice.png"
+imageAlt: "A slice through an okra pod, showing chambers full of seeds"
 ---
 
 {% include "okra-nav" %}
@@ -10,7 +12,12 @@ date: 2026-12-17
 
 ## Three sizes
 
-You can have a master Okra, a mini one or a micro one.
+You can have a master Okra, a mini one or a micro one. Slice an okra pod open and you can see the idea: one whole, split into chambers, each full of seeds.
+
+<figure class="okra-figure">
+<img src="/img/assets/2026/12/okra-slice.png" alt="A slice through an okra pod: eight chambers around a centre, each holding a cluster of seeds" width="1000" height="1000">
+<figcaption>The whole slice is the big Okra, each chamber is a mini, and the seeds inside are the micros.</figcaption>
+</figure>
 
 - **Master:** the big outcome you really want.
 - **Mini:** a measurable slice of the master.

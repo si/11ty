@@ -2710,3 +2710,46 @@ article > ol:not([class]) {
     grid-template-columns: 1fr;
   }
 }
+
+/* /okra/ icon (the pod) and the slice figure */
+.okra-icon {
+  float: right;
+  width: 7rem;
+  height: auto;
+  margin: 0 0 1rem 1.5rem;
+}
+
+.okra-figure {
+  max-width: 22rem;
+  margin: 1.5em auto;
+  text-align: center;
+}
+
+.okra-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.okra-figure figcaption {
+  margin-top: 0.5em;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.okra-nav__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.okra-nav__home img {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+@media (max-width: 30em) {
+  .okra-icon {
+    width: 5rem;
+    margin-left: 1rem;
+  }
+}
