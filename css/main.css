@@ -1449,13 +1449,6 @@ article .home-heading {
   filter: brightness(0);
 }
 
-.logo-grid__text {
-  font-weight: 800;
-  font-size: 1rem;
-  line-height: 1.2;
-  text-align: center;
-}
-
 /* Overrides the site-wide 900px width on <section>. */
 .showcase {
   width: auto;
