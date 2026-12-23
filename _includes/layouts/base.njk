@@ -118,7 +118,8 @@
       </nav>
       {% block coverImage %}{% endblock %}
       <div class="header-content">
-        {% block pageHeading %}<h1>{{ title }}</h1>{% endblock %}
+        {#- Set `subheading` in front matter to group a sub-heading with the title. #}
+        {% block pageHeading %}<h1>{{ title }}</h1>{% if subheading %}<p class="page-subheading">{{ subheading }}</p>{% endif %}{% endblock %}
         {% block extraArticleHeader %}{% endblock %}
       </div>
       <dialog id="message"></dialog>

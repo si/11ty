@@ -266,6 +266,7 @@ Short social-style posts, one file per post at `posts/micro/YYYY/YYYY-MM-DD-HHMM
 
 - **Intro**: dark `.home-intro` panel; `<strong>` highlights key points.
 - **Company logos**: `.logo-grid`, three across. CSS turns any transparent logo black.
+- **Sub-heading**: set `subheading` in front matter to group it under the page title in the header (any page using the default heading).
 - **Featured projects**: `.showcase` fading carousel, one brand-coloured slide per project, with an inline script. To add a slide, add the link, a matching dot button and a `.showcase__slide--<name>` colour rule.
 - **Latest posts**: `_includes/timeline.njk` with `timelineCompact`, using the `postSection` and `postThumbnail` filters.
 
