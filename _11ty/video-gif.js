@@ -20,9 +20,10 @@
  */
 
 const { promisify } = require("util");
-const { join } = require("path");
+const { dirname, join } = require("path");
 const shell = require("any-shell-escape");
 const exists = promisify(require("fs").exists);
+const sourcePath = require("./source-path");
 const exec = promisify(require("child_process").exec);
 const pathToFfmpeg = require("ffmpeg-static");
 
@@ -39,7 +40,7 @@ exports.gif2mp4 = async function (filename) {
     "-v",
     "error",
     "-i",
-    join("_site", filename),
+    sourcePath(filename),
     "-filter_complex",
     "[0:v] fps=15, scale=iw:-2",
     "-vsync",
@@ -50,6 +51,9 @@ exports.gif2mp4 = async function (filename) {
     "yuv420p",
     join("_site", dest),
   ]);
+  await require("fs").promises.mkdir(dirname(join("_site", dest)), {
+    recursive: true,
+  });
   try {
     await exec(command);
   } catch (e) {

@@ -120,6 +120,8 @@ The site supports different content types with their own templates and collectio
 - Weeknotes (weekly updates)
 
 ### 2. **Image Optimization**
+- Transforms read originals from the repo via `_11ty/source-path.js`, never from the half-copied `_site` folder
+- Images are never upscaled, and each download and resize is shared between pages
 - Local caching of remote images
 - Responsive image srcsets
 - Blurred placeholders for progressive loading

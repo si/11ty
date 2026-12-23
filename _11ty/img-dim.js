@@ -23,6 +23,7 @@ const { JSDOM } = require("jsdom");
 const { imageSizeFromFile: sizeOf } = require("image-size/fromFile");
 const blurryPlaceholder = require("./blurry-placeholder");
 const srcset = require("./srcset");
+const sourcePath = require("./source-path");
 const path = require("path");
 const { gif2mp4 } = require("./video-gif");
 
@@ -53,7 +54,7 @@ const processImage = async (img, outputPath) => {
   }
   let dimensions;
   try {
-    dimensions = await sizeOf("_site/" + src);
+    dimensions = await sizeOf(sourcePath(src));
   } catch (e) {
     console.warn(e.message, src);
     return;
