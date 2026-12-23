@@ -1,51 +1,107 @@
 ---
 title: "I'm Si Jobling"
-layout: layouts/home.njk
+layout: layouts/homepage.njk
 date: 2021-06-09
 coverImage: "Si-coaching-at-Akkroo-March-2019-16-9.jpg"
 ---
 
-<h2>Podcaster. Speaker. Leader. Organiser.</h2>
+<h2 class="home-tagline">Podcaster. Speaker. Leader. Organiser.</h2>
 
-<p>Over the past 30 years, I've honed my craft with digital products, now an experienced leader in tech having worked with international brands like <a href="https://rightmove.co.uk/">Rightmove</a>, <a href="https://asos.com/">ASOS</a>, <a href="https://www.alibabagroup.com/">Alibaba Group</a>, <a href="https://www.uefa.com/">UEFA</a> and <a href="https://www.yahoo.com">Yahoo!</a>.</p>
-<p>I've also continued to create growing community and podcast products around shared passions such as House Finesse, Multipack and On The Side.</p>
-<p>Find out more on my <a href="/about/">About page</a></p>
-
-<h2>You might know me from…</h2>
-
-<div>
-  <a href="https://usepetals.com/">
-    <h3>PETALS</h3>
-    <img src="/assets/images/PETALS-collection.png" alt="PETALS cover">
-  </a>
+<div class="home-intro">
+  <p class="home-intro__lead">Over the past <strong>30 years</strong>, I've honed my craft with digital products. Now an experienced <strong>leader in tech</strong>, having worked with <strong>international brands</strong> like <a href="https://rightmove.co.uk/">Rightmove</a>, <a href="https://www.warnerhotels.co.uk/">Warner Hotels</a>, <a href="https://asos.com/">ASOS</a>, <a href="https://www.alibabagroup.com/">Alibaba Group</a>, <a href="https://www.uefa.com/">UEFA</a> and <a href="https://www.yahoo.com">Yahoo!</a></p>
+  <p>I've also continued to create growing <strong>community and podcast products</strong> around shared passions such as House Finesse, Multipack and On The Side.</p>
+  <p><a class="home-intro__more" href="/about/">More about me</a></p>
 </div>
 
-<div>
-  <a href="https://makelifeworkpodcast.com/">
-    <h3>Make Life Work</h3>
-    <img src="/assets/images/Make-Life-Work-3000x1000-scaled.png" alt="Make Life Work cover">
-  </a>
-</div>
+<h2 class="home-heading">Where I've worked</h2>
 
-<div>
-  <a href="https://housefinesse.com/">
-  <h3>House Finesse</h3>
-  <img src="/assets/images/HF24-Opengraph-1024x576.png" alt="House Finesse cover">
-  </a>
-</div>
-
-<h2>Latest posts</h2>
-
-{% set recent_posts = collections.homeRecentPosts | reverse %}
-<ul class="latest-posts">
-{% for post in recent_posts %}
-  {% set category = post.data.categories[0] if post.data.categories else "post" %}
-  <li class="latest-post-item">
-    <a href="{{ post.url | url }}" class="latest-post-title">{% if post.data.title %}{{ post.data.title }}{% else %}{{ post.url }}{% endif %}</a>
-    <div class="latest-post-meta">
-      <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
-      <span class="category-pill category-{{ category }}">{{ category }}</span>
-    </div>
-  </li>
-{% endfor %}
+<ul class="logo-grid">
+  <li><a href="https://rightmove.co.uk/"><img src="/assets/images/rightmove-logo.png" alt="Rightmove"></a></li>
+  <li><a href="https://www.warnerhotels.co.uk/"><span class="logo-grid__text">Warner Hotels</span></a></li>
+  <li><a href="https://asos.com/"><img src="/assets/images/asos-monochrome.png" alt="ASOS"></a></li>
+  <li><a href="https://www.alibabagroup.com/"><img src="/assets/images/alibaba-monochrome.png" alt="Alibaba Group"></a></li>
+  <li><a href="https://www.uefa.com/"><img src="/assets/images/uefa-monochrome.png" alt="UEFA"></a></li>
+  <li><a href="https://www.yahoo.com"><img src="/assets/images/yahoo-monochrome.png" alt="Yahoo!"></a></li>
 </ul>
+
+<h2 class="home-heading">You might know me from…</h2>
+
+<section class="showcase" aria-roledescription="carousel" aria-label="Featured projects">
+  <div class="showcase__slides">
+    <a class="showcase__slide showcase__slide--petals" href="https://usepetals.com/">
+      <img src="/assets/images/PETALS-icon.png" alt="">
+      <span class="showcase__text">
+        <span class="showcase__name">PETALS</span>
+        <span class="showcase__blurb">Measure team health more rapidly and regularly with this simple framework.</span>
+        <span class="showcase__cta">Visit usepetals.com</span>
+      </span>
+    </a>
+    <a class="showcase__slide showcase__slide--mlw" href="https://makelifeworkpodcast.com/">
+      <img src="/assets/images/Make-Life-Work-3000x1000-scaled.png" alt="">
+      <span class="showcase__text">
+        <span class="showcase__name">Make Life Work</span>
+        <span class="showcase__blurb">A podcast with people from around tech about balancing work, life and side projects.</span>
+        <span class="showcase__cta">Listen to the podcast</span>
+      </span>
+    </a>
+    <a class="showcase__slide showcase__slide--hf" href="https://housefinesse.com/">
+      <img src="/assets/images/HOUSEFINESSE-Artwork.png" alt="">
+      <span class="showcase__text">
+        <span class="showcase__name">House Finesse</span>
+        <span class="showcase__blurb">A podcast and community for people who love house music.</span>
+        <span class="showcase__cta">Press play</span>
+      </span>
+    </a>
+  </div>
+  <div class="showcase__controls" hidden>
+    <button type="button" class="showcase__dot" aria-label="Show PETALS"></button>
+    <button type="button" class="showcase__dot" aria-label="Show Make Life Work"></button>
+    <button type="button" class="showcase__dot" aria-label="Show House Finesse"></button>
+    <button type="button" class="showcase__pause">Pause</button>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.querySelector(".showcase");
+  var slides = root.querySelectorAll(".showcase__slide");
+  var dots = root.querySelectorAll(".showcase__dot");
+  var pause = root.querySelector(".showcase__pause");
+  var index = 0;
+  var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var held = false;
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach(function (slide, i) {
+      var active = i === index;
+      slide.classList.toggle("is-active", active);
+      slide.inert = !active;
+      dots[i].setAttribute("aria-current", String(active));
+    });
+  }
+  function label() {
+    pause.textContent = paused ? "Play" : "Pause";
+  }
+
+  root.classList.add("is-enhanced");
+  root.querySelector(".showcase__controls").hidden = false;
+  dots.forEach(function (dot, i) {
+    dot.addEventListener("click", function () { show(i); });
+  });
+  pause.addEventListener("click", function () {
+    paused = !paused;
+    label();
+  });
+  ["mouseenter", "focusin"].forEach(function (type) {
+    root.addEventListener(type, function () { held = true; });
+  });
+  ["mouseleave", "focusout"].forEach(function (type) {
+    root.addEventListener(type, function () { held = false; });
+  });
+  setInterval(function () {
+    if (!paused && !held) show(index + 1);
+  }, 6000);
+  label();
+  show(0);
+})();
+</script>

@@ -196,6 +196,24 @@ module.exports = async function (eleventyConfig) {
     require("./_11ty/featured-image.js").featuredImage
   );
 
+  // Top-level folder under posts/ (blog, aside, micro and so on).
+  eleventyConfig.addFilter("postSection", (inputPath) =>
+    String(inputPath || "").replace(/^[.\\/]*posts[\\/]/, "").split(/[/\\]/)[0]
+  );
+
+  // Image for the homepage timeline: the post's cover image where the file
+  // exists, else the same featured image the feeds use.
+  eleventyConfig.addFilter("postThumbnail", (post) => {
+    const { coverImage } = post.data;
+    if (coverImage) {
+      const month = DateTime.fromJSDate(post.date, { zone: "utc" }).toFormat("yyyy/MM");
+      const cover = `/img/assets/${month}/${coverImage}`;
+      if (fs.existsSync(path.join(".", cover))) return cover;
+    }
+    const featured = require("./_11ty/featured-image.js").featuredImage(post);
+    return featured ? featured.url : "";
+  });
+
   // Plain-text summary of a post for feeds: the `description` front matter, or
   // the start of the body with tags stripped.
   // Feed "last updated" dates: the optional `updated` front matter, else the

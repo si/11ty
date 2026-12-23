@@ -1360,59 +1360,328 @@ a {
   white-space: nowrap;
 }
 
-/* Latest posts list on homepage */
-.latest-posts {
-  list-style: none;
+/* Homepage */
+article .home-tagline,
+article .home-heading {
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.home-intro {
+  padding: 1.6em 1.6em 0.4em;
+  border-radius: 0.8em;
+  background: #1f1a17;
+  color: #fbf3e4;
+}
+
+.home-intro p {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.home-intro .home-intro__lead {
+  font-size: 1.35rem;
+  line-height: 1.55;
+}
+
+.home-intro strong {
+  color: #f9c412;
+}
+
+.home-intro a {
+  color: #fbf3e4;
+  text-decoration: underline;
+  text-decoration-color: #f9c412;
+  text-underline-offset: 0.2em;
+}
+
+.home-intro .home-intro__more {
+  display: inline-block;
+  padding: 0.5em 1.1em;
+  border-radius: 2em;
+  background: #f9c412;
+  color: #1f1a17;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75em;
+  margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.logo-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 5.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.6em;
+  color: #111;
+  opacity: 0.7;
+}
+
+.logo-grid a:hover,
+.logo-grid a:focus-visible {
+  opacity: 1;
+  text-decoration: none;
+}
+
+/* !important beats the inline blurry placeholder, which would otherwise show
+   through the transparent logos and artwork. */
+.logo-grid img,
+.showcase img,
+.post-timeline-thumb img {
+  background-image: none !important;
+  content-visibility: visible;
+}
+
+.logo-grid img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 2.75rem;
+  filter: brightness(0);
+}
+
+.logo-grid__text {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Overrides the site-wide 900px width on <section>. */
+.showcase {
+  width: auto;
+}
+
+.showcase__slides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1em;
+  border-radius: 0.8em;
+  overflow: hidden;
+}
+
+.showcase__slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25em;
+  padding: 2em 1.5em;
+  text-align: center;
+}
+
+.showcase__slide:hover {
+  text-decoration: none;
+}
+
+.showcase__slide img {
+  width: auto;
+  height: 11rem;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.showcase__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.showcase__name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.showcase__blurb {
+  font-size: 1rem;
+  max-width: 26em;
+}
+
+.showcase__cta {
+  padding: 0.4em 1.1em;
+  border-radius: 2em;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.showcase__slide--petals {
+  background: #eef2f7;
+  color: #111;
+}
+
+.showcase__slide--petals .showcase__cta {
+  background: #111;
+  color: #fff;
+}
+
+.showcase__slide--mlw {
+  background: #681fa7;
+  color: #fff;
+}
+
+.showcase__slide--mlw .showcase__name {
+  text-transform: uppercase;
+}
+
+.showcase__slide--mlw .showcase__cta {
+  background: #fff;
+  color: #681fa7;
+}
+
+.showcase__slide--hf {
+  background: #000;
+  color: #fff;
+}
+
+.showcase__slide--hf .showcase__name {
+  color: #c6ff3d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.showcase__slide--hf .showcase__cta {
+  background: #ff2bd6;
+  color: #000;
+}
+
+/* With JS, stack the slides in one cell and cross-fade between them. */
+.showcase.is-enhanced .showcase__slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.showcase.is-enhanced .showcase__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.showcase__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0.8em 0 1.5em;
+}
+
+.showcase__controls[hidden] {
+  display: none;
+}
+
+.showcase__controls button:not([disabled]) {
   margin: 0;
 }
 
-.latest-post-item {
+.showcase__controls .showcase__dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.showcase__controls .showcase__dot[aria-current="true"] {
+  background: var(--primary);
+}
+
+.showcase__controls .showcase__pause {
+  padding: 0.3em 0.9em;
+  border-radius: 2em;
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase.is-enhanced .showcase__slide {
+    transition: none;
+  }
+}
+
+/* Compact timeline on the homepage, coloured by category. */
+.post-timeline--compact {
+  --timeline-circle: 2.6rem;
+  --section: var(--primary);
+}
+
+.post-timeline--compact .post-timeline-item {
+  padding-bottom: 1.25em;
+}
+
+.post-timeline-item--blog { --section: #a0522d; }
+.post-timeline-item--aside { --section: #6b4c9a; }
+.post-timeline-item--micro { --section: #1f6f8b; }
+.post-timeline-item--weeknotes { --section: #2f6b3a; }
+.post-timeline-item--portfolio { --section: #1f1a17; }
+
+.post-timeline--compact .post-timeline-date {
+  border-color: var(--section);
+  background: var(--section);
+  font-size: 0.65rem;
+}
+
+.post-timeline--compact .post-timeline-body {
+  padding-top: 0;
+}
+
+.post-timeline--compact .post-timeline-title {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.post-timeline--compact .post-timeline-summary {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.post-timeline-thumb {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1.25em;
-  padding: 0.65em 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.latest-post-item:last-child {
-  border-bottom: none;
-}
-
-.latest-post-title {
-  flex: 1;
-  min-width: 0;
-  line-height: 1.4;
-}
-
-.latest-post-meta {
-  display: flex;
-  flex-direction: row;
+  flex: 0 0 5rem;
   align-items: center;
-  gap: 0.5em;
-  flex-shrink: 0;
-  white-space: nowrap;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  overflow: hidden;
+  border-radius: 0.6em;
+  background: rgba(0, 0, 0, 0.05);
+  font-size: 1.8rem;
 }
 
-.latest-post-meta time {
-  font-size: 0.8em;
-  color: #666;
+.post-timeline-thumb:hover {
+  text-decoration: none;
+}
+
+.post-timeline-thumb picture,
+.post-timeline-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .category-pill {
   display: inline-block;
-  font-size: 0.65em;
+  margin-bottom: 0.3em;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: capitalize;
   letter-spacing: 0.03em;
-  padding: 0.3em 0.7em;
+  padding: 0.2em 0.7em;
   border-radius: 999px;
+  background: var(--section);
+  color: #fff;
 }
-
-.category-blog      { background: #2a2a2a; color: #fff; }
-.category-micro     { background: #555555; color: #fff; }
-.category-aside     { background: #888888; color: #fff; }
 
 /* /habits/ section: habit cards, stat tiles, table and trend chart */
 .habit-grid {
@@ -1630,7 +1899,6 @@ a {
   font-size: 11px;
   font-family: var(--font-family-base);
 }
-.category-weeknotes { background: #b8b8b8; color: #111; }
 
 /* {% figureRow %} / {% rowFigure %} shortcodes: images side by side from
    768px up, stacked (and capped in width) on mobile. */
