@@ -9,10 +9,12 @@ Existing plays are kept; exact repeats (same minute, title and artist) are dropp
 import json, os, sys, datetime
 
 rawp, dumps = sys.argv[1], sys.argv[2:]
+START = "2026-10-01"  # the page covers plays from this date
 plays = {}
 if os.path.exists(rawp):
     for p in json.load(open(rawp)):
-        plays[tuple(p[:3])] = p
+        if p[0] >= START:
+            plays[tuple(p[:3])] = p
 before = len(plays)
 for path in dumps:
     d = json.load(open(path))
@@ -30,6 +32,8 @@ for path in dumps:
                     print("Skipped row:", v[:3], file=sys.stderr)
                     continue
                 dur, bpm = (float(v[i]) if len(v) > i and v[i] else 0 for i in (6, 7))
+                if t < START:
+                    continue
                 plays[(t, v[1], v[2])] = [t, v[1], v[2], dur, bpm]
                 n += 1
     print(d["properties"]["title"], n, "rows")

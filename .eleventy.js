@@ -489,6 +489,9 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy(GA_ID ? "js" : "js/*[!cached].*");
   eleventyConfig.addPassthroughCopy("fonts");
   eleventyConfig.addPassthroughCopy("listening");
+  // Self-contained page: copy as is, so no templating or HTML transforms touch it
+  eleventyConfig.ignores.add("music/listening/**");
+  eleventyConfig.addPassthroughCopy("music/listening");
   eleventyConfig.addPassthroughCopy("_headers");
   eleventyConfig.addPassthroughCopy("_redirects");
 

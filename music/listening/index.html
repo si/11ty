@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On repeat</title>
+<meta name="claude:search" content="A personal listening recap styled like a year-end music story, covering every play since 1 October 2026 and updated daily. Shows minutes played, top artists and songs, genres and moods by week, day or hour, a listening calendar and a week-by-week table. Switch between the whole season, a single week or a single day. Bold colour cards on a dark background.">
+<style>
+/* Layout idea: one tall story column. Bright full-bleed colour cards carry the headline facts, dark panels carry the charts. */
+:root{
+  --ink:#14101F; --panel:#1E1830; --line:rgba(255,255,255,.13); --paper:#F6F1FF; --muted:#B9B0D3;
+  --violet:#6A3DF5; --coral:#FF5A4F; --sun:#FFD23F; --mint:#2EE6A6; --sky:#39B6FF; --pink:#FF6FB5;
+  --display:'Arial Narrow','Helvetica Neue',Arial,sans-serif; --body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.45 var(--body);-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(20,16,31,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.brand{font:800 24px/1 var(--display);font-stretch:75%;text-transform:uppercase;letter-spacing:.02em;margin-right:auto}
+.brand i{font-style:normal;color:var(--sun)}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.picker{display:flex;gap:6px;align-items:center;flex:1 1 100%;min-width:0}
+.picker[hidden]{display:none}
+.picker select{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:600;appearance:auto}
+.picker button{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:42px;height:40px;cursor:pointer;font-weight:800;font-size:18px}
+.picker button:disabled{opacity:.35;cursor:default}
+
+/* page */
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 56px}
+.card,.panel{border-radius:28px;padding:clamp(20px,5vw,36px);margin-top:14px;position:relative;overflow:hidden}
+.panel{background:var(--panel);border:1px solid var(--line)}
+.eyebrow{font:700 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.big{font-family:var(--display);font-weight:800;font-stretch:75%;line-height:.88;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
+.lede{font-size:clamp(17px,3.4vw,21px);line-height:1.35;max-width:34ch}
+.sub{opacity:.82}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;gap:6px;align-items:baseline;padding:7px 13px;border-radius:999px;font-weight:700;font-size:14px;background:rgba(20,16,31,.22)}
+.chip b{font:800 17px/1 var(--display);font-stretch:85%}
+h2.title{font:800 clamp(30px,7vw,48px)/.95 var(--display);font-stretch:75%;text-wrap:balance;margin-top:8px}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 100% 0%,#FF6FB5 0,rgba(255,111,181,0) 55%),radial-gradient(90% 80% at 0% 100%,#2A7BFF 0,rgba(42,123,255,0) 60%),var(--violet);color:#fff}
+.hero .count{font-size:clamp(88px,27vw,230px);line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.hero .unit{font:800 clamp(24px,6vw,40px)/1 var(--display);font-stretch:75%;text-transform:uppercase}
+.hero .chip{background:rgba(20,16,31,.34)}
+
+/* ranked lists on colour cards */
+.rank{list-style:none;margin:20px 0 0;padding:0}
+.rank li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 0;border-top:1.5px solid rgba(20,16,31,.22)}
+.rank .n{font:800 30px/1 var(--display);font-stretch:75%}
+.rank .t{font-weight:700;overflow-wrap:anywhere}
+.rank .t small{display:block;font-weight:400;opacity:.8}
+.rank .v{font-weight:700;text-align:right;white-space:nowrap}
+.rank .bar-m{display:block;height:6px;border-radius:99px;background:rgba(20,16,31,.78);margin-top:6px}
+.artist{background:var(--coral);color:var(--ink)}
+.artist .big{margin:12px 0 10px}
+.songs{background:var(--sun);color:var(--ink)}
+.tempo{background:var(--sky);color:var(--ink)}
+.tempo .big.bpm{font-size:clamp(80px,22vw,170px);margin:10px 0 4px}
+.persona{background:var(--pink);color:var(--ink)}
+.persona .big{font-size:clamp(40px,11vw,86px);margin:10px 0 12px}
+
+/* bands */
+.bands{display:flex;height:16px;border-radius:99px;overflow:hidden;margin-top:18px;background:rgba(20,16,31,.15)}
+.bands span{display:block;height:100%}
+.band-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;font-weight:600}
+.band-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* panels */
+.panel .eyebrow{color:var(--muted)}
+.panel h2.title{margin-bottom:6px}
+.tabs{display:inline-flex;gap:2px;background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:14px}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.head-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:22px repeat(13,minmax(0,1fr));gap:4px;margin-top:16px;align-items:center}
+.cal .ml{font-size:11px;font-weight:700;color:var(--muted);height:14px;white-space:nowrap}
+.cal .dl{font-size:11px;font-weight:700;color:var(--muted)}
+.cell{aspect-ratio:1;border-radius:7px;border:0;padding:0;background:rgba(255,255,255,.06);cursor:pointer;transition:transform .12s}
+.cell:hover{transform:scale(1.12)}
+.cell.off{background:transparent;cursor:default;pointer-events:none}
+.cell.wk{box-shadow:0 0 0 2px var(--paper)}
+.cell.sel{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink);position:relative;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ramp{display:inline-block;width:110px;height:10px;border-radius:99px;vertical-align:-1px;background:linear-gradient(90deg,rgba(138,107,255,.18),#8A6BFF)}
+
+/* ranked bars on panels */
+.rows{margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 88px;gap:10px;align-items:center;margin:9px 0;font-weight:600}
+.row .trk{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.row .trk i{display:block;height:100%;border-radius:99px;transition:width .35s}
+.row .vv{text-align:right;color:var(--muted);font-size:14px}
+
+/* stacked chart */
+.chart{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;margin-top:20px}
+.yax{position:relative;height:220px}
+.yax span{position:absolute;right:0;transform:translateY(50%);font-size:11px;font-weight:600;color:var(--muted)}
+.plot{position:relative;height:220px;border-bottom:1px solid var(--line)}
+.gl{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.1)}
+.cols{position:absolute;inset:0;display:flex;align-items:flex-end;gap:clamp(2px,.7%,6px)}
+.col{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end}
+.stack{width:100%;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
+.stack i{display:block;min-height:1px}
+.xl{grid-column:2;display:flex;gap:clamp(2px,.7%,6px);margin-top:6px}
+.xl span{flex:1;min-width:0;text-align:center;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:visible}
+
+/* clock */
+.clock .plot{height:150px}
+.hb{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end}
+.hb i{display:block;width:100%;border-radius:5px 5px 0 0;background:var(--sky)}
+.hb.pk i{background:var(--sun)}
+
+/* weeks table */
+.weeks{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.wrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px 14px;align-items:center;text-align:left;width:100%;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.wrow:hover{border-color:var(--muted)}
+.wrow[aria-current="true"]{border-color:var(--paper);box-shadow:0 0 0 1px var(--paper)}
+.wrow .wl{font-weight:700}
+.wrow .wl small{display:block;font-weight:400;color:var(--muted)}
+.wrow .mm{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}
+.wrow .mm i{display:block;height:100%;background:var(--paper);border-radius:99px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07)}
+.tag i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.wrow .ta{grid-column:1/-1;font-size:13px;color:var(--muted)}
+
+.empty{padding:28px 0 8px}
+.note{margin-top:26px;font-size:14px;color:var(--muted);max-width:68ch}
+.note h3{font:700 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.note p+p{margin-top:8px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--paper);color:var(--ink);font-weight:600;font-size:13px;padding:7px 10px;border-radius:10px;max-width:260px;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .08s}
+#tip.on{opacity:1}
+
+@media (max-width:560px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row .trk{grid-column:1/-1;order:3}
+  .wrow{grid-template-columns:1fr}
+  .tags{justify-content:flex-start}
+  .seg button{padding:7px 13px}
+  .cal{gap:3px}
+  .cell{border-radius:5px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">On <i>repeat</i></div>
+    <div class="seg" role="group" aria-label="Time range">
+      <button type="button" id="b-season" aria-pressed="true">Season</button>
+      <button type="button" id="b-week" aria-pressed="false">Week</button>
+      <button type="button" id="b-day" aria-pressed="false">Day</button>
+    </div>
+    <div class="picker" id="picker" hidden>
+      <button type="button" id="prev" aria-label="Previous">&#8249;</button>
+      <select id="sel" aria-label="Choose a period"></select>
+      <button type="button" id="next" aria-label="Next">&#8250;</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main" aria-live="polite">
+  <section class="card hero" id="hero"><p class="eyebrow">Loading your plays</p></section>
+  <section class="panel" id="calendar"></section>
+  <div id="body"></div>
+  <section class="panel" id="weeks"></section>
+  <section class="note" id="note">
+    <h3>How this is worked out</h3>
+    <p>Plays come from weekly Spotify play-history sheets, from 1 October 2026 to the latest day shown. Repeat plays count every time; a row that appears in two sheets counts once.</p>
+    <p>Minutes use each track's full length, so a skipped track still counts in full. Genres are my estimate for each artist, with Christmas picked out by track title. Moods are inferred from tempo and genre, not measured by Spotify, so treat them as a rough read.</p>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+'use strict';
+var GC={'House & Nu-disco':'#7C5CFF','Disco & Funk':'#FF6FB5','Soul & R&B':'#FF9F1C','Pop':'#39B6FF','Indie & Alt':'#2EE6A6','Rock & Britpop':'#FFD23F','Singer-songwriter':'#B8F25A','Hip-Hop':'#9A94B8','Jazz & Swing':'#C9A7FF','Chill & Classical':'#6FD3D0','Christmas':'#FF3B3B'};
+var MC={'Dancefloor':'#7C5CFF','Festive':'#FF3B3B','Groove':'#FF9F1C','Feel-good':'#FFD23F','Wistful':'#39B6FF','Mellow':'#2EE6A6','Throwback':'#FF6FB5'};
+var MN={'Dancefloor':'House and disco at 118 BPM or faster.','Festive':'Christmas songs, spotted by title.','Groove':'Warm, mid-tempo soul, disco and funk.','Feel-good':'Upbeat pop, indie and rock with a bounce.','Wistful':'Slower indie, pop and singer-songwriter.','Mellow':'Slow soul, jazz and quiet instrumentals.','Throwback':'Britpop and classic rock at a stride.'};
+var PERSONA={'Dancefloor':'The Dancefloor Devotee','Festive':'The Early Christmas Convert','Groove':'The Groove Hunter','Feel-good':'The Sunshine Shuffler','Wistful':'The Window Seat Romantic','Mellow':'The Slow Burner','Throwback':'The Britpop Time Traveller'};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var NF=new Intl.NumberFormat('en-GB');
+var START='',END='';
+var P=[],W=[],ALLDAYS=[];
+var S={scope:'season',week:0,day:END,mode:'minutes',cad:'genre'};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pd(i){return new Date(i+'T12:00:00Z')}
+function add(i,n){var d=pd(i);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function monOf(i){return add(i,-((pd(i).getUTCDay()+6)%7))}
+function fs(i){var d=pd(i);return d.getUTCDate()+' '+MON[d.getUTCMonth()]}
+function fd(i){var d=pd(i);return DOW[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]}
+function fh(h){return h===0?'12am':h<12?h+'am':h===12?'12pm':(h-12)+'pm'}
+function ft(t){var h=+t.slice(11,13),m=t.slice(14,16);return (h%12||12)+':'+m+(h<12?'am':'pm')}
+function lum(hex){var c=[1,3,5].map(function(i){var v=parseInt(hex.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function inkOn(bg){var L=lum(bg);return (L+.05)/(lum('#14101F')+.05)>=1.05/(L+.05)?'#14101F':'#FFFFFF'}
+function tally(list,key,val){var m={};list.forEach(function(p){m[p[key]]=(m[p[key]]||0)+val(p)});return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)})}
+function mins(p){return p.d/60}
+function r0(x){return NF.format(Math.round(x))}
+
+/* ---------- aggregation ---------- */
+function scoped(){
+  if(S.scope==='season')return P;
+  if(S.scope==='week'){var w=W[S.week];return P.filter(function(p){return p.day>=w.from&&p.day<=w.to})}
+  return P.filter(function(p){return p.day===S.day});
+}
+function agg(L){
+  var a={n:L.length,mins:0,bpm:0,days:{},hours:[],arts:{},trk:{}};
+  for(var h=0;h<24;h++)a.hours.push(0);
+  L.forEach(function(p){
+    var m=mins(p);a.mins+=m;a.bpm+=p.b;a.days[p.day]=(a.days[p.day]||0)+m;a.hours[p.hour]+=m;
+    var ar=a.arts[p.a]||(a.arts[p.a]={name:p.a,n:0,m:0,t:{}});ar.n++;ar.m+=m;ar.t[p.s]=(ar.t[p.s]||0)+1;
+    var k=p.s+'\u0001'+p.a;var t=a.trk[k]||(a.trk[k]={s:p.s,a:p.a,n:0,m:0});t.n++;t.m+=m;
+  });
+  a.avgBpm=a.n?a.bpm/a.n:0;
+  a.artists=Object.keys(a.arts).map(function(k){return a.arts[k]}).sort(function(x,y){return y.n-x.n||y.m-x.m||(x.name<y.name?-1:1)});
+  a.tracks=Object.keys(a.trk).map(function(k){return a.trk[k]}).sort(function(x,y){return y.n-x.n||y.m-x.m||(x.s<y.s?-1:1)});
+  a.genres=tally(L,'g',mins);a.moods=tally(L,'m',mins);
+  a.nDays=Object.keys(a.days).length;
+  return a;
+}
+function dayList(from,to){var o=[];for(var d=from;d<=to;d=add(d,1))o.push(d);return o}
+
+/* ---------- tooltip ---------- */
+var tip=$('tip'),tipT=0;
+function showTip(txt,e){tip.textContent=txt;tip.classList.add('on');moveTip(e)}
+function moveTip(e){var w=tip.offsetWidth,h=tip.offsetHeight,x=e.clientX+14,y=e.clientY-h-12;if(x+w>innerWidth-8)x=innerWidth-w-8;if(x<8)x=8;if(y<8)y=e.clientY+18;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.classList.remove('on')}
+document.addEventListener('pointerover',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t&&e.pointerType!=='touch')showTip(t.getAttribute('data-tip'),e)});
+document.addEventListener('pointermove',function(e){if(tip.classList.contains('on')&&e.pointerType!=='touch')moveTip(e)});
+document.addEventListener('pointerout',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t&&e.pointerType!=='touch')hideTip()});
+document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t&&e.pointerType==='touch'){showTip(t.getAttribute('data-tip'),e);clearTimeout(tipT);tipT=setTimeout(hideTip,2400)}else if(e.pointerType==='touch')hideTip()});
+addEventListener('scroll',hideTip,{passive:true});
+
+/* ---------- scope controls ---------- */
+function label(){
+  if(S.scope==='season')return fs(START)+' to '+fs(END)+' 2026';
+  if(S.scope==='week'){var w=W[S.week];return fs(w.from)+' to '+fs(w.to)}
+  return fd(S.day);
+}
+function setScope(sc){
+  if(sc===S.scope)return;
+  if(sc==='week'){var m=monOf(S.day);for(var i=0;i<W.length;i++)if(W[i].start===m)S.week=i}
+  if(sc==='day'){var w=W[S.week];var best=null,bm=-1;var by={};P.forEach(function(p){if(p.day>=w.from&&p.day<=w.to)by[p.day]=(by[p.day]||0)+mins(p)});Object.keys(by).forEach(function(d){if(by[d]>bm){bm=by[d];best=d}});S.day=(S.scope==='week'&&best)?best:S.day}
+  S.scope=sc;go();
+}
+function hashOf(){return S.scope==='season'?'#season':S.scope==='week'?'#week-'+W[S.week].start:'#day-'+S.day}
+function fromHash(){
+  var h=location.hash.slice(1),m;
+  if(m=/^week-(\d{4}-\d{2}-\d{2})$/.exec(h)){for(var i=0;i<W.length;i++)if(W[i].start===monOf(m[1])){S.scope='week';S.week=i;return}}
+  else if(m=/^day-(\d{4}-\d{2}-\d{2})$/.exec(h)){if(m[1]>=START&&m[1]<=END){S.scope='day';S.day=m[1];return}}
+  S.scope='season';
+}
+function go(){try{history.replaceState(null,'',hashOf())}catch(e){}render()}
+function fillPicker(){
+  var sel=$('sel'),h='';
+  if(S.scope==='week'){W.forEach(function(w,i){h+='<option value="'+i+'"'+(i===S.week?' selected':'')+'>'+esc(fs(w.from)+' to '+fs(w.to))+'</option>'})}
+  else if(S.scope==='day'){ALLDAYS.forEach(function(d){var m=0;P.forEach(function(p){if(p.day===d)m+=mins(p)});h+='<option value="'+d+'"'+(d===S.day?' selected':'')+'>'+esc(fd(d)+(m?'  ('+r0(m)+' min)':'  (quiet)'))+'</option>'})}
+  sel.innerHTML=h;
+  $('picker').hidden=S.scope==='season';
+  var idx=S.scope==='week'?S.week:ALLDAYS.indexOf(S.day),max=S.scope==='week'?W.length-1:ALLDAYS.length-1;
+  $('prev').disabled=idx<=0;$('next').disabled=idx>=max;
+  ['season','week','day'].forEach(function(k){$('b-'+k).setAttribute('aria-pressed',String(S.scope===k))});
+}
+function step(n){
+  if(S.scope==='week')S.week=Math.max(0,Math.min(W.length-1,S.week+n));
+  else if(S.scope==='day'){var i=ALLDAYS.indexOf(S.day)+n;S.day=ALLDAYS[Math.max(0,Math.min(ALLDAYS.length-1,i))]}
+  go();
+}
+
+/* ---------- sections ---------- */
+function heroHTML(A){
+  if(!A.n)return '<p class="eyebrow">'+esc(label())+'</p><h1 class="big" style="font-size:clamp(48px,14vw,120px);margin:14px 0">Quiet one.</h1><p class="lede">Nothing played in this period. Pick another day from the calendar.</p>';
+  var title=S.scope==='season'?'You played':S.scope==='week'?'That week you played':'That day you played';
+  var hrs=A.mins/60;
+  var line=hrs>=1.5?'About '+(Math.round(hrs*10)/10).toString().replace(/\.0$/,'')+' hours across '+NF.format(A.n)+' plays and '+NF.format(A.artists.length)+' artists.':NF.format(A.n)+' plays from '+NF.format(A.artists.length)+' artists.';
+  var chips='<span class="chip"><b class="num">'+NF.format(A.n)+'</b> plays</span><span class="chip"><b class="num">'+NF.format(A.artists.length)+'</b> artists</span>';
+  var nd=S.scope==='season'?ALLDAYS.length:S.scope==='week'?dayList(W[S.week].from,W[S.week].to).length:1;
+  if(S.scope!=='day')chips+='<span class="chip"><b class="num">'+A.nDays+'/'+nd+'</b> days with music</span>';
+  if(S.scope==='season'){var st=0,best=0,d;for(var i=0;i<ALLDAYS.length;i++){if(A.days[ALLDAYS[i]]){st++;if(st>best)best=st}else st=0}chips+='<span class="chip"><b class="num">'+best+'</b> day streak</span>'}
+  if(S.scope!=='day'){var bd=Object.keys(A.days).sort(function(a,b){return A.days[b]-A.days[a]})[0];chips+='<span class="chip">Biggest day <b>'+esc(fd(bd))+'</b> '+r0(A.days[bd])+' min</span>'}
+  else{var L=scoped();chips+='<span class="chip">First play <b>'+esc(ft(L[0].t))+'</b></span><span class="chip">Last play <b>'+esc(ft(L[L.length-1].t))+'</b></span>'}
+  return '<p class="eyebrow">'+esc(label())+'</p><p class="lede" style="margin-top:14px">'+title+'</p><div class="big count" aria-label="'+r0(A.mins)+' minutes">'+r0(A.mins)+'</div><p class="unit">minutes of music</p><p class="lede sub" style="margin-top:14px">'+esc(line)+'</p><div class="chips">'+chips+'</div>';
+}
+
+function calHTML(){
+  var pm=S.mode,byDay={};
+  P.forEach(function(p){var o=byDay[p.day]||(byDay[p.day]={m:0,g:{},k:{}});var m=mins(p);o.m+=m;o.g[p.g]=(o.g[p.g]||0)+m;o.k[p.m]=(o.k[p.m]||0)+m});
+  var maxM=0;Object.keys(byDay).forEach(function(d){if(byDay[d].m>maxM)maxM=byDay[d].m});
+  function dom(o){var b=null,bv=-1;Object.keys(o).forEach(function(k){if(o[k]>bv){bv=o[k];b=k}});return b}
+  var h='<style>.cal{grid-template-columns:22px repeat('+W.length+',minmax(0,1fr))}</style><div class="head-row"><div><p class="eyebrow">Day by day</p><h2 class="title">Your listening calendar</h2></div><div class="tabs" role="group" aria-label="Colour days by">';
+  [['minutes','Minutes'],['genre','Genre'],['mood','Mood']].forEach(function(t){h+='<button type="button" data-mode="'+t[0]+'" aria-pressed="'+(S.mode===t[0])+'">'+t[1]+'</button>'});
+  h+='</div></div><div class="cal" role="group" aria-label="Calendar of listening days">';
+  h+='<span></span>';
+  var prevM=-1;
+  W.forEach(function(w){var m=pd(w.from).getUTCMonth();h+='<span class="ml">'+(m!==prevM?MON[m]:'')+'</span>';prevM=m});
+  var wk=S.scope==='week'?W[S.week]:null;
+  for(var r=0;r<7;r++){
+    h+='<span class="dl">'+['M','','W','','F','',''][r]+'</span>';
+    W.forEach(function(w){
+      var d=add(w.start,r);
+      if(d<START||d>END){h+='<span class="cell off"></span>';return}
+      var o=byDay[d],bg='',tipt=fd(d)+': ';
+      if(!o){bg='';tipt+='nothing played'}
+      else if(pm==='minutes'){bg='rgba(138,107,255,'+(0.2+0.8*Math.pow(o.m/maxM,.8)).toFixed(2)+')';tipt+=r0(o.m)+' min'}
+      else if(pm==='genre'){var g=dom(o.g);bg=GC[g];tipt+=g+', '+r0(o.m)+' min'}
+      else{var k=dom(o.k);bg=MC[k];tipt+=k+', '+r0(o.m)+' min'}
+      var cls='cell'+(S.scope==='day'&&S.day===d?' sel':'')+(wk&&d>=wk.from&&d<=wk.to?' wk':'');
+      h+='<button type="button" class="'+cls+'" data-day="'+d+'" data-tip="'+esc(tipt)+'" aria-label="'+esc(tipt)+'"'+(bg?' style="background:'+bg+'"':'')+'></button>';
+    });
+  }
+  h+='</div><div class="legend">';
+  if(pm==='minutes')h+='<span>Fewer minutes <span class="ramp"></span> more minutes</span>';
+  else{var used={};Object.keys(byDay).forEach(function(d){used[dom(pm==='genre'?byDay[d].g:byDay[d].k)]=1});var C=pm==='genre'?GC:MC;Object.keys(C).forEach(function(k){if(used[k])h+='<span><i style="background:'+C[k]+'"></i>'+esc(k)+'</span>'})}
+  h+='</div><p class="sub" style="margin-top:10px;font-size:13px;color:var(--muted)">Select a day to open it. Rows run Monday to Sunday.</p>';
+  return h;
+}
+
+function artistHTML(A){
+  var top=A.artists[0],tt=Object.keys(top.t).sort(function(a,b){return top.t[b]-top.t[a]})[0];
+  var fz=top.name.length>14?'clamp(34px,9.4vw,76px)':top.name.length>8?'clamp(42px,12vw,100px)':'clamp(52px,15vw,120px)';
+  var h='<p class="eyebrow">Top artist</p><div class="big" style="font-size:'+fz+'">'+esc(top.name)+'</div><p class="lede">'+NF.format(top.n)+(top.n===1?' play':' plays')+', '+r0(top.m)+' minutes. Most played: '+esc(tt)+(top.t[tt]>1?' ('+top.t[tt]+')':'')+'.</p><ol class="rank">';
+  var mx=A.artists[0].n;
+  A.artists.slice(0,5).forEach(function(a,i){h+='<li><span class="n">'+(i+1)+'</span><span class="t">'+esc(a.name)+'<span class="bar-m" style="width:'+Math.max(6,a.n/mx*100)+'%"></span></span><span class="v num">'+a.n+(a.n===1?' play':' plays')+'</span></li>'});
+  return h+'</ol>';
+}
+function songsHTML(A){
+  var h='<p class="eyebrow">Top songs</p><h2 class="title">'+(A.tracks[0].n>1?'On repeat':'Everything once')+'</h2>';
+  if(A.tracks[0].n>1)h+='<p class="lede" style="margin-top:10px">'+esc(A.tracks[0].s)+' came back '+A.tracks[0].n+' times.</p>';
+  h+='<ol class="rank">';
+  A.tracks.slice(0,5).forEach(function(t,i){h+='<li><span class="n">'+(i+1)+'</span><span class="t">'+esc(t.s)+'<small>'+esc(t.a)+'</small></span><span class="v num">'+t.n+(t.n===1?' play':' plays')+'</span></li>'});
+  return h+'</ol>';
+}
+
+function nice(max){var raw=max/4||1,mag=Math.pow(10,Math.floor(Math.log10(raw))),m=[1,2,2.5,5,10].filter(function(x){return x*mag>=raw})[0]*mag;return {step:m,max:Math.ceil(max/m)*m}}
+function buckets(L){
+  var B=[];
+  if(S.scope==='season'){W.forEach(function(w){B.push({key:w.from,lab:'Week of '+fs(w.from),xl:'',from:w.from,to:w.to,list:[]})})
+    L.forEach(function(p){for(var i=0;i<W.length;i++)if(p.day>=W[i].from&&p.day<=W[i].to){B[i].list.push(p);break}});
+    var pm=-1;B.forEach(function(b){var m=pd(b.from).getUTCMonth();if(m!==pm)b.xl=MON[m];pm=m})}
+  else if(S.scope==='week'){var w=W[S.week];dayList(add(w.start,0),add(w.start,6)).forEach(function(d){B.push({key:d,lab:fd(d),xl:DOW[pd(d).getUTCDay()],list:[]})});
+    L.forEach(function(p){B.forEach(function(b){if(b.key===p.day)b.list.push(p)})})}
+  else{for(var h=0;h<24;h++)B.push({key:h,lab:fh(h),xl:h%3===0?fh(h):'',list:[]});L.forEach(function(p){B[p.hour].list.push(p)})}
+  return B;
+}
+function cadenceHTML(L){
+  var isG=S.cad==='genre',C=isG?GC:MC,key=isG?'g':'m';
+  var B=buckets(L);
+  B.forEach(function(b){b.tot=0;b.c={};b.list.forEach(function(p){var m=mins(p);b.tot+=m;b.c[p[key]]=(b.c[p[key]]||0)+m})});
+  var max=0;B.forEach(function(b){if(b.tot>max)max=b.tot});
+  var nz=nice(max||1);
+  var order=tally(L,key,mins).map(function(x){return x[0]});
+  var unit=S.scope==='season'?'week':S.scope==='week'?'day':'hour';
+  var h='<div class="chart" role="img" aria-label="'+(isG?'Genres':'Moods')+' by '+unit+', minutes"><div class="yax">';
+  for(var v=0;v<=nz.max+0.001;v+=nz.step)h+='<span style="bottom:'+(v/nz.max*100)+'%">'+NF.format(v)+'</span>';
+  h+='</div><div class="plot">';
+  for(var v2=nz.step;v2<=nz.max+0.001;v2+=nz.step)h+='<div class="gl" style="bottom:'+(v2/nz.max*100)+'%"></div>';
+  h+='<div class="cols">';
+  B.forEach(function(b){
+    var tt=b.lab+': '+r0(b.tot)+' min';
+    h+='<div class="col"><div class="stack" style="height:'+(b.tot/nz.max*100)+'%">';
+    order.forEach(function(k){if(b.c[k]){var t=b.lab+'\n'+k+': '+r0(b.c[k])+' min ('+Math.round(b.c[k]/b.tot*100)+'%)';h+='<i style="flex-grow:'+b.c[k].toFixed(2)+';background:'+C[k]+'" data-tip="'+esc(t)+'"></i>'}});
+    h+='</div></div>';
+  });
+  h+='</div></div><div class="xl">';
+  B.forEach(function(b){h+='<span>'+esc(b.xl)+'</span>'});
+  h+='</div></div>';
+  h+='<div class="legend">';order.forEach(function(k){h+='<span><i style="background:'+C[k]+'"></i>'+esc(k)+'</span>'});h+='</div>';
+  return h;
+}
+function rowsHTML(items,C,tot){
+  var mx=items[0]?items[0][1]:1,h='<div class="rows">';
+  items.slice(0,6).forEach(function(it){h+='<div class="row"><span>'+esc(it[0])+'</span><span class="trk"><i style="width:'+Math.max(3,it[1]/mx*100)+'%;background:'+C[it[0]]+'"></i></span><span class="vv num">'+Math.round(it[1]/tot*100)+'% &middot; '+r0(it[1])+'m</span></div>'});
+  return h+'</div>';
+}
+function genreHTML(A,L){
+  var g=A.genres[0],pct=Math.round(g[1]/A.mins*100);
+  var h='<div class="head-row"><div><p class="eyebrow">Genres</p><h2 class="title" style="color:'+GC[g[0]]+'">'+esc(g[0])+'</h2><p class="sub" style="color:var(--muted)">'+pct+'% of your minutes, '+r0(g[1])+' in all.</p></div></div>';
+  h+=rowsHTML(A.genres,GC,A.mins);
+  var unit=S.scope==='season'?'Week by week':S.scope==='week'?'Day by day':'Hour by hour';
+  h+='<div class="head-row" style="margin-top:26px"><div><p class="eyebrow">'+unit+'</p></div><div class="tabs" role="group" aria-label="Chart shows">';
+  [['genre','Genres'],['mood','Moods']].forEach(function(t){h+='<button type="button" data-cad="'+t[0]+'" aria-pressed="'+(S.cad===t[0])+'">'+t[1]+'</button>'});
+  h+='</div></div>'+cadenceHTML(L);
+  return h;
+}
+function moodHTML(A){
+  var m=A.moods[0],bg=MC[m[0]],pct=Math.round(m[1]/A.mins*100);
+  var rest=A.moods.slice(1,4).map(function(x){return '<span class="chip" style="background:rgba(20,16,31,.2)"><b>'+Math.round(x[1]/A.mins*100)+'%</b> '+esc(x[0])+'</span>'}).join('');
+  return {bg:bg,fg:inkOn(bg),html:'<p class="eyebrow">Your mood</p><div class="big" style="font-size:clamp(44px,12.5vw,118px);margin:12px 0 10px">'+esc(m[0])+'</div><p class="lede">'+pct+'% of your minutes. '+esc(MN[m[0]])+'</p><div class="chips">'+rest+'</div>'};
+}
+function clockHTML(A){
+  var mx=0,pk=0;A.hours.forEach(function(v,i){if(v>mx){mx=v;pk=i}});
+  var part=pk>=5&&pk<11?'morning':pk>=11&&pk<17?'afternoon':pk>=17&&pk<22?'evening':'night';
+  var title=S.scope==='day'?'Peak at '+fh(pk):'You listen in the '+part;
+  var nz=nice(mx||1);
+  var h='<p class="eyebrow">Listening clock</p><h2 class="title">'+esc(title)+'</h2><p class="sub" style="color:var(--muted)">Most minutes start around '+fh(pk)+', '+r0(mx)+' in that hour.</p><div class="chart" role="img" aria-label="Minutes by hour of day"><div class="yax" style="height:150px">';
+  for(var v=0;v<=nz.max+0.001;v+=nz.step)h+='<span style="bottom:'+(v/nz.max*100)+'%">'+NF.format(v)+'</span>';
+  h+='</div><div class="plot" style="height:150px">';
+  for(var v2=nz.step;v2<=nz.max+0.001;v2+=nz.step)h+='<div class="gl" style="bottom:'+(v2/nz.max*100)+'%"></div>';
+  h+='<div class="cols">';
+  A.hours.forEach(function(v,i){h+='<div class="hb'+(i===pk?' pk':'')+'"><i style="height:'+(v/nz.max*100)+'%" data-tip="'+esc(fh(i)+': '+r0(v)+' min')+'"></i></div>'});
+  h+='</div></div><div class="xl">';
+  A.hours.forEach(function(v,i){h+='<span>'+(i%6===0?esc(fh(i)):'')+'</span>'});
+  return h+'</div></div>';
+}
+function tempoHTML(A,L){
+  var b=A.avgBpm,desc=b<100?'A slow burn.':b<118?'Mid-tempo and easy.':b<=130?'Right in the house pocket.':'Fast and restless.';
+  var bands=[['Under 100',0,100,'#14101F'],['100 to 117',100,118,'#4B3F7A'],['118 to 130',118,131,'#FFFFFF'],['Over 130',131,999,'#FF5A4F']];
+  var h='<p class="eyebrow">Your tempo</p><div class="big bpm">'+Math.round(b)+'</div><p class="lede"><b>BPM on average.</b> '+desc+'</p><div class="bands">';
+  var key='';
+  bands.forEach(function(x){var c=L.filter(function(p){return p.b>=x[1]&&p.b<x[2]}).length,pc=c/L.length*100;h+='<span style="width:'+pc+'%;background:'+x[3]+'" data-tip="'+esc(x[0]+' BPM: '+Math.round(pc)+'% of plays')+'"></span>';key+='<span><i style="background:'+x[3]+';outline:1px solid rgba(20,16,31,.35)"></i>'+x[0]+' '+Math.round(pc)+'%</span>'});
+  return h+'</div><div class="band-key">'+key+'</div>';
+}
+function personaHTML(A){
+  var m=A.moods[0],pct=Math.round(m[1]/A.mins*100),g=A.genres[0][0];
+  return '<p class="eyebrow">Your listening character</p><div class="big">'+esc(PERSONA[m[0]])+'</div><p class="lede">'+pct+'% of your minutes felt '+esc(m[0].toLowerCase())+', led by '+esc(g)+'. Your top artist, '+esc(A.artists[0].name)+', set the tone.</p>';
+}
+function weeksHTML(){
+  var h='<p class="eyebrow">Week by week</p><h2 class="title">Every week, one line</h2><div class="weeks">',mx=0;
+  var rows=W.map(function(w,i){var L=P.filter(function(p){return p.day>=w.from&&p.day<=w.to});var A=agg(L);if(A.mins>mx)mx=A.mins;return {w:w,i:i,A:A}});
+  rows.forEach(function(r){
+    var A=r.A,cur=S.scope==='week'&&S.week===r.i;
+    h+='<button type="button" class="wrow" data-week="'+r.i+'"'+(cur?' aria-current="true"':'')+'><span><span class="wl">'+esc(fs(r.w.from)+' to '+fs(r.w.to))+'<small class="num">'+r0(A.mins)+' min, '+A.n+' plays</small></span><span class="mm"><i style="width:'+(A.mins/mx*100)+'%"></i></span></span>';
+    if(A.n)h+='<span class="tags"><span class="tag"><i style="background:'+GC[A.genres[0][0]]+'"></i>'+esc(A.genres[0][0])+'</span><span class="tag"><i style="background:'+MC[A.moods[0][0]]+'"></i>'+esc(A.moods[0][0])+'</span></span><span class="ta">Top artist: '+esc(A.artists[0].name)+' ('+A.artists[0].n+' plays)</span>';
+    h+='</button>';
+  });
+  return h+'</div>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  fillPicker();
+  var L=scoped(),A=agg(L);
+  $('hero').innerHTML=heroHTML(A);
+  $('calendar').innerHTML=calHTML();
+  var body=$('body');
+  if(!A.n){body.innerHTML='';}
+  else{
+    var m=moodHTML(A);
+    body.innerHTML=
+      '<section class="card artist">'+artistHTML(A)+'</section>'+
+      '<section class="card songs">'+songsHTML(A)+'</section>'+
+      '<section class="panel">'+genreHTML(A,L)+'</section>'+
+      '<section class="card" style="background:'+m.bg+';color:'+m.fg+'">'+m.html+'</section>'+
+      '<section class="panel clock">'+clockHTML(A)+'</section>'+
+      '<section class="card tempo">'+tempoHTML(A,L)+'</section>'+
+      '<section class="card persona">'+personaHTML(A)+'</section>';
+  }
+  $('weeks').innerHTML=weeksHTML();
+}
+
+/* ---------- events ---------- */
+$('b-season').onclick=function(){setScope('season')};
+$('b-week').onclick=function(){setScope('week')};
+$('b-day').onclick=function(){setScope('day')};
+$('prev').onclick=function(){step(-1)};
+$('next').onclick=function(){step(1)};
+$('sel').onchange=function(){if(S.scope==='week')S.week=+this.value;else S.day=this.value;go()};
+$('main').addEventListener('click',function(e){
+  var t;
+  if(t=e.target.closest('[data-day]')){S.day=t.getAttribute('data-day');S.scope='day';go();scrollTo({top:0,behavior:'smooth'})}
+  else if(t=e.target.closest('[data-week]')){S.week=+t.getAttribute('data-week');S.scope='week';go();scrollTo({top:0,behavior:'smooth'})}
+  else if(t=e.target.closest('[data-mode]')){S.mode=t.getAttribute('data-mode');render()}
+  else if(t=e.target.closest('[data-cad]')){S.cad=t.getAttribute('data-cad');render()}
+});
+addEventListener('hashchange',function(){fromHash();render()});
+
+/* ---------- load ---------- */
+fetch('/listening/plays.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(rows){
+  P=rows.map(function(r){return {t:r.t,day:r.t.slice(0,10),hour:+r.t.slice(11,13),s:r.s,a:r.a,d:r.d,b:r.b,g:r.g,m:r.m}});
+  P.sort(function(x,y){return x.t<y.t?-1:1});
+  START=P[0].day;END=P[P.length-1].day;
+  ALLDAYS=dayList(START,END);
+  var ws=monOf(START);
+  while(ws<=END){W.push({start:ws,from:ws<START?START:ws,to:add(ws,6)>END?END:add(ws,6)});ws=add(ws,7)}
+  S.week=W.length-1;S.day=END;
+  fromHash();render();
+}).catch(function(err){
+  $('hero').innerHTML='<p class="eyebrow">Could not load</p><h1 class="big" style="font-size:clamp(40px,10vw,90px);margin:12px 0">No plays to show.</h1><p class="lede">The listening data did not load ('+esc(err.message)+'). Refresh the page to try again.</p>';
+});
+})();
+</script>
+</body>
+</html>
