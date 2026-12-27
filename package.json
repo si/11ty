@@ -15,7 +15,9 @@
     "test-watch": "mocha test/test*.js --watch --watch-files=test/*",
     "clean": "rm -Rf ./_site/posts/*",
     "youtube-sync": "node scripts/youtube-to-micro.js",
-    "youtube-sync:dry": "node scripts/youtube-to-micro.js --dry-run"
+    "youtube-sync:dry": "node scripts/youtube-to-micro.js --dry-run",
+    "instagram-sync": "node scripts/instagram-to-micro.js",
+    "instagram-sync:dry": "node scripts/instagram-to-micro.js --dry-run"
   },
   "pre-push": [
     "build"

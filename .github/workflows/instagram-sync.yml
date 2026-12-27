@@ -1,0 +1,83 @@
+name: Sync Instagram
+
+on:
+  schedule:
+    # Daily at 07:23 UTC
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (print what would be created, no commits)"
+        type: boolean
+        default: true
+      since:
+        description: "Only sync posts from this date (YYYY-MM-DD)"
+        type: string
+
+concurrency:
+  group: instagram-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      INSTAGRAM_SINCE: ${{ inputs.since }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync posts
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            echo "::notice::INSTAGRAM_ACCESS_TOKEN is not set; skipping."
+          elif [ "$DRY_RUN" = "true" ]; then
+            node scripts/instagram-to-micro.js --dry-run
+          else
+            node scripts/instagram-to-micro.js
+          fi
+
+      - name: Commit and push new posts
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add posts/micro/ img/assets/
+          if git diff --staged --quiet; then
+            echo "No new posts to commit."
+          else
+            git commit -m "chore: sync Instagram micro posts"
+            git pull --rebase
+            git push
+          fi
+
+      # The token expires after 60 days. Saving the refreshed one needs a
+      # personal access token with "Secrets: write" on this repo.
+      - name: Refresh access token
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          if [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::GH_SECRETS_TOKEN is not set; the Instagram token will expire after 60 days."
+            exit 0
+          fi
+          # A token under 24 hours old cannot be refreshed yet.
+          if ! NEW_TOKEN=$(node scripts/instagram-to-micro.js --refresh-token); then
+            echo "::warning::Could not refresh the Instagram token."
+            exit 0
+          fi
+          echo "::add-mask::$NEW_TOKEN"
+          printf %s "$NEW_TOKEN" | gh secret set INSTAGRAM_ACCESS_TOKEN

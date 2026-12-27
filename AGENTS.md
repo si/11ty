@@ -263,6 +263,15 @@ Short social-style posts, one file per post at `posts/micro/YYYY/YYYY-MM-DD-HHMM
 - **Images**: put them in `img/assets/YYYY/MM/` and reference them as a Markdown image with alt text.
 - **Feed**: `feed/micro.njk` publishes `/micro/feed/feed.xml` (see "Feeds and social cards" below).
 
+### Instagram sync
+
+`scripts/instagram-to-micro.js` turns Instagram posts into micro posts (tag `instagram`, de-duplicated by `instagramId`). `.github/workflows/instagram-sync.yml` runs it daily. Instagram is the single source: posts are cross-posted from there to Facebook and Threads, so don't auto-post these micro posts back to those.
+
+- **Dry run**: `INSTAGRAM_ACCESS_TOKEN=... npm run instagram-sync:dry`, or run the workflow by hand (dry run is ticked by default).
+- **Start date**: only posts from 2026-12-27 onwards, unless `--since=YYYY-MM-DD` says otherwise.
+- **Images**: saved to `img/assets/YYYY/MM/`, at most 1600px. Videos keep their cover image and link to Instagram. Alt text is generated from the caption, so improve it by hand where it matters.
+- **Secrets**: `INSTAGRAM_ACCESS_TOKEN` (needs a Creator or Business account) and `GH_SECRETS_TOKEN` (fine-grained token with "Secrets: write", so the 60 day Instagram token can be refreshed).
+
 ## Homepage
 
 `index.njk` holds the homepage content and `_includes/layouts/homepage.njk` adds the latest posts, styled under `/* Homepage */` in `css/main.css`.
