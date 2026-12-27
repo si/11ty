@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>On repeat</title>
+<title>Listening</title>
 <meta name="claude:search" content="A personal listening recap styled like a year-end music story, covering every play since 1 October 2026 and updated daily. Shows minutes played, top artists and songs, genres and moods by week, day or hour, a listening calendar and a week-by-week table. Switch between the whole season, a single week or a single day. Bold colour cards on a dark background.">
 <style>
 /* Layout idea: one tall story column. Bright full-bleed colour cards carry the headline facts, dark panels carry the charts. */
@@ -26,7 +26,9 @@ h1,h2,h3,p{margin:0}
 .bar{position:sticky;top:0;z-index:30;background:rgba(20,16,31,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar-in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .brand{font:800 24px/1 var(--display);font-stretch:75%;text-transform:uppercase;letter-spacing:.02em;margin-right:auto}
-.brand i{font-style:normal;color:var(--sun)}
+.home{max-width:860px;margin:0 auto;padding:14px 16px 2px}
+.home a{display:inline-block;border-radius:999px}
+.home img{display:block;width:56px;height:56px;filter:invert(1)}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;padding:7px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
@@ -169,9 +171,10 @@ body.playing .wrap{padding-bottom:200px}
 </style>
 </head>
 <body>
+<div class="home"><a href="/" title="Homepage"><img src="/img/si-disc.svg" width="56" height="56" alt="Si Jobling, home"></a></div>
 <header class="bar">
   <div class="bar-in">
-    <div class="brand">On <i>repeat</i></div>
+    <div class="brand">Listening</div>
     <div class="seg" role="group" aria-label="Time range">
       <button type="button" id="b-season" aria-pressed="true">Season</button>
       <button type="button" id="b-week" aria-pressed="false">Week</button>
