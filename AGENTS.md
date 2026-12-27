@@ -249,7 +249,7 @@ A book log of 121 books, built at build time from frontmatter (no client-side fe
 ### Music (`/music/`)
 
 - `src/pages/music/index.njk` is a hub page listing sections as cards (Liked Music and Listening).
-- `music/listening/index.html` is a self-contained page copied through untouched. It reads `/listening/plays.json`, built by the scripts in `tools/listening/` from the weekly Spotify sheets (plays from 1 October 2026) and refreshed by a daily scheduled task.
+- `music/listening/index.html` is a self-contained page copied through untouched. It reads `/listening/plays.json`, built by the scripts in `tools/listening/` from the weekly Spotify sheets (plays from 1 October 2026) and refreshed by a daily scheduled task. `tools/listening/artist_ids.py` fills `listening/artists.json` (artist name to Spotify ID) so artists and songs play in the floating Spotify player.
 - `src/pages/music/liked.njk` plus `js/music-liked.js` render every Spotify liked track as a shelf of record sleeves. An IFTTT recipe adds a row to a public Google Sheet on each like, and the page reads that sheet in the browser on load, so new likes appear without a rebuild. Cover art is fetched per track from Spotify oEmbed and cached in `localStorage`. Styles are the `.record-*` classes in `css/main.css`.
 - Reading is static and build-time (updated by importing a Rambling Readers export); Music is live and client-side, because likes keep arriving.
 ### Micro posts (`/micro/`)
