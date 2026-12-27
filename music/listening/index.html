@@ -145,6 +145,18 @@ h2.title{font:800 clamp(30px,7vw,48px)/.95 var(--display);font-stretch:75%;text-
 #tip{position:fixed;z-index:50;pointer-events:none;background:var(--paper);color:var(--ink);font-weight:600;font-size:13px;padding:7px 10px;border-radius:10px;max-width:260px;box-shadow:0 6px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .08s}
 #tip.on{opacity:1}
 
+/* Spotify links and the floating player */
+a.sp{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);cursor:pointer}
+a.sp:hover{text-decoration-color:currentColor}
+#player{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(20,16,31,.96);border-top:1px solid var(--line)}
+#player[hidden]{display:none}
+.pl-in{max-width:860px;margin:0 auto}
+.pl-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.pl-top a{color:var(--muted)}
+.pl-top button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer;font-weight:700}
+#pl-frame iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
+body.playing .wrap{padding-bottom:200px}
+
 @media (max-width:560px){
   .row{grid-template-columns:minmax(0,1fr) auto}
   .row .trk{grid-column:1/-1;order:3}
@@ -185,6 +197,12 @@ h2.title{font:800 clamp(30px,7vw,48px)/.95 var(--display);font-stretch:75%;text-
   </section>
 </main>
 <div id="tip" role="tooltip"></div>
+<aside id="player" aria-label="Spotify player" hidden>
+  <div class="pl-in">
+    <div class="pl-top"><a id="pl-open" target="_blank" rel="noopener">Open in Spotify &#8599;</a><button type="button" id="pl-close">Close</button></div>
+    <div id="pl-frame"></div>
+  </div>
+</aside>
 
 <script>
 (function(){
@@ -196,7 +214,7 @@ var PERSONA={'Dancefloor':'The Dancefloor Devotee','Festive':'The Early Christma
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 var NF=new Intl.NumberFormat('en-GB');
 var START='',END='';
-var P=[],W=[],ALLDAYS=[];
+var P=[],W=[],ALLDAYS=[],ARTISTS={};
 var S={scope:'season',week:0,day:END,mode:'minutes',cad:'genre'};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -213,6 +231,32 @@ function tally(list,key,val){var m={};list.forEach(function(p){m[p[key]]=(m[p[ke
 function mins(p){return p.d/60}
 function r0(x){return NF.format(Math.round(x))}
 
+/* ---------- Spotify links ---------- */
+var SP='https://open.spotify.com/';
+function link(url,text,player){return '<a class="sp" href="'+esc(url)+'"'+(player?' data-play="'+esc(player)+'"':' target="_blank" rel="noopener"')+'>'+esc(text)+'</a>'}
+function songLink(s,id){return id?link(SP+'track/'+id,s,'track/'+id):esc(s)}
+/* artists with a known ID open in the player, the rest open a Spotify search in a new tab */
+function artistLink(name){var id=ARTISTS[name];return id?link(SP+'artist/'+id,name,'artist/'+id):link(SP+'search/'+encodeURIComponent(name),name)}
+function idOf(a,title){for(var i=0;i<P.length;i++)if(P[i].a===a&&P[i].s===title&&P[i].i)return P[i].i;return ''}
+
+var ctl=null,want='',loading=false;
+function plainFrame(){$('pl-frame').innerHTML='<iframe title="Spotify player" src="'+SP+'embed/'+want+'" allow="autoplay; encrypted-media; clipboard-write"></iframe>'}
+function play(path){
+  want=path;$('player').hidden=false;document.body.classList.add('playing');$('pl-open').href=SP+path;hideTip();
+  var uri='spotify:'+path.replace('/',':');
+  if(ctl){ctl.loadUri(uri);ctl.play();return}
+  if(loading)return;
+  loading=true;
+  window.onSpotifyIframeApiReady=function(api){
+    var el=document.createElement('div');$('pl-frame').innerHTML='';$('pl-frame').appendChild(el);
+    api.createController(el,{uri:'spotify:'+want.replace('/',':'),width:'100%',height:80},function(c){ctl=c;c.addListener('ready',function(){c.play()})});
+  };
+  var s=document.createElement('script');s.src=SP+'embed/iframe-api/v1';s.async=true;
+  s.onerror=function(){loading=false;s.remove();plainFrame()};
+  document.body.appendChild(s);
+}
+function closePlayer(){$('player').hidden=true;document.body.classList.remove('playing');if(ctl)ctl.pause();else $('pl-frame').innerHTML=''}
+
 /* ---------- aggregation ---------- */
 function scoped(){
   if(S.scope==='season')return P;
@@ -225,7 +269,7 @@ function agg(L){
   L.forEach(function(p){
     var m=mins(p);a.mins+=m;a.bpm+=p.b;a.days[p.day]=(a.days[p.day]||0)+m;a.hours[p.hour]+=m;
     var ar=a.arts[p.a]||(a.arts[p.a]={name:p.a,n:0,m:0,t:{}});ar.n++;ar.m+=m;ar.t[p.s]=(ar.t[p.s]||0)+1;
-    var k=p.s+'\u0001'+p.a;var t=a.trk[k]||(a.trk[k]={s:p.s,a:p.a,n:0,m:0});t.n++;t.m+=m;
+    var k=p.s+'\u0001'+p.a;var t=a.trk[k]||(a.trk[k]={s:p.s,a:p.a,i:'',n:0,m:0});if(p.i)t.i=p.i;t.n++;t.m+=m;
   });
   a.avgBpm=a.n?a.bpm/a.n:0;
   a.artists=Object.keys(a.arts).map(function(k){return a.arts[k]}).sort(function(x,y){return y.n-x.n||y.m-x.m||(x.name<y.name?-1:1)});
@@ -334,16 +378,16 @@ function calHTML(){
 function artistHTML(A){
   var top=A.artists[0],tt=Object.keys(top.t).sort(function(a,b){return top.t[b]-top.t[a]})[0];
   var fz=top.name.length>14?'clamp(34px,9.4vw,76px)':top.name.length>8?'clamp(42px,12vw,100px)':'clamp(52px,15vw,120px)';
-  var h='<p class="eyebrow">Top artist</p><div class="big" style="font-size:'+fz+'">'+esc(top.name)+'</div><p class="lede">'+NF.format(top.n)+(top.n===1?' play':' plays')+', '+r0(top.m)+' minutes. Most played: '+esc(tt)+(top.t[tt]>1?' ('+top.t[tt]+')':'')+'.</p><ol class="rank">';
+  var h='<p class="eyebrow">Top artist</p><div class="big" style="font-size:'+fz+'">'+artistLink(top.name)+'</div><p class="lede">'+NF.format(top.n)+(top.n===1?' play':' plays')+', '+r0(top.m)+' minutes. Most played: '+songLink(tt,idOf(top.name,tt))+(top.t[tt]>1?' ('+top.t[tt]+')':'')+'.</p><ol class="rank">';
   var mx=A.artists[0].n;
-  A.artists.slice(0,5).forEach(function(a,i){h+='<li><span class="n">'+(i+1)+'</span><span class="t">'+esc(a.name)+'<span class="bar-m" style="width:'+Math.max(6,a.n/mx*100)+'%"></span></span><span class="v num">'+a.n+(a.n===1?' play':' plays')+'</span></li>'});
+  A.artists.slice(0,5).forEach(function(a,i){h+='<li><span class="n">'+(i+1)+'</span><span class="t">'+artistLink(a.name)+'<span class="bar-m" style="width:'+Math.max(6,a.n/mx*100)+'%"></span></span><span class="v num">'+a.n+(a.n===1?' play':' plays')+'</span></li>'});
   return h+'</ol>';
 }
 function songsHTML(A){
   var h='<p class="eyebrow">Top songs</p><h2 class="title">'+(A.tracks[0].n>1?'On repeat':'Everything once')+'</h2>';
-  if(A.tracks[0].n>1)h+='<p class="lede" style="margin-top:10px">'+esc(A.tracks[0].s)+' came back '+A.tracks[0].n+' times.</p>';
+  if(A.tracks[0].n>1)h+='<p class="lede" style="margin-top:10px">'+songLink(A.tracks[0].s,A.tracks[0].i)+' came back '+A.tracks[0].n+' times.</p>';
   h+='<ol class="rank">';
-  A.tracks.slice(0,5).forEach(function(t,i){h+='<li><span class="n">'+(i+1)+'</span><span class="t">'+esc(t.s)+'<small>'+esc(t.a)+'</small></span><span class="v num">'+t.n+(t.n===1?' play':' plays')+'</span></li>'});
+  A.tracks.slice(0,5).forEach(function(t,i){h+='<li><span class="n">'+(i+1)+'</span><span class="t">'+songLink(t.s,t.i)+'<small>'+artistLink(t.a)+'</small></span><span class="v num">'+t.n+(t.n===1?' play':' plays')+'</span></li>'});
   return h+'</ol>';
 }
 
@@ -428,7 +472,7 @@ function tempoHTML(A,L){
 }
 function personaHTML(A){
   var m=A.moods[0],pct=Math.round(m[1]/A.mins*100),g=A.genres[0][0];
-  return '<p class="eyebrow">Your listening character</p><div class="big">'+esc(PERSONA[m[0]])+'</div><p class="lede">'+pct+'% of your minutes felt '+esc(m[0].toLowerCase())+', led by '+esc(g)+'. Your top artist, '+esc(A.artists[0].name)+', set the tone.</p>';
+  return '<p class="eyebrow">Your listening character</p><div class="big">'+esc(PERSONA[m[0]])+'</div><p class="lede">'+pct+'% of your minutes felt '+esc(m[0].toLowerCase())+', led by '+esc(g)+'. Your top artist, '+artistLink(A.artists[0].name)+', set the tone.</p>';
 }
 function weeksHTML(){
   var h='<p class="eyebrow">Week by week</p><h2 class="title">Every week, one line</h2><div class="weeks">',mx=0;
@@ -465,6 +509,12 @@ function render(){
 }
 
 /* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-play]');
+  if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();play(a.getAttribute('data-play'));
+});
+$('pl-close').onclick=closePlayer;
 $('b-season').onclick=function(){setScope('season')};
 $('b-week').onclick=function(){setScope('week')};
 $('b-day').onclick=function(){setScope('day')};
@@ -481,8 +531,9 @@ $('main').addEventListener('click',function(e){
 addEventListener('hashchange',function(){fromHash();render()});
 
 /* ---------- load ---------- */
-fetch('/listening/plays.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(rows){
-  P=rows.map(function(r){return {t:r.t,day:r.t.slice(0,10),hour:+r.t.slice(11,13),s:r.s,a:r.a,d:r.d,b:r.b,g:r.g,m:r.m}});
+var artistIds=fetch('/listening/artists.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});
+fetch('/listening/plays.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(rows){return artistIds.then(function(ids){ARTISTS=ids;return rows})}).then(function(rows){
+  P=rows.map(function(r){return {t:r.t,day:r.t.slice(0,10),hour:+r.t.slice(11,13),s:r.s,a:r.a,d:r.d,b:r.b,g:r.g,m:r.m,i:r.i}});
   P.sort(function(x,y){return x.t<y.t?-1:1});
   START=P[0].day;END=P[P.length-1].day;
   ALLDAYS=dayList(START,END);

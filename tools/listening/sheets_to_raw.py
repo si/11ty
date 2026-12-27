@@ -34,7 +34,7 @@ for path in dumps:
                 dur, bpm = (float(v[i]) if len(v) > i and v[i] else 0 for i in (6, 7))
                 if t < START:
                     continue
-                plays[(t, v[1], v[2])] = [t, v[1], v[2], dur, bpm]
+                plays[(t, v[1], v[2])] = [t, v[1], v[2], dur, bpm, v[3] if len(v) > 3 else ""]
                 n += 1
     print(d["properties"]["title"], n, "rows")
 with open(rawp, "w") as f:

@@ -2,7 +2,7 @@
 """Tag raw plays with genre and mood for the /listening page.
 
 Usage: build_listening.py raw_plays.json genres.json out/plays.json
-raw_plays.json: [[iso_timestamp, title, artist, duration_s, bpm], ...] (already deduped, date-filtered)
+raw_plays.json: [[iso_timestamp, title, artist, duration_s, bpm, spotify_track_id?], ...] (already deduped, date-filtered)
 genres.json: artist -> genre map plus Christmas settings. Add new artists there.
 Prints artists that fell back to the tempo guess so they can be added to genres.json.
 """
@@ -34,10 +34,10 @@ def mood(g, b):
     if g == "Hip-Hop": return "Feel-good" if b >= 105 else "Groove"
     return "Feel-good"
 out = []; fallback = collections.Counter()
-for t, s, a, d, b in json.load(open(raw)):
+for t, s, a, d, b, *rest in json.load(open(raw)):
     g = genre(a, s, t[:10], b)
     if a not in G and g != XM: fallback[a] += 1
-    out.append({"t": t[:16], "s": SUFFIX.sub("", s), "a": a, "d": round(d), "b": round(b, 1), "g": g, "m": mood(g, b)})
+    out.append({"t": t[:16], "s": SUFFIX.sub("", s), "a": a, "d": round(d), "b": round(b, 1), "g": g, "m": mood(g, b), **({"i": rest[0]} if rest and rest[0] else {})})
 out.sort(key=lambda o: o["t"])
 with open(outp, "w") as f:
     f.write("[\n" + ",\n".join(json.dumps(o, ensure_ascii=False, separators=(",", ":")) for o in out) + "\n]")
