@@ -654,7 +654,7 @@ hr {
   border-bottom: 1px solid #eee;
 }
 figcaption {
-  color: #ccc;
+  color: #555;
   margin-top: 0.75em;
   font-size: 80%;
 }
@@ -2733,7 +2733,6 @@ article > ol:not([class]) {
 .okra-figure figcaption {
   margin-top: 0.5em;
   font-size: 0.85em;
-  opacity: 0.75;
 }
 
 .okra-nav__home {
@@ -2762,7 +2761,6 @@ article > ol:not([class]) {
 .okra-sample figcaption {
   margin-bottom: 0.4em;
   font-size: 0.85em;
-  opacity: 0.75;
 }
 
 .okra-sample .okra-postit {
