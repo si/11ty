@@ -1,6 +1,6 @@
 ---
 title: "Okra"
-description: "OKRs with Actions: a free, post-it sized way of making OKRs visible, achievable and something you learn from."
+description: "OKRs with Actions: a simple post-it sized way of making OKRs visible, achievable and something you learn from."
 date: 2026-12-17
 image: "/img/assets/2026/12/okra-plant.png"
 imageAlt: "A stylised okra pod, the icon for Okra"
@@ -36,11 +36,11 @@ When the time-box ends, flip it over and write what came out: the result and wha
 
 ## The ideas behind it
 
-- **Start small.** Make the smallest Okra you can name before making a big one. [More](/okra/start-small/)
-- **Experiments, not commitments.** The big goal is a hypothesis; small Okras test it. [More](/okra/experiments/)
-- **Proof, not ticks.** An action isn't done until it leaves something you can point at. [More](/okra/streaks-and-artefacts/)
-- **Cadence follows the work.** Quarters are checkpoints, not deadlines. [More](/okra/cadence-and-review/)
-- **Free first, tools second.** Paper works. An agent and a second brain make it easier. [More](/okra/agents-and-the-second-brain/)
+- **[Start small](/okra/start-small/).** Make the smallest Okra you can name before making a big one. 
+- **[Experiments, not commitments](/okra/experiments/).** The big goal is a hypothesis; small Okras test it. 
+- **[Proof, not ticks](/okra/streaks-and-artefacts/).** An action isn't done until it leaves something you can point at. 
+- **[Cadence follows the work](/okra/cadence-and-review/).** Quarters are checkpoints, not deadlines.
+- **[Free first, tools second](/okra/agents-and-the-second-brain/).** Paper works. An agent and a second brain make it easier. 
 
 ## Explore
 
