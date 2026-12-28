@@ -88,7 +88,7 @@
     {
       "date": "2026-08-17",
       "guesses": [
-        { "score": 96, "emoji": "🥇", "garyScore": 92, "garyEmoji": "🏆", "diff": 4 },
+        { "score": 96, "emoji": "🏅", "garyScore": 92, "garyEmoji": "🏆", "diff": 4 },
         { "score": 95, "emoji": "🏆", "garyScore": 93, "garyEmoji": "🏆", "diff": 2 },
         { "score": 80, "emoji": "✨", "garyScore": 82, "garyEmoji": "🌟", "diff": -2 },
         { "score": 64, "emoji": "🤭", "garyScore": 80, "garyEmoji": "✨", "diff": -16 },
@@ -104,7 +104,7 @@
     {
       "date": "2026-08-18",
       "guesses": [
-        { "score": 97, "emoji": "🥇", "garyScore": 95, "garyEmoji": "🥉", "diff": 2 },
+        { "score": 97, "emoji": "🏅", "garyScore": 95, "garyEmoji": "🥉", "diff": 2 },
         { "score": 86, "emoji": "😄", "garyScore": 92, "garyEmoji": "🏆", "diff": -6 },
         { "score": 98, "emoji": "🔥", "garyScore": 49, "garyEmoji": "😰", "diff": 49 },
         { "score": 69, "emoji": "😄", "garyScore": 76, "garyEmoji": "🤗", "diff": -7 },
@@ -171,7 +171,7 @@
         { "score": 98, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 2 },
         { "score": 90, "emoji": "🎉", "garyScore": 92, "garyEmoji": "🏆", "diff": -2 },
         { "score": 87, "emoji": "🎓", "garyScore": 80, "garyEmoji": "🌞", "diff": 7 },
-        { "score": 93, "emoji": "👑", "garyScore": 95, "garyEmoji": "🥇", "diff": -2 },
+        { "score": 93, "emoji": "👑", "garyScore": 95, "garyEmoji": "🏅", "diff": -2 },
         { "score": 69, "emoji": "😄", "garyScore": 68, "garyEmoji": "😄", "diff": 1 }
       ],
       "finalScore": 848,
@@ -184,7 +184,7 @@
     {
       "date": "2026-08-23",
       "guesses": [
-        { "score": 97, "emoji": "🥇", "garyScore": 98, "garyEmoji": "🎯", "diff": -1 },
+        { "score": 97, "emoji": "🏅", "garyScore": 98, "garyEmoji": "🎯", "diff": -1 },
         { "score": 87, "emoji": "🎓", "garyScore": 75, "garyEmoji": "🙂", "diff": 12 },
         { "score": 80, "emoji": "✨", "garyScore": 87, "garyEmoji": "🎓", "diff": -7 },
         { "score": 82, "emoji": "✨", "garyScore": 78, "garyEmoji": "😂", "diff": 4 },
@@ -200,7 +200,7 @@
     {
       "date": "2026-08-24",
       "guesses": [
-        { "score": 97, "emoji": "🥇", "garyScore": 94, "garyEmoji": "🥇", "diff": 3 },
+        { "score": 97, "emoji": "🏅", "garyScore": 94, "garyEmoji": "🏅", "diff": 3 },
         { "score": 100, "emoji": "🎯", "garyScore": 100, "garyEmoji": "🎯", "diff": 0 },
         { "score": 89, "emoji": "🎉", "garyScore": 58, "garyEmoji": "😑", "diff": 31 },
         { "score": 78, "emoji": "👏", "garyScore": 87, "garyEmoji": "🎉", "diff": -9 },
@@ -248,7 +248,7 @@
     {
       "date": "2026-08-28",
       "guesses": [
-        { "score": 95, "emoji": "🏆", "garyScore": 94, "garyEmoji": "🥇", "diff": 1 },
+        { "score": 95, "emoji": "🏆", "garyScore": 94, "garyEmoji": "🏅", "diff": 1 },
         { "score": 97, "emoji": "🥈", "garyScore": 97, "garyEmoji": "🔥", "diff": 0 },
         { "score": 80, "emoji": "✨", "garyScore": 86, "garyEmoji": "🎓", "diff": -6 },
         { "score": 80, "emoji": "✨", "garyScore": 89, "garyEmoji": "🎉", "diff": -9 },
@@ -264,7 +264,7 @@
     {
       "date": "2026-08-29",
       "guesses": [
-        { "score": 98, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🥇", "diff": 3 },
+        { "score": 98, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 3 },
         { "score": 78, "emoji": "👏", "garyScore": 86, "garyEmoji": "🎓", "diff": -8 },
         { "score": 91, "emoji": "🎉", "garyScore": 60, "garyEmoji": "🤨", "diff": 31 },
         { "score": 94, "emoji": "🏆", "garyScore": 78, "garyEmoji": "🌞", "diff": 16 },
@@ -281,7 +281,7 @@
       "date": "2026-08-30",
       "guesses": [
         { "score": 90, "emoji": "🎉", "garyScore": 81, "garyEmoji": "🌟", "diff": 9 },
-        { "score": 97, "emoji": "🥇", "garyScore": 98, "garyEmoji": "🎯", "diff": -1 },
+        { "score": 97, "emoji": "🏅", "garyScore": 98, "garyEmoji": "🎯", "diff": -1 },
         { "score": 90, "emoji": "🎉", "garyScore": 93, "garyEmoji": "🏆", "diff": -3 },
         { "score": 81, "emoji": "✨", "garyScore": 80, "garyEmoji": "👏", "diff": 1 },
         { "score": 78, "emoji": "👏", "garyScore": 85, "garyEmoji": "🎓", "diff": -7 }
@@ -296,8 +296,8 @@
     {
       "date": "2026-08-31",
       "guesses": [
-        { "score": 93, "emoji": "👑", "garyScore": 95, "garyEmoji": "🥇", "diff": -2 },
-        { "score": 98, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🥇", "diff": 3 },
+        { "score": 93, "emoji": "👑", "garyScore": 95, "garyEmoji": "🏅", "diff": -2 },
+        { "score": 98, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 3 },
         { "score": 59, "emoji": "😑", "garyScore": 92, "garyEmoji": "🏆", "diff": -33 },
         { "score": 88, "emoji": "🎓", "garyScore": 50, "garyEmoji": "😔", "diff": 38 },
         { "score": 48, "emoji": "😟", "garyScore": 60, "garyEmoji": "😐", "diff": -12 }
@@ -312,7 +312,7 @@
     {
       "date": "2026-09-01",
       "guesses": [
-        { "score": 96, "emoji": "🥇", "garyScore": 91, "garyEmoji": "👑", "diff": 5 },
+        { "score": 96, "emoji": "🏅", "garyScore": 91, "garyEmoji": "👑", "diff": 5 },
         { "score": 100, "emoji": "🎯", "garyScore": 80, "garyEmoji": "🤗", "diff": 20 },
         { "score": 83, "emoji": "🌟", "garyScore": 64, "garyEmoji": "😐", "diff": 19 },
         { "score": 73, "emoji": "😂", "garyScore": 78, "garyEmoji": "😂", "diff": -5 },
@@ -329,10 +329,10 @@
       "date": "2026-09-02",
       "guesses": [
         { "score": 100, "emoji": "🎯", "garyScore": 100, "garyEmoji": "🎯", "diff": 0 },
-        { "score": 95, "emoji": "🏆", "garyScore": 96, "garyEmoji": "🥇", "diff": -1 },
+        { "score": 95, "emoji": "🏆", "garyScore": 96, "garyEmoji": "🏅", "diff": -1 },
         { "score": 78, "emoji": "👏", "garyScore": 76, "garyEmoji": "🤗", "diff": 2 },
         { "score": 74, "emoji": "🤗", "garyScore": 57, "garyEmoji": "😔", "diff": 17 },
-        { "score": 66, "emoji": "🙁", "garyScore": 67, "garyEmoji": "🤨", "diff": -1 }
+        { "score": 66, "emoji": "🙃", "garyScore": 67, "garyEmoji": "🤨", "diff": -1 }
       ],
       "finalScore": 771,
       "garyFinalScore": 720,
@@ -344,9 +344,9 @@
     {
       "date": "2026-09-03",
       "guesses": [
-        { "score": 97, "emoji": "🥇", "garyScore": 99, "garyEmoji": "🎯", "diff": -2 },
+        { "score": 97, "emoji": "🏅", "garyScore": 99, "garyEmoji": "🎯", "diff": -2 },
         { "score": 62, "emoji": "😐", "garyScore": 38, "garyEmoji": "😶", "diff": 24 },
-        { "score": 17, "emoji": "🤯", "garyScore": 95, "garyEmoji": "🥇", "diff": -78 },
+        { "score": 17, "emoji": "🤬", "garyScore": 95, "garyEmoji": "🏅", "diff": -78 },
         { "score": 81, "emoji": "✨", "garyScore": 84, "garyEmoji": "😁", "diff": -3 },
         { "score": 80, "emoji": "✨", "garyScore": 90, "garyEmoji": "👑", "diff": -10 }
       ],
@@ -376,10 +376,10 @@
     {
       "date": "2026-09-05",
       "guesses": [
-        { "score": 80, "emoji": "✨", "garyScore": 74, "garyEmoji": "😨", "diff": 6 },
+        { "score": 80, "emoji": "✨", "garyScore": 74, "garyEmoji": "🙃", "diff": 6 },
         { "score": 80, "emoji": "✨", "garyScore": 97, "garyEmoji": "🔥", "diff": -17 },
         { "score": 82, "emoji": "✨", "garyScore": 87, "garyEmoji": "🎉", "diff": -5 },
-        { "score": 73, "emoji": "😂", "garyScore": 77, "garyEmoji": "☀️", "diff": -4 },
+        { "score": 73, "emoji": "😂", "garyScore": 77, "garyEmoji": "🌞", "diff": -4 },
         { "score": 69, "emoji": "😁", "garyScore": 15, "garyEmoji": "😵", "diff": 54 }
       ],
       "finalScore": 750,
@@ -396,7 +396,7 @@
         { "score": 92, "emoji": "👑", "garyScore": 53, "garyEmoji": "😟", "diff": 39 },
         { "score": 88, "emoji": "🎓", "garyScore": 67, "garyEmoji": "🤨", "diff": 21 },
         { "score": 90, "emoji": "🎉", "garyScore": 85, "garyEmoji": "😁", "diff": 5 },
-        { "score": 49, "emoji": "😱", "garyScore": 58, "garyEmoji": "🤐", "diff": -9 }
+        { "score": 49, "emoji": "🫣", "garyScore": 58, "garyEmoji": "🤫", "diff": -9 }
       ],
       "finalScore": 777,
       "garyFinalScore": 709,
@@ -410,9 +410,9 @@
       "guesses": [
         { "score": 94, "emoji": "🏆", "garyScore": 92, "garyEmoji": "🏆", "diff": 2 },
         { "score": 80, "emoji": "✨", "garyScore": 84, "garyEmoji": "😁", "diff": -4 },
-        { "score": 32, "emoji": "😪", "garyScore": 42, "garyEmoji": "😱", "diff": -10 },
-        { "score": 64, "emoji": "🤔", "garyScore": 52, "garyEmoji": "😱", "diff": 12 },
-        { "score": 63, "emoji": "🤔", "garyScore": 72, "garyEmoji": "🤔", "diff": -9 }
+        { "score": 32, "emoji": "😪", "garyScore": 42, "garyEmoji": "🥶", "diff": -10 },
+        { "score": 64, "emoji": "🫢", "garyScore": 52, "garyEmoji": "🥶", "diff": 12 },
+        { "score": 63, "emoji": "🫢", "garyScore": 72, "garyEmoji": "🫢", "diff": -9 }
       ],
       "finalScore": 619,
       "garyFinalScore": 632,
@@ -427,7 +427,7 @@
         { "score": 95, "emoji": "🏆", "garyScore": 98, "garyEmoji": "🔥", "diff": -3 },
         { "score": 99, "emoji": "🔥", "garyScore": 93, "garyEmoji": "🏆", "diff": 6 },
         { "score": 68, "emoji": "🙂", "garyScore": 98, "garyEmoji": "🎯", "diff": -30 },
-        { "score": 97, "emoji": "🥇", "garyScore": 89, "garyEmoji": "👑", "diff": 8 },
+        { "score": 97, "emoji": "🏅", "garyScore": 89, "garyEmoji": "👑", "diff": 8 },
         { "score": 78, "emoji": "👏", "garyScore": 81, "garyEmoji": "🌟", "diff": -3 }
       ],
       "finalScore": 855,
@@ -456,7 +456,7 @@
     {
       "date": "2026-09-10",
       "guesses": [
-        { "score": 99, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🥇", "diff": 4 },
+        { "score": 99, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 4 },
         { "score": 95, "emoji": "🏆", "garyScore": 98, "garyEmoji": "🔥", "diff": -3 },
         { "score": 100, "emoji": "🎯", "garyScore": 99, "garyEmoji": "🎯", "diff": 1 },
         { "score": 81, "emoji": "✨", "garyScore": 69, "garyEmoji": "😐", "diff": 12 },
@@ -473,10 +473,10 @@
       "date": "2026-09-11",
       "guesses": [
         { "score": 80, "emoji": "✨", "garyScore": 69, "garyEmoji": "😑", "diff": 11 },
-        { "score": 69, "emoji": "😁", "garyScore": 62, "garyEmoji": "🤭", "diff": 7 },
-        { "score": 55, "emoji": "🤭", "garyScore": 66, "garyEmoji": "🤐", "diff": -11 },
+        { "score": 69, "emoji": "😁", "garyScore": 62, "garyEmoji": "🫢", "diff": 7 },
+        { "score": 55, "emoji": "🤫", "garyScore": 66, "garyEmoji": "🤫", "diff": -11 },
         { "score": 47, "emoji": "😟", "garyScore": 97, "garyEmoji": "🔥", "diff": -50 },
-        { "score": 81, "emoji": "✨", "garyScore": 65, "garyEmoji": "😶", "diff": 16 }
+        { "score": 81, "emoji": "✨", "garyScore": 65, "garyEmoji": "🙃", "diff": 16 }
       ],
       "finalScore": 643,
       "garyFinalScore": 749,
@@ -489,7 +489,7 @@
       "date": "2026-09-12",
       "guesses": [
         { "score": 70, "emoji": "😁", "garyScore": 81, "garyEmoji": "🌟", "diff": -11 },
-        { "score": 96, "emoji": "🥇", "garyScore": 93, "garyEmoji": "🏆", "diff": 3 },
+        { "score": 96, "emoji": "🏅", "garyScore": 93, "garyEmoji": "🏆", "diff": 3 },
         { "score": 93, "emoji": "👑", "garyScore": 90, "garyEmoji": "👑", "diff": 3 },
         { "score": 93, "emoji": "👑", "garyScore": 47, "garyEmoji": "😟", "diff": 46 },
         { "score": 78, "emoji": "👏", "garyScore": 80, "garyEmoji": "✨", "diff": -2 }
@@ -504,11 +504,11 @@
     {
       "date": "2026-09-13",
       "guesses": [
-        { "score": 77, "emoji": "☀️", "garyScore": 80, "garyEmoji": "🤗", "diff": -3 },
-        { "score": 97, "emoji": "🥇", "garyScore": 89, "garyEmoji": "👑", "diff": 8 },
-        { "score": 62, "emoji": "😐", "garyScore": 95, "garyEmoji": "🥇", "diff": -33 },
+        { "score": 77, "emoji": "🌞", "garyScore": 80, "garyEmoji": "🤗", "diff": -3 },
+        { "score": 97, "emoji": "🏅", "garyScore": 89, "garyEmoji": "👑", "diff": 8 },
+        { "score": 62, "emoji": "😐", "garyScore": 95, "garyEmoji": "🏅", "diff": -33 },
         { "score": 89, "emoji": "🎉", "garyScore": 80, "garyEmoji": "✨", "diff": 9 },
-        { "score": 67, "emoji": "🙂", "garyScore": 65, "garyEmoji": "🤔", "diff": 2 }
+        { "score": 67, "emoji": "🙂", "garyScore": 65, "garyEmoji": "🫢", "diff": 2 }
       ],
       "finalScore": 766,
       "garyFinalScore": 794,
@@ -521,10 +521,10 @@
       "date": "2026-09-14",
       "guesses": [
         { "score": 91, "emoji": "🎉", "garyScore": null, "garyEmoji": null, "diff": null },
-        { "score": 96, "emoji": "🥇", "garyScore": null, "garyEmoji": null, "diff": null },
+        { "score": 96, "emoji": "🏅", "garyScore": null, "garyEmoji": null, "diff": null },
         { "score": 94, "emoji": "🏆", "garyScore": null, "garyEmoji": null, "diff": null },
         { "score": 33, "emoji": "😪", "garyScore": null, "garyEmoji": null, "diff": null },
-        { "score": 63, "emoji": "🤔", "garyScore": null, "garyEmoji": null, "diff": null }
+        { "score": 63, "emoji": "🫢", "garyScore": null, "garyEmoji": null, "diff": null }
       ],
       "finalScore": 663,
       "garyFinalScore": 611,
@@ -536,10 +536,10 @@
     {
       "date": "2026-09-15",
       "guesses": [
-        { "score": 93, "emoji": "👑", "garyScore": 94, "garyEmoji": "🥇", "diff": -1 },
+        { "score": 93, "emoji": "👑", "garyScore": 94, "garyEmoji": "🏅", "diff": -1 },
         { "score": 93, "emoji": "👑", "garyScore": 80, "garyEmoji": "👏", "diff": 13 },
-        { "score": 50, "emoji": "😱", "garyScore": 37, "garyEmoji": "😱", "diff": 13 },
-        { "score": 57, "emoji": "😐", "garyScore": 68, "garyEmoji": "😟", "diff": -11 },
+        { "score": 50, "emoji": "🫣", "garyScore": 37, "garyEmoji": "🥶", "diff": 13 },
+        { "score": 57, "emoji": "🤨", "garyScore": 68, "garyEmoji": "🙃", "diff": -11 },
         { "score": 81, "emoji": "✨", "garyScore": 71, "garyEmoji": "😂", "diff": 10 }
       ],
       "finalScore": 700,
@@ -556,7 +556,7 @@
         { "score": 91, "emoji": "🎉", "garyScore": 93, "garyEmoji": "🏆", "diff": -2 },
         { "score": 80, "emoji": "✨", "garyScore": 85, "garyEmoji": "🎓", "diff": -5 },
         { "score": 0, "emoji": "🤮", "garyScore": 79, "garyEmoji": "✨", "diff": -79 },
-        { "score": 88, "emoji": "🎓", "garyScore": 75, "garyEmoji": "☀️", "diff": 13 }
+        { "score": 88, "emoji": "🎓", "garyScore": 75, "garyEmoji": "🌞", "diff": 13 }
       ],
       "finalScore": 610,
       "garyFinalScore": 817,
@@ -584,7 +584,7 @@
     {
       "date": "2026-09-18",
       "guesses": [
-        { "score": 42, "emoji": "😟", "garyScore": 40, "garyEmoji": "😱", "diff": 2 },
+        { "score": 42, "emoji": "😕", "garyScore": 40, "garyEmoji": "🥶", "diff": 2 },
         { "score": 75, "emoji": "🤗", "garyScore": 90, "garyEmoji": "🎉", "diff": -15 },
         { "score": 85, "emoji": "😁", "garyScore": 72, "garyEmoji": "🙂", "diff": 13 },
         { "score": 81, "emoji": "✨", "garyScore": 80, "garyEmoji": "✨", "diff": 1 },
@@ -604,7 +604,7 @@
         { "score": 88, "emoji": "🎓", "garyScore": 87, "garyEmoji": "🎓", "diff": 1 },
         { "score": 87, "emoji": "🎓", "garyScore": 93, "garyEmoji": "🏆", "diff": -6 },
         { "score": 83, "emoji": "🌟", "garyScore": 80, "garyEmoji": "👏", "diff": 3 },
-        { "score": 76, "emoji": "☀️", "garyScore": 71, "garyEmoji": "😐", "diff": 5 }
+        { "score": 76, "emoji": "🌞", "garyScore": 71, "garyEmoji": "😐", "diff": 5 }
       ],
       "finalScore": 832,
       "garyFinalScore": 825,
@@ -618,9 +618,9 @@
       "guesses": [
         { "score": 85, "emoji": "😁", "garyScore": 80, "garyEmoji": "✨", "diff": 5 },
         { "score": 94, "emoji": "🏆", "garyScore": 84, "garyEmoji": "😁", "diff": 10 },
-        { "score": 6, "emoji": "😭", "garyScore": 78, "garyEmoji": "☀️", "diff": -72 },
+        { "score": 6, "emoji": "😭", "garyScore": 78, "garyEmoji": "🌞", "diff": -72 },
         { "score": 60, "emoji": "😐", "garyScore": 79, "garyEmoji": "😂", "diff": -19 },
-        { "score": 36, "emoji": "😱", "garyScore": 71, "garyEmoji": "🙂", "diff": -35 }
+        { "score": 36, "emoji": "🥶", "garyScore": 71, "garyEmoji": "🙂", "diff": -35 }
       ],
       "finalScore": 479,
       "garyFinalScore": 770,
@@ -634,7 +634,7 @@
       "guesses": [
         { "score": 100, "emoji": "🎯", "garyScore": 99, "garyEmoji": "🎯", "diff": 1 },
         { "score": 79, "emoji": "👏", "garyScore": 92, "garyEmoji": "🏆", "diff": -13 },
-        { "score": 43, "emoji": "😟", "garyScore": 70, "garyEmoji": "🙂", "diff": -27 },
+        { "score": 43, "emoji": "😞", "garyScore": 70, "garyEmoji": "🙂", "diff": -27 },
         { "score": 84, "emoji": "🌟", "garyScore": 99, "garyEmoji": "🎯", "diff": -15 },
         { "score": 82, "emoji": "✨", "garyScore": 88, "garyEmoji": "🎉", "diff": -6 }
       ],
@@ -649,7 +649,7 @@
       "date": "2026-09-22",
       "guesses": [
         { "score": 99, "emoji": "🔥", "garyScore": 100, "garyEmoji": "🎯", "diff": -1 },
-        { "score": 64, "emoji": "🤭", "garyScore": 80, "garyEmoji": "✨", "diff": -16 },
+        { "score": 64, "emoji": "🫢", "garyScore": 80, "garyEmoji": "✨", "diff": -16 },
         { "score": 83, "emoji": "🌟", "garyScore": 79, "garyEmoji": "😂", "diff": 4 },
         { "score": 73, "emoji": "😂", "garyScore": 81, "garyEmoji": "🌟", "diff": -8 },
         { "score": 82, "emoji": "✨", "garyScore": 76, "garyEmoji": "🌞", "diff": 6 }
@@ -665,10 +665,10 @@
       "date": "2026-09-23",
       "guesses": [
         { "score": 91, "emoji": "🎉", "garyScore": 84, "garyEmoji": "😁", "diff": 7 },
-        { "score": 85, "emoji": "😁", "garyScore": 66, "garyEmoji": "🤔", "diff": 19 },
-        { "score": 41, "emoji": "😟", "garyScore": 83, "garyEmoji": "🌟", "diff": -42 },
+        { "score": 85, "emoji": "😁", "garyScore": 66, "garyEmoji": "🤫", "diff": 19 },
+        { "score": 41, "emoji": "😕", "garyScore": 83, "garyEmoji": "🌟", "diff": -42 },
         { "score": 89, "emoji": "🎉", "garyScore": 85, "garyEmoji": "😁", "diff": 4 },
-        { "score": 74, "emoji": "🤗", "garyScore": 63, "garyEmoji": "🤔", "diff": 11 }
+        { "score": 74, "emoji": "🤗", "garyScore": 63, "garyEmoji": "🫢", "diff": 11 }
       ],
       "finalScore": 747,
       "garyFinalScore": 760,
@@ -683,8 +683,8 @@
         { "score": 80, "emoji": "✨", "garyScore": 76, "garyEmoji": "🙂", "diff": 4 },
         { "score": 85, "emoji": "😁", "garyScore": 77, "garyEmoji": "🤗", "diff": 8 },
         { "score": 80, "emoji": "✨", "garyScore": 80, "garyEmoji": "🤗", "diff": 0 },
-        { "score": 30, "emoji": "😢", "garyScore": 50, "garyEmoji": "😟", "diff": -20 },
-        { "score": 62, "emoji": "😟", "garyScore": 95, "garyEmoji": "🥇", "diff": -33 }
+        { "score": 30, "emoji": "😥", "garyScore": 50, "garyEmoji": "😞", "diff": -20 },
+        { "score": 62, "emoji": "😟", "garyScore": 95, "garyEmoji": "🏅", "diff": -33 }
       ],
       "finalScore": 601,
       "garyFinalScore": 748,
@@ -697,10 +697,10 @@
       "date": "2026-09-25",
       "guesses": [
         { "score": 99, "emoji": "🎯", "garyScore": 82, "garyEmoji": "🌟", "diff": 17 },
-        { "score": 94, "emoji": "🥇", "garyScore": 65, "garyEmoji": "😔", "diff": 29 },
+        { "score": 94, "emoji": "🏅", "garyScore": 65, "garyEmoji": "😔", "diff": 29 },
         { "score": 78, "emoji": "🤗", "garyScore": 86, "garyEmoji": "🎓", "diff": -8 },
-        { "score": 78, "emoji": "☀️", "garyScore": 67, "garyEmoji": "🤭", "diff": 11 },
-        { "score": 66, "emoji": "🙂", "garyScore": 87, "garyEmoji": "🎓", "diff": -21 }
+        { "score": 78, "emoji": "🌞", "garyScore": 67, "garyEmoji": "🫢", "diff": 11 },
+        { "score": 66, "emoji": "😐", "garyScore": 87, "garyEmoji": "🎓", "diff": -21 }
       ],
       "finalScore": 781,
       "garyFinalScore": 781,
@@ -712,8 +712,8 @@
     {
       "date": "2026-09-26",
       "guesses": [
-        { "score": 95, "emoji": "🥇", "garyScore": 97, "garyEmoji": "🔥", "diff": -2 },
-        { "score": 87, "emoji": "🎓", "garyScore": 94, "garyEmoji": "🥇", "diff": -7 },
+        { "score": 95, "emoji": "🏅", "garyScore": 97, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 87, "emoji": "🎓", "garyScore": 94, "garyEmoji": "🏅", "diff": -7 },
         { "score": 84, "emoji": "😁", "garyScore": 92, "garyEmoji": "🏆", "diff": -8 },
         { "score": 71, "emoji": "😂", "garyScore": 75, "garyEmoji": "😂", "diff": -4 },
         { "score": 84, "emoji": "😁", "garyScore": 90, "garyEmoji": "👑", "diff": -6 }
@@ -728,11 +728,11 @@
     {
       "date": "2026-09-27",
       "guesses": [
-        { "score": 96, "emoji": "🥇", "garyScore": 95, "garyEmoji": "🥇", "diff": 1 },
+        { "score": 96, "emoji": "🏅", "garyScore": 95, "garyEmoji": "🏅", "diff": 1 },
         { "score": 96, "emoji": "🔥", "garyScore": 99, "garyEmoji": "🔥", "diff": -3 },
         { "score": 100, "emoji": "🎯", "garyScore": 97, "garyEmoji": "🔥", "diff": 3 },
-        { "score": 95, "emoji": "🥇", "garyScore": 87, "garyEmoji": "🎓", "diff": 8 },
-        { "score": 67, "emoji": "🤔", "garyScore": 81, "garyEmoji": "✨", "diff": -14 }
+        { "score": 95, "emoji": "🏅", "garyScore": 87, "garyEmoji": "🎓", "diff": 8 },
+        { "score": 67, "emoji": "🫢", "garyScore": 81, "garyEmoji": "✨", "diff": -14 }
       ],
       "finalScore": 878,
       "garyFinalScore": 892,
@@ -779,7 +779,7 @@
         { "score": 90, "emoji": "👑", "garyScore": 90, "garyEmoji": "🎉", "diff": 0 },
         { "score": 76, "emoji": "🙂", "garyScore": 77, "garyEmoji": "🙂", "diff": -1 },
         { "score": 99, "emoji": "🔥", "garyScore": 98, "garyEmoji": "🔥", "diff": 1 },
-        { "score": 47, "emoji": "😶", "garyScore": 60, "garyEmoji": "🫢", "diff": -13 },
+        { "score": 47, "emoji": "😶", "garyScore": 60, "garyEmoji": "🤫", "diff": -13 },
         { "score": 80, "emoji": "👏", "garyScore": 72, "garyEmoji": "🫢", "diff": 8 }
       ],
       "finalScore": 745,
@@ -793,7 +793,7 @@
       "date": "2026-10-01",
       "guesses": [
         { "score": 81, "emoji": "🌟", "garyScore": 90, "garyEmoji": "👑", "diff": -9 },
-        { "score": 94, "emoji": "🥇", "garyScore": 96, "garyEmoji": "🥇", "diff": -2 },
+        { "score": 94, "emoji": "🏅", "garyScore": 96, "garyEmoji": "🏅", "diff": -2 },
         { "score": 90, "emoji": "👑", "garyScore": 99, "garyEmoji": "🔥", "diff": -9 },
         { "score": 84, "emoji": "😁", "garyScore": 83, "garyEmoji": "🌟", "diff": 1 },
         { "score": 54, "emoji": "😟", "garyScore": 68, "garyEmoji": "🫢", "diff": -14 }
@@ -809,9 +809,9 @@
       "date": "2026-10-02",
       "guesses": [
         { "score": 100, "emoji": "🎯", "garyScore": 98, "garyEmoji": "🔥", "diff": 2 },
-        { "score": 94, "emoji": "🥇", "garyScore": 92, "garyEmoji": "👑", "diff": 2 },
-        { "score": 97, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🥇", "diff": 2 },
-        { "score": 95, "emoji": "🥇", "garyScore": 96, "garyEmoji": "🥇", "diff": -1 },
+        { "score": 94, "emoji": "🏅", "garyScore": 92, "garyEmoji": "👑", "diff": 2 },
+        { "score": 97, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 2 },
+        { "score": 95, "emoji": "🏅", "garyScore": 96, "garyEmoji": "🏅", "diff": -1 },
         { "score": 93, "emoji": "🏆", "garyScore": 76, "garyEmoji": "🤗", "diff": 17 }
       ],
       "finalScore": 952,
@@ -827,8 +827,8 @@
         { "score": 90, "emoji": "👑", "garyScore": 96, "garyEmoji": "🔥", "diff": -6 },
         { "score": 38, "emoji": "🥶", "garyScore": 59, "garyEmoji": "😔", "diff": -21 },
         { "score": 80, "emoji": "🤗", "garyScore": 67, "garyEmoji": "🤫", "diff": 13 },
-        { "score": 94, "emoji": "🥇", "garyScore": 96, "garyEmoji": "🔥", "diff": -2 },
-        { "score": 94, "emoji": "🥇", "garyScore": 81, "garyEmoji": "🌟", "diff": 13 }
+        { "score": 94, "emoji": "🏅", "garyScore": 96, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 94, "emoji": "🏅", "garyScore": 81, "garyEmoji": "✨", "diff": 13 }
       ],
       "finalScore": 852,
       "garyFinalScore": 820,
@@ -843,7 +843,7 @@
         { "score": 93, "emoji": "🏆", "garyScore": 87, "garyEmoji": "🎓", "diff": 6 },
         { "score": 84, "emoji": "😁", "garyScore": 82, "garyEmoji": "🌟", "diff": 2 },
         { "score": 82, "emoji": "🌟", "garyScore": 80, "garyEmoji": "✨", "diff": 2 },
-        { "score": 48, "emoji": "🙁", "garyScore": 66, "garyEmoji": "😐", "diff": -18 },
+        { "score": 48, "emoji": "😕", "garyScore": 66, "garyEmoji": "😐", "diff": -18 },
         { "score": 73, "emoji": "😂", "garyScore": 44, "garyEmoji": "😞", "diff": 29 }
       ],
       "finalScore": 704,
@@ -856,11 +856,11 @@
     {
       "date": "2026-10-05",
       "guesses": [
-        { "score": 95, "emoji": "🥇", "garyScore": 92, "garyEmoji": "🏆", "diff": 3 },
+        { "score": 95, "emoji": "🏅", "garyScore": 92, "garyEmoji": "🏆", "diff": 3 },
         { "score": 62, "emoji": "😐", "garyScore": 96, "garyEmoji": "🔥", "diff": -34 },
-        { "score": 94, "emoji": "🥇", "garyScore": 92, "garyEmoji": "🏆", "diff": 2 },
+        { "score": 94, "emoji": "🏅", "garyScore": 92, "garyEmoji": "🏆", "diff": 2 },
         { "score": 88, "emoji": "🎓", "garyScore": 78, "garyEmoji": "😂", "diff": 10 },
-        { "score": 94, "emoji": "🥇", "garyScore": 69, "garyEmoji": "🙃", "diff": 25 }
+        { "score": 94, "emoji": "🏅", "garyScore": 69, "garyEmoji": "🙃", "diff": 25 }
       ],
       "finalScore": 891,
       "garyFinalScore": 813,
@@ -888,7 +888,7 @@
     {
       "date": "2026-10-07",
       "guesses": [
-        { "score": 98, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🥇", "diff": 2 },
+        { "score": 98, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🏅", "diff": 2 },
         { "score": 90, "emoji": "👑", "garyScore": 96, "garyEmoji": "🔥", "diff": -6 },
         { "score": 80, "emoji": "🤗", "garyScore": 89, "garyEmoji": "🎉", "diff": -9 },
         { "score": 84, "emoji": "😁", "garyScore": 82, "garyEmoji": "🌟", "diff": 2 },
@@ -920,7 +920,7 @@
     {
       "date": "2026-10-09",
       "guesses": [
-        { "score": 95, "emoji": "🥇", "garyScore": 98, "garyEmoji": "🔥", "diff": -3 },
+        { "score": 95, "emoji": "🏅", "garyScore": 98, "garyEmoji": "🔥", "diff": -3 },
         { "score": 90, "emoji": "👑", "garyScore": 83, "garyEmoji": "🌟", "diff": 7 },
         { "score": 87, "emoji": "🎓", "garyScore": 82, "garyEmoji": "🌟", "diff": 5 },
         { "score": 62, "emoji": "🤨", "garyScore": 49, "garyEmoji": "😕", "diff": 13 },
@@ -936,10 +936,10 @@
     {
       "date": "2026-10-10",
       "guesses": [
-        { "score": 95, "emoji": "🥇", "garyScore": 99, "garyEmoji": "🔥", "diff": -4 },
+        { "score": 95, "emoji": "🏅", "garyScore": 99, "garyEmoji": "🔥", "diff": -4 },
         { "score": 7, "emoji": "👻", "garyScore": 90, "garyEmoji": "👑", "diff": -83 },
-        { "score": 58, "emoji": "😔", "garyScore": 95, "garyEmoji": "🥇", "diff": -37 },
-        { "score": 94, "emoji": "🥇", "garyScore": 89, "garyEmoji": "🎉", "diff": 5 },
+        { "score": 58, "emoji": "😔", "garyScore": 95, "garyEmoji": "🏅", "diff": -37 },
+        { "score": 94, "emoji": "🏅", "garyScore": 89, "garyEmoji": "🎉", "diff": 5 },
         { "score": 69, "emoji": "🙃", "garyScore": 77, "garyEmoji": "🤗", "diff": -8 }
       ],
       "finalScore": 707,
@@ -954,7 +954,7 @@
       "guesses": [
         { "score": 99, "emoji": "🔥", "garyScore": 80, "garyEmoji": "✨", "diff": 19 },
         { "score": 74, "emoji": "😁", "garyScore": 96, "garyEmoji": "🔥", "diff": -22 },
-        { "score": 60, "emoji": "🫢", "garyScore": 90, "garyEmoji": "👑", "diff": -30 },
+        { "score": 60, "emoji": "🤫", "garyScore": 90, "garyEmoji": "👑", "diff": -30 },
         { "score": 45, "emoji": "😞", "garyScore": 69, "garyEmoji": "😁", "diff": -24 },
         { "score": 93, "emoji": "🏆", "garyScore": 66, "garyEmoji": "🤫", "diff": 27 }
       ],
@@ -1031,11 +1031,11 @@
     {
       "date": "2026-10-17",
       "guesses": [
-        { "score": 90, "emoji": "👑", "garyScore": 95, "garyEmoji": "🥇", "diff": -5 },
+        { "score": 90, "emoji": "👑", "garyScore": 95, "garyEmoji": "🏅", "diff": -5 },
         { "score": 41, "emoji": "😶", "garyScore": 97, "garyEmoji": "🔥", "diff": -56 },
         { "score": 84, "emoji": "😁", "garyScore": 80, "garyEmoji": "👏", "diff": 4 },
         { "score": 88, "emoji": "🎉", "garyScore": 87, "garyEmoji": "🎓", "diff": 1 },
-        { "score": 89, "emoji": "🎉", "garyScore": 72, "garyEmoji": "🤭", "diff": 17 }
+        { "score": 89, "emoji": "🎉", "garyScore": 72, "garyEmoji": "🫢", "diff": 17 }
       ],
       "finalScore": 830,
       "garyFinalScore": 829,
@@ -1049,7 +1049,7 @@
       "guesses": [
         { "score": 96, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 0 },
         { "score": 88, "emoji": "🎓", "garyScore": 89, "garyEmoji": "🎉", "diff": -1 },
-        { "score": 66, "emoji": "😔", "garyScore": 94, "garyEmoji": "🥇", "diff": -28 },
+        { "score": 66, "emoji": "😔", "garyScore": 94, "garyEmoji": "🏅", "diff": -28 },
         { "score": 88, "emoji": "🎉", "garyScore": 79, "garyEmoji": "✨", "diff": 9 },
         { "score": 59, "emoji": "😔", "garyScore": 16, "garyEmoji": "😝", "diff": 43 }
       ],
@@ -1063,10 +1063,10 @@
     {
       "date": "2026-10-19",
       "guesses": [
-        { "score": 94, "emoji": "🥇", "garyScore": 96, "garyEmoji": "🥇", "diff": -2 },
+        { "score": 94, "emoji": "🏅", "garyScore": 96, "garyEmoji": "🏅", "diff": -2 },
         { "score": 98, "emoji": "🔥", "garyScore": 98, "garyEmoji": "🔥", "diff": 0 },
         { "score": 80, "emoji": "👏", "garyScore": 70, "garyEmoji": "😁", "diff": 10 },
-        { "score": 72, "emoji": "🤭", "garyScore": 78, "garyEmoji": "😁", "diff": -6 },
+        { "score": 72, "emoji": "🫢", "garyScore": 78, "garyEmoji": "😁", "diff": -6 },
         { "score": 74, "emoji": "🙃", "garyScore": 90, "garyEmoji": "🎉", "diff": -16 }
       ],
       "finalScore": 790,
@@ -1080,7 +1080,7 @@
       "date": "2026-10-20",
       "guesses": [
         { "score": 98, "emoji": "🔥", "garyScore": 100, "garyEmoji": "🎯", "diff": -2 },
-        { "score": 80, "emoji": "👏", "garyScore": 84, "garyEmoji": "😄", "diff": -4 },
+        { "score": 80, "emoji": "👏", "garyScore": 84, "garyEmoji": "😁", "diff": -4 },
         { "score": 80, "emoji": "✨", "garyScore": 86, "garyEmoji": "🎓", "diff": -6 },
         { "score": 76, "emoji": "🙂", "garyScore": 69, "garyEmoji": "🙃", "diff": 7 },
         { "score": 80, "emoji": "✨", "garyScore": 89, "garyEmoji": "🎉", "diff": -9 }
@@ -1096,10 +1096,10 @@
       "date": "2026-10-21",
       "guesses": [
         { "score": 54, "emoji": "🥶", "garyScore": 69, "garyEmoji": "🤨", "diff": -15 },
-        { "score": 85, "emoji": "😄", "garyScore": 78, "garyEmoji": "👏", "diff": 7 },
-        { "score": 95, "emoji": "🥇", "garyScore": 80, "garyEmoji": "✨", "diff": 15 },
+        { "score": 85, "emoji": "😁", "garyScore": 78, "garyEmoji": "👏", "diff": 7 },
+        { "score": 95, "emoji": "🏅", "garyScore": 80, "garyEmoji": "✨", "diff": 15 },
         { "score": 80, "emoji": "🌞", "garyScore": 86, "garyEmoji": "🎓", "diff": -6 },
-        { "score": 61, "emoji": "😐", "garyScore": 73, "garyEmoji": "😄", "diff": -12 }
+        { "score": 61, "emoji": "😐", "garyScore": 73, "garyEmoji": "😁", "diff": -12 }
       ],
       "finalScore": 752,
       "garyFinalScore": 784,
@@ -1130,7 +1130,7 @@
         { "score": 82, "emoji": "🌟", "garyScore": 92, "garyEmoji": "🏆", "diff": -10 },
         { "score": 88, "emoji": "🎉", "garyScore": 89, "garyEmoji": "🎉", "diff": -1 },
         { "score": 88, "emoji": "🎉", "garyScore": 83, "garyEmoji": "🌟", "diff": 5 },
-        { "score": 94, "emoji": "🥇", "garyScore": 86, "garyEmoji": "🎓", "diff": 8 },
+        { "score": 94, "emoji": "🏅", "garyScore": 86, "garyEmoji": "🎓", "diff": 8 },
         { "score": 87, "emoji": "🎓", "garyScore": 57, "garyEmoji": "🤨", "diff": 30 }
       ],
       "finalScore": 889,
@@ -1143,9 +1143,9 @@
     {
       "date": "2026-10-24",
       "guesses": [
-        { "score": 89, "emoji": "🎉", "garyScore": 95, "garyEmoji": "🥇", "diff": -6 },
-        { "score": 98, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🥇", "diff": 3 },
-        { "score": 84, "emoji": "😄", "garyScore": 64, "garyEmoji": "😑", "diff": 20 },
+        { "score": 89, "emoji": "🎉", "garyScore": 95, "garyEmoji": "🏅", "diff": -6 },
+        { "score": 98, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 3 },
+        { "score": 84, "emoji": "😁", "garyScore": 64, "garyEmoji": "😑", "diff": 20 },
         { "score": 91, "emoji": "👑", "garyScore": 64, "garyEmoji": "😑", "diff": 27 },
         { "score": 79, "emoji": "😂", "garyScore": 72, "garyEmoji": "😂", "diff": 7 }
       ],
@@ -1160,7 +1160,7 @@
       "date": "2026-10-25",
       "guesses": [
         { "score": 83, "emoji": "🌟", "garyScore": 99, "garyEmoji": "🔥", "diff": -16 },
-        { "score": 60, "emoji": "🤫", "garyScore": 95, "garyEmoji": "🥇", "diff": -35 },
+        { "score": 60, "emoji": "🤫", "garyScore": 95, "garyEmoji": "🏅", "diff": -35 },
         { "score": 80, "emoji": "🌞", "garyScore": 80, "garyEmoji": "👏", "diff": 0 },
         { "score": 83, "emoji": "🌟", "garyScore": 54, "garyEmoji": "😟", "diff": 29 },
         { "score": 66, "emoji": "🤫", "garyScore": 78, "garyEmoji": "😂", "diff": -12 }
@@ -1176,7 +1176,7 @@
       "date": "2026-10-26",
       "guesses": [
         { "score": 97, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": 0 },
-        { "score": 94, "emoji": "🥇", "garyScore": 96, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 94, "emoji": "🏅", "garyScore": 96, "garyEmoji": "🔥", "diff": -2 },
         { "score": 52, "emoji": "😨", "garyScore": 88, "garyEmoji": "🎉", "diff": -36 },
         { "score": 62, "emoji": "🤨", "garyScore": 60, "garyEmoji": "🤫", "diff": 2 },
         { "score": 37, "emoji": "😴", "garyScore": 4, "garyEmoji": "👽", "diff": 33 }
@@ -1193,9 +1193,9 @@
       "guesses": [
         { "score": 88, "emoji": "🎉", "garyScore": 89, "garyEmoji": "🎉", "diff": -1 },
         { "score": 93, "emoji": "🏆", "garyScore": 90, "garyEmoji": "👑", "diff": 3 },
-        { "score": 90, "emoji": "👑", "garyScore": 85, "garyEmoji": "😄", "diff": 5 },
+        { "score": 90, "emoji": "👑", "garyScore": 85, "garyEmoji": "😁", "diff": 5 },
         { "score": 88, "emoji": "🎉", "garyScore": 80, "garyEmoji": "🌞", "diff": 8 },
-        { "score": 96, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🥇", "diff": 1 }
+        { "score": 96, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 1 }
       ],
       "finalScore": 913,
       "garyFinalScore": 874,
@@ -1223,9 +1223,9 @@
     {
       "date": "2026-10-29",
       "guesses": [
-        { "score": 91, "emoji": "👑", "garyScore": 95, "garyEmoji": "🥇", "diff": -4 },
+        { "score": 91, "emoji": "👑", "garyScore": 95, "garyEmoji": "🏅", "diff": -4 },
         { "score": 80, "emoji": "✨", "garyScore": 93, "garyEmoji": "🏆", "diff": -13 },
-        { "score": 84, "emoji": "😄", "garyScore": 98, "garyEmoji": "🔥", "diff": -14 },
+        { "score": 84, "emoji": "😁", "garyScore": 98, "garyEmoji": "🔥", "diff": -14 },
         { "score": 80, "emoji": "👏", "garyScore": 75, "garyEmoji": "🌞", "diff": 5 },
         { "score": 13, "emoji": "🤢", "garyScore": 96, "garyEmoji": "🔥", "diff": -83 }
       ],
@@ -1255,11 +1255,11 @@
     {
       "date": "2026-10-31",
       "guesses": [
-        { "score": 95, "emoji": "🥇", "garyScore": 97, "garyEmoji": "🔥", "diff": -2 },
-        { "score": 96, "emoji": "🥇", "garyScore": 88, "garyEmoji": "🎉", "diff": 8 },
+        { "score": 95, "emoji": "🏅", "garyScore": 97, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 96, "emoji": "🏅", "garyScore": 88, "garyEmoji": "🎉", "diff": 8 },
         { "score": 94, "emoji": "🏆", "garyScore": 14, "garyEmoji": "🤢", "diff": 80 },
-        { "score": 73, "emoji": "🤗", "garyScore": 95, "garyEmoji": "🥇", "diff": -22 },
-        { "score": 93, "emoji": "🏆", "garyScore": 95, "garyEmoji": "🥇", "diff": -2 }
+        { "score": 73, "emoji": "🤗", "garyScore": 95, "garyEmoji": "🏅", "diff": -22 },
+        { "score": 93, "emoji": "🏆", "garyScore": 95, "garyEmoji": "🏅", "diff": -2 }
       ],
       "finalScore": 877,
       "garyFinalScore": 783,
@@ -1271,11 +1271,11 @@
     {
       "date": "2026-11-01",
       "guesses": [
-        { "score": 78, "emoji": "😄", "garyScore": 89, "garyEmoji": "🎉", "diff": -11 },
+        { "score": 78, "emoji": "😁", "garyScore": 89, "garyEmoji": "🎉", "diff": -11 },
         { "score": 82, "emoji": "🌟", "garyScore": 80, "garyEmoji": "✨", "diff": 2 },
-        { "score": 94, "emoji": "🏆", "garyScore": 95, "garyEmoji": "🥇", "diff": -1 },
+        { "score": 94, "emoji": "🏆", "garyScore": 95, "garyEmoji": "🏅", "diff": -1 },
         { "score": 6, "emoji": "👻", "garyScore": 78, "garyEmoji": "🌞", "diff": -72 },
-        { "score": 63, "emoji": "🤫", "garyScore": 30, "garyEmoji": "😥", "diff": 33 }
+        { "score": 63, "emoji": "🫢", "garyScore": 30, "garyEmoji": "😥", "diff": 33 }
       ],
       "finalScore": 555,
       "garyFinalScore": 683,
@@ -1283,6 +1283,886 @@
       "result": "loss",
       "note": "Even worse. I was thinking Bulgaria instead of Bolivia. Need more coffee",
       "garyNote": "Another shite score."
+    },
+    {
+      "date": "2026-11-02",
+      "guesses": [
+        { "score": 91, "emoji": "👑", "garyScore": 92, "garyEmoji": "🏆", "diff": -1 },
+        { "score": 99, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": 2 },
+        { "score": 57, "emoji": "😕", "garyScore": 60, "garyEmoji": "😨", "diff": -3 },
+        { "score": 99, "emoji": "🔥", "garyScore": 99, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 75, "emoji": "🙂", "garyScore": 86, "garyEmoji": "🎓", "diff": -11 }
+      ],
+      "finalScore": 826,
+      "garyFinalScore": 864,
+      "diff": -38,
+      "result": "loss",
+      "note": "I thought Washington was the other side!",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-03",
+      "guesses": [
+        { "score": 99, "emoji": "🔥", "garyScore": 94, "garyEmoji": "🏆", "diff": 5 },
+        { "score": 99, "emoji": "🔥", "garyScore": 94, "garyEmoji": "🏅", "diff": 5 },
+        { "score": 99, "emoji": "🔥", "garyScore": 99, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 94, "emoji": "🏅", "garyScore": 93, "garyEmoji": "🏆", "diff": 1 },
+        { "score": 65, "emoji": "😐", "garyScore": 35, "garyEmoji": "😪", "diff": 30 }
+      ],
+      "finalScore": 873,
+      "garyFinalScore": 770,
+      "diff": 103,
+      "result": "win",
+      "note": "I'm happy with that, especially the Micronesia guess",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-04",
+      "guesses": [
+        { "score": 89, "emoji": "🎉", "garyScore": 88, "garyEmoji": "🎉", "diff": 1 },
+        { "score": 95, "emoji": "🏅", "garyScore": 90, "garyEmoji": "👑", "diff": 5 },
+        { "score": 95, "emoji": "🏅", "garyScore": 91, "garyEmoji": "👑", "diff": 4 },
+        { "score": 99, "emoji": "🔥", "garyScore": 94, "garyEmoji": "🏅", "diff": 5 },
+        { "score": 95, "emoji": "🏅", "garyScore": 78, "garyEmoji": "😁", "diff": 17 }
+      ],
+      "finalScore": 956,
+      "garyFinalScore": 876,
+      "diff": 80,
+      "result": "win",
+      "note": "Two lucky random shots at the end.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-05",
+      "guesses": [
+        { "score": 100, "emoji": "🎯", "garyScore": 97, "garyEmoji": "🔥", "diff": 3 },
+        { "score": 96, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 87, "emoji": "🎓", "garyScore": 91, "garyEmoji": "👑", "diff": -4 },
+        { "score": 67, "emoji": "🫢", "garyScore": 16, "garyEmoji": "😝", "diff": 51 },
+        { "score": 88, "emoji": "🎉", "garyScore": 71, "garyEmoji": "😂", "diff": 17 }
+      ],
+      "finalScore": 835,
+      "garyFinalScore": 636,
+      "diff": 199,
+      "result": "win",
+      "note": "It'll do. Funned up in Philippines",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-06",
+      "guesses": [
+        { "score": 80, "emoji": "🌞", "garyScore": 88, "garyEmoji": "🎉", "diff": -8 },
+        { "score": 85, "emoji": "💫", "garyScore": 69, "garyEmoji": "🙃", "diff": 16 },
+        { "score": 80, "emoji": "✨", "garyScore": 82, "garyEmoji": "🌟", "diff": -2 },
+        { "score": 92, "emoji": "🏆", "garyScore": 93, "garyEmoji": "🏆", "diff": -1 },
+        { "score": 72, "emoji": "😐", "garyScore": 80, "garyEmoji": "🤗", "diff": -8 }
+      ],
+      "finalScore": 817,
+      "garyFinalScore": 840,
+      "diff": -23,
+      "result": "loss",
+      "note": "Big ass Russia at the end of",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-07",
+      "guesses": [
+        { "score": 90, "emoji": "👑", "garyScore": 89, "garyEmoji": "🎉", "diff": 1 },
+        { "score": 90, "emoji": "👑", "garyScore": 92, "garyEmoji": "🏆", "diff": -2 },
+        { "score": 51, "emoji": "😞", "garyScore": 69, "garyEmoji": "🙃", "diff": -18 },
+        { "score": 85, "emoji": "💫", "garyScore": 80, "garyEmoji": "🌞", "diff": 5 },
+        { "score": 80, "emoji": "👏", "garyScore": 69, "garyEmoji": "🤨", "diff": 11 }
+      ],
+      "finalScore": 777,
+      "garyFinalScore": 766,
+      "diff": 11,
+      "result": "win",
+      "note": "Disappointment",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-08",
+      "guesses": [
+        { "score": 85, "emoji": "💫", "garyScore": 86, "garyEmoji": "🎓", "diff": -1 },
+        { "score": 96, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 75, "emoji": "🙂", "garyScore": 68, "garyEmoji": "🤨", "diff": 7 },
+        { "score": 68, "emoji": "🤨", "garyScore": 80, "garyEmoji": "🌞", "diff": -12 },
+        { "score": 90, "emoji": "👑", "garyScore": 97, "garyEmoji": "🔥", "diff": -7 }
+      ],
+      "finalScore": 805,
+      "garyFinalScore": 849,
+      "diff": -44,
+      "result": "loss",
+      "note": "I'll have that.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-09",
+      "guesses": [
+        { "score": 97, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 69, "emoji": "🤨", "garyScore": 84, "garyEmoji": "💫", "diff": -15 },
+        { "score": 92, "emoji": "🏆", "garyScore": 97, "garyEmoji": "🔥", "diff": -5 },
+        { "score": 96, "emoji": "🔥", "garyScore": 91, "garyEmoji": "👑", "diff": 5 },
+        { "score": 81, "emoji": "✨", "garyScore": 78, "garyEmoji": "😁", "diff": 3 }
+      ],
+      "finalScore": 881,
+      "garyFinalScore": 882,
+      "diff": -1,
+      "result": "loss",
+      "note": "My knowledge of the power houses isn't great.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-10",
+      "guesses": [
+        { "score": 91, "emoji": "👑", "garyScore": 96, "garyEmoji": "🔥", "diff": -5 },
+        { "score": 88, "emoji": "🎉", "garyScore": 89, "garyEmoji": "🎉", "diff": -1 },
+        { "score": 56, "emoji": "🤫", "garyScore": 94, "garyEmoji": "🏅", "diff": -38 },
+        { "score": 83, "emoji": "🌟", "garyScore": 60, "garyEmoji": "🤫", "diff": 23 },
+        { "score": 88, "emoji": "🎉", "garyScore": 86, "garyEmoji": "🎓", "diff": 2 }
+      ],
+      "finalScore": 804,
+      "garyFinalScore": 811,
+      "diff": -7,
+      "result": "loss",
+      "note": "Poor show.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-11",
+      "guesses": [
+        { "score": 96, "emoji": "🔥", "garyScore": 85, "garyEmoji": "💫", "diff": 11 },
+        { "score": 95, "emoji": "🏅", "garyScore": 82, "garyEmoji": "🌟", "diff": 13 },
+        { "score": 86, "emoji": "🎓", "garyScore": 93, "garyEmoji": "🏆", "diff": -7 },
+        { "score": 94, "emoji": "🏅", "garyScore": 96, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 30, "emoji": "😥", "garyScore": 98, "garyEmoji": "🔥", "diff": -68 }
+      ],
+      "finalScore": 735,
+      "garyFinalScore": 935,
+      "diff": -200,
+      "result": "loss",
+      "note": "Never messed off Comoros before, guessed it was a Greek island",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-12",
+      "guesses": [
+        { "score": 95, "emoji": "🏅", "garyScore": 98, "garyEmoji": "🔥", "diff": -3 },
+        { "score": 89, "emoji": "🎉", "garyScore": 71, "garyEmoji": "🙂", "diff": 18 },
+        { "score": 99, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": 2 },
+        { "score": 58, "emoji": "😔", "garyScore": 66, "garyEmoji": "🤫", "diff": -8 },
+        { "score": 66, "emoji": "🤫", "garyScore": 75, "garyEmoji": "🙃", "diff": -9 }
+      ],
+      "finalScore": 754,
+      "garyFinalScore": 786,
+      "diff": -32,
+      "result": "loss",
+      "note": "Canada is massive - and I should know better with HK",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-13",
+      "guesses": [
+        { "score": 89, "emoji": "🎉", "garyScore": 60, "garyEmoji": "😨", "diff": 29 },
+        { "score": 78, "emoji": "🌞", "garyScore": 98, "garyEmoji": "🔥", "diff": -20 },
+        { "score": 94, "emoji": "🏅", "garyScore": 90, "garyEmoji": "👑", "diff": 4 },
+        { "score": 0, "emoji": "🪿", "garyScore": 47, "garyEmoji": "😨", "diff": -47 },
+        { "score": 93, "emoji": "🏆", "garyScore": 88, "garyEmoji": "🎉", "diff": 5 }
+      ],
+      "finalScore": 634,
+      "garyFinalScore": 743,
+      "diff": -109,
+      "result": "loss",
+      "note": "Samoa 🤷‍♂️",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-14",
+      "guesses": [
+        { "score": 93, "emoji": "🏆", "garyScore": 92, "garyEmoji": "🏆", "diff": 1 },
+        { "score": 96, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": -1 },
+        { "score": 95, "emoji": "🏅", "garyScore": 99, "garyEmoji": "🔥", "diff": -4 },
+        { "score": 96, "emoji": "🔥", "garyScore": 92, "garyEmoji": "🏆", "diff": 4 },
+        { "score": 58, "emoji": "😔", "garyScore": 96, "garyEmoji": "🔥", "diff": -38 }
+      ],
+      "finalScore": 841,
+      "garyFinalScore": 951,
+      "diff": -110,
+      "result": "loss",
+      "note": "Easier for some.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-15",
+      "guesses": [
+        { "score": 84, "emoji": "💫", "garyScore": 78, "garyEmoji": "🌞", "diff": 6 },
+        { "score": 94, "emoji": "🏅", "garyScore": 94, "garyEmoji": "🏅", "diff": 0 },
+        { "score": 85, "emoji": "💫", "garyScore": 67, "garyEmoji": "🫢", "diff": 18 },
+        { "score": 16, "emoji": "😝", "garyScore": 66, "garyEmoji": "🙃", "diff": -50 },
+        { "score": 90, "emoji": "👑", "garyScore": 86, "garyEmoji": "🎓", "diff": 4 }
+      ],
+      "finalScore": 666,
+      "garyFinalScore": 762,
+      "diff": -96,
+      "result": "loss",
+      "note": "Guyana threw me",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-16",
+      "guesses": [
+        { "score": 89, "emoji": "🎉", "garyScore": 98, "garyEmoji": "🔥", "diff": -9 },
+        { "score": 54, "emoji": "😔", "garyScore": 99, "garyEmoji": "🔥", "diff": -45 },
+        { "score": 90, "emoji": "👑", "garyScore": 80, "garyEmoji": "👏", "diff": 10 },
+        { "score": 52, "emoji": "😨", "garyScore": 53, "garyEmoji": "😟", "diff": -1 },
+        { "score": 56, "emoji": "🫣", "garyScore": 92, "garyEmoji": "🏆", "diff": -36 }
+      ],
+      "finalScore": 647,
+      "garyFinalScore": 792,
+      "diff": -145,
+      "result": "loss",
+      "note": "Dismal.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-17",
+      "guesses": [
+        { "score": 98, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": 1 },
+        { "score": 91, "emoji": "👑", "garyScore": 92, "garyEmoji": "🏆", "diff": -1 },
+        { "score": 94, "emoji": "🏅", "garyScore": 87, "garyEmoji": "🎓", "diff": 7 },
+        { "score": 80, "emoji": "✨", "garyScore": 68, "garyEmoji": "🫢", "diff": 12 },
+        { "score": 93, "emoji": "🏆", "garyScore": 83, "garyEmoji": "🌟", "diff": 10 }
+      ],
+      "finalScore": 896,
+      "garyFinalScore": 816,
+      "diff": 80,
+      "result": "win",
+      "note": "That'll do a late night effort.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-18",
+      "guesses": [
+        { "score": 90, "emoji": "👑", "garyScore": 96, "garyEmoji": "🔥", "diff": -6 },
+        { "score": 80, "emoji": "🌞", "garyScore": 78, "garyEmoji": "😂", "diff": 2 },
+        { "score": 94, "emoji": "🏅", "garyScore": 90, "garyEmoji": "👑", "diff": 4 },
+        { "score": 80, "emoji": "👏", "garyScore": 81, "garyEmoji": "✨", "diff": -1 },
+        { "score": 99, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 3 }
+      ],
+      "finalScore": 895,
+      "garyFinalScore": 885,
+      "diff": 10,
+      "result": "win",
+      "note": "Lucky shot on the last one.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-19",
+      "guesses": [
+        { "score": 96, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": -1 },
+        { "score": 98, "emoji": "🔥", "garyScore": 90, "garyEmoji": "👑", "diff": 8 },
+        { "score": 92, "emoji": "🏆", "garyScore": 97, "garyEmoji": "🔥", "diff": -5 },
+        { "score": 85, "emoji": "💫", "garyScore": 90, "garyEmoji": "👑", "diff": -5 },
+        { "score": 93, "emoji": "🏆", "garyScore": 94, "garyEmoji": "🏅", "diff": -1 }
+      ],
+      "finalScore": 912,
+      "garyFinalScore": 933,
+      "diff": -21,
+      "result": "loss",
+      "note": "Nearly.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-20",
+      "guesses": [
+        { "score": 96, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 95, "emoji": "🏅", "garyScore": 97, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 93, "emoji": "🏆", "garyScore": 72, "garyEmoji": "😁", "diff": 21 },
+        { "score": 70, "emoji": "🙂", "garyScore": 80, "garyEmoji": "🤗", "diff": -10 },
+        { "score": 91, "emoji": "👑", "garyScore": 60, "garyEmoji": "🤫", "diff": 31 }
+      ],
+      "finalScore": 860,
+      "garyFinalScore": 757,
+      "diff": 103,
+      "result": "win",
+      "note": "That'll do, donkey.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-21",
+      "guesses": [
+        { "score": 99, "emoji": "🔥", "garyScore": 93, "garyEmoji": "🏆", "diff": 6 },
+        { "score": 87, "emoji": "🎓", "garyScore": 96, "garyEmoji": "🔥", "diff": -9 },
+        { "score": 84, "emoji": "💫", "garyScore": 87, "garyEmoji": "🎓", "diff": -3 },
+        { "score": 85, "emoji": "💫", "garyScore": 93, "garyEmoji": "🏆", "diff": -8 },
+        { "score": 6, "emoji": "👽", "garyScore": 72, "garyEmoji": "😂", "diff": -66 }
+      ],
+      "finalScore": 627,
+      "garyFinalScore": 858,
+      "diff": -231,
+      "result": "loss",
+      "note": "I see what you mean.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-22",
+      "guesses": [
+        { "score": 93, "emoji": "🏆", "garyScore": 87, "garyEmoji": "🎓", "diff": 6 },
+        { "score": 76, "emoji": "🤗", "garyScore": 63, "garyEmoji": "😑", "diff": 13 },
+        { "score": 84, "emoji": "💫", "garyScore": 89, "garyEmoji": "🎉", "diff": -5 },
+        { "score": 95, "emoji": "🏅", "garyScore": 87, "garyEmoji": "🎓", "diff": 8 },
+        { "score": 0, "emoji": "🪿", "garyScore": 4, "garyEmoji": "🤮", "diff": -4 }
+      ],
+      "finalScore": 622,
+      "garyFinalScore": 601,
+      "diff": 21,
+      "result": "win",
+      "note": "Me neither",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-23",
+      "guesses": [
+        { "score": 93, "emoji": "🏆", "garyScore": 89, "garyEmoji": "🎉", "diff": 4 },
+        { "score": 91, "emoji": "👑", "garyScore": 83, "garyEmoji": "🌟", "diff": 8 },
+        { "score": 87, "emoji": "🎓", "garyScore": 64, "garyEmoji": "😑", "diff": 23 },
+        { "score": 78, "emoji": "🌞", "garyScore": 0, "garyEmoji": "🪿", "diff": 78 },
+        { "score": 4, "emoji": "🤮", "garyScore": 10, "garyEmoji": "😭", "diff": -6 }
+      ],
+      "finalScore": 604,
+      "garyFinalScore": 330,
+      "diff": 274,
+      "result": "win",
+      "note": "I'm sure I'm getting worse at this",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-24",
+      "guesses": [
+        { "score": 98, "emoji": "🔥", "garyScore": 98, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 90, "emoji": "👑", "garyScore": 69, "garyEmoji": "🙃", "diff": 21 },
+        { "score": 90, "emoji": "👑", "garyScore": 84, "garyEmoji": "💫", "diff": 6 },
+        { "score": 56, "emoji": "🫣", "garyScore": 70, "garyEmoji": "🙂", "diff": -14 },
+        { "score": 84, "emoji": "💫", "garyScore": 81, "garyEmoji": "✨", "diff": 3 }
+      ],
+      "finalScore": 788,
+      "garyFinalScore": 788,
+      "diff": 0,
+      "result": "draw",
+      "note": "Africa is fat! I went more central along the equator for Senegal.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-25",
+      "guesses": [
+        { "score": 95, "emoji": "🏅", "garyScore": 94, "garyEmoji": "🏅", "diff": 1 },
+        { "score": 99, "emoji": "🔥", "garyScore": 99, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 83, "emoji": "🌟", "garyScore": 96, "garyEmoji": "🔥", "diff": -13 },
+        { "score": 95, "emoji": "🏅", "garyScore": 80, "garyEmoji": "✨", "diff": 15 },
+        { "score": 77, "emoji": "🤗", "garyScore": 98, "garyEmoji": "🔥", "diff": -21 }
+      ],
+      "finalScore": 876,
+      "garyFinalScore": 919,
+      "diff": -43,
+      "result": "loss",
+      "note": "Good game. Good game.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-26",
+      "guesses": [
+        { "score": 98, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 3 },
+        { "score": 97, "emoji": "🔥", "garyScore": 87, "garyEmoji": "🎓", "diff": 10 },
+        { "score": 83, "emoji": "🌟", "garyScore": 74, "garyEmoji": "😂", "diff": 9 },
+        { "score": 78, "emoji": "🌞", "garyScore": 96, "garyEmoji": "🔥", "diff": -18 },
+        { "score": 80, "emoji": "👏", "garyScore": 80, "garyEmoji": "👏", "diff": 0 }
+      ],
+      "finalScore": 835,
+      "garyFinalScore": 858,
+      "diff": -23,
+      "result": "loss",
+      "note": "Some safe guesses.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-27",
+      "guesses": [
+        { "score": 93, "emoji": "🏆", "garyScore": 96, "garyEmoji": "🔥", "diff": -3 },
+        { "score": 69, "emoji": "🙃", "garyScore": 59, "garyEmoji": "😑", "diff": 10 },
+        { "score": 87, "emoji": "🎓", "garyScore": 89, "garyEmoji": "🎉", "diff": -2 },
+        { "score": 84, "emoji": "💫", "garyScore": 73, "garyEmoji": "🫢", "diff": 11 },
+        { "score": 76, "emoji": "🙂", "garyScore": 80, "garyEmoji": "🤗", "diff": -4 }
+      ],
+      "finalScore": 816,
+      "garyFinalScore": 792,
+      "diff": 24,
+      "result": "win",
+      "note": "Ho hum.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-28",
+      "guesses": [
+        { "score": 88, "emoji": "🎉", "garyScore": 80, "garyEmoji": "🤗", "diff": 8 },
+        { "score": 80, "emoji": "👏", "garyScore": 95, "garyEmoji": "🏅", "diff": -15 },
+        { "score": 98, "emoji": "🔥", "garyScore": 99, "garyEmoji": "🔥", "diff": -1 },
+        { "score": 78, "emoji": "🌞", "garyScore": 71, "garyEmoji": "🙂", "diff": 7 },
+        { "score": 82, "emoji": "🌟", "garyScore": 65, "garyEmoji": "😐", "diff": 17 }
+      ],
+      "finalScore": 844,
+      "garyFinalScore": 781,
+      "diff": 63,
+      "result": "win",
+      "note": "I'll have that",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-29",
+      "guesses": [
+        { "score": 52, "emoji": "🫣", "garyScore": 93, "garyEmoji": "🏆", "diff": -41 },
+        { "score": 94, "emoji": "🏅", "garyScore": 91, "garyEmoji": "👑", "diff": 3 },
+        { "score": 97, "emoji": "🔥", "garyScore": 90, "garyEmoji": "👑", "diff": 7 },
+        { "score": 93, "emoji": "🏆", "garyScore": 47, "garyEmoji": "😨", "diff": 46 },
+        { "score": 84, "emoji": "💫", "garyScore": 83, "garyEmoji": "🌟", "diff": 1 }
+      ],
+      "finalScore": 871,
+      "garyFinalScore": 754,
+      "diff": 117,
+      "result": "win",
+      "note": "Belize was a crap guess then it went ok",
+      "garyNote": null
+    },
+    {
+      "date": "2026-11-30",
+      "guesses": [
+        { "score": 93, "emoji": "🏆", "garyScore": 96, "garyEmoji": "🔥", "diff": -3 },
+        { "score": 90, "emoji": "👑", "garyScore": 97, "garyEmoji": "🔥", "diff": -7 },
+        { "score": 90, "emoji": "👑", "garyScore": 88, "garyEmoji": "🎉", "diff": 2 },
+        { "score": 85, "emoji": "💫", "garyScore": 99, "garyEmoji": "🔥", "diff": -14 },
+        { "score": 60, "emoji": "😨", "garyScore": 73, "garyEmoji": "🫢", "diff": -13 }
+      ],
+      "finalScore": 798,
+      "garyFinalScore": 885,
+      "diff": -87,
+      "result": "loss",
+      "note": "Well done bud. Russia's massive ass ruined us both.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-01",
+      "guesses": [
+        { "score": 96, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 1 },
+        { "score": 94, "emoji": "🏅", "garyScore": 90, "garyEmoji": "👑", "diff": 4 },
+        { "score": 87, "emoji": "🎓", "garyScore": 71, "garyEmoji": "🙂", "diff": 16 },
+        { "score": 72, "emoji": "😁", "garyScore": 73, "garyEmoji": "🤗", "diff": -1 },
+        { "score": 85, "emoji": "💫", "garyScore": 88, "garyEmoji": "🎉", "diff": -3 }
+      ],
+      "finalScore": 835,
+      "garyFinalScore": 810,
+      "diff": 25,
+      "result": "win",
+      "note": "Average.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-03",
+      "guesses": [
+        { "score": 94, "emoji": "🏅", "garyScore": 96, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 96, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 94, "emoji": "🏅", "garyScore": 94, "garyEmoji": "🏅", "diff": 0 },
+        { "score": 80, "emoji": "🌞", "garyScore": 80, "garyEmoji": "✨", "diff": 0 },
+        { "score": 90, "emoji": "👑", "garyScore": 68, "garyEmoji": "🫢", "diff": 22 }
+      ],
+      "finalScore": 888,
+      "garyFinalScore": 824,
+      "diff": 64,
+      "result": "win",
+      "note": "Not too shabby.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-04",
+      "guesses": [
+        { "score": 93, "emoji": "🏆", "garyScore": 63, "garyEmoji": "😑", "diff": 30 },
+        { "score": 87, "emoji": "🎓", "garyScore": 67, "garyEmoji": "🫢", "diff": 20 },
+        { "score": 88, "emoji": "🎉", "garyScore": 79, "garyEmoji": "🌞", "diff": 9 },
+        { "score": 68, "emoji": "🙂", "garyScore": 94, "garyEmoji": "🏅", "diff": -26 },
+        { "score": 24, "emoji": "🧊", "garyScore": 32, "garyEmoji": "🙈", "diff": -8 }
+      ],
+      "finalScore": 632,
+      "garyFinalScore": 666,
+      "diff": -34,
+      "result": "loss",
+      "note": "Christmas Island and it's damned crabs! 🦀",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-05",
+      "guesses": [
+        { "score": 78, "emoji": "🌞", "garyScore": 58, "garyEmoji": "🤨", "diff": 20 },
+        { "score": 93, "emoji": "🏆", "garyScore": 76, "garyEmoji": "🤗", "diff": 17 },
+        { "score": 95, "emoji": "🏅", "garyScore": 96, "garyEmoji": "🔥", "diff": -1 },
+        { "score": 89, "emoji": "🎉", "garyScore": 72, "garyEmoji": "😁", "diff": 17 },
+        { "score": 85, "emoji": "💫", "garyScore": 97, "garyEmoji": "🔥", "diff": -12 }
+      ],
+      "finalScore": 883,
+      "garyFinalScore": 833,
+      "diff": 50,
+      "result": "win",
+      "note": "Not too bad",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-06",
+      "guesses": [
+        { "score": 89, "emoji": "🎉", "garyScore": 92, "garyEmoji": "🏆", "diff": -3 },
+        { "score": 86, "emoji": "🎓", "garyScore": 91, "garyEmoji": "👑", "diff": -5 },
+        { "score": 85, "emoji": "💫", "garyScore": 64, "garyEmoji": "🫣", "diff": 21 },
+        { "score": 59, "emoji": "😞", "garyScore": 80, "garyEmoji": "🌞", "diff": -21 },
+        { "score": 73, "emoji": "🤗", "garyScore": 87, "garyEmoji": "🎓", "diff": -14 }
+      ],
+      "finalScore": 741,
+      "garyFinalScore": 812,
+      "diff": -71,
+      "result": "loss",
+      "note": "You weren't wrong. Those final ones were hard to guess.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-07",
+      "guesses": [
+        { "score": 86, "emoji": "🎓", "garyScore": 97, "garyEmoji": "🔥", "diff": -11 },
+        { "score": 80, "emoji": "✨", "garyScore": 99, "garyEmoji": "🔥", "diff": -19 },
+        { "score": 51, "emoji": "😞", "garyScore": 89, "garyEmoji": "🎉", "diff": -38 },
+        { "score": 93, "emoji": "🏆", "garyScore": 83, "garyEmoji": "🌟", "diff": 10 },
+        { "score": 87, "emoji": "🎓", "garyScore": 97, "garyEmoji": "🔥", "diff": -10 }
+      ],
+      "finalScore": 808,
+      "garyFinalScore": 914,
+      "diff": -106,
+      "result": "loss",
+      "note": "Clawed it back from Mozambique.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-08",
+      "guesses": [
+        { "score": 97, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 75, "emoji": "🤗", "garyScore": 95, "garyEmoji": "🏅", "diff": -20 },
+        { "score": 73, "emoji": "😁", "garyScore": 95, "garyEmoji": "🏅", "diff": -22 },
+        { "score": 80, "emoji": "🌞", "garyScore": 76, "garyEmoji": "🙂", "diff": 4 },
+        { "score": 60, "emoji": "😑", "garyScore": 31, "garyEmoji": "😥", "diff": 29 }
+      ],
+      "finalScore": 738,
+      "garyFinalScore": 703,
+      "diff": 35,
+      "result": "win",
+      "note": "That was crap",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-09",
+      "guesses": [
+        { "score": 80, "emoji": "🌞", "garyScore": 98, "garyEmoji": "🔥", "diff": -18 },
+        { "score": 78, "emoji": "🌞", "garyScore": 96, "garyEmoji": "🔥", "diff": -18 },
+        { "score": 72, "emoji": "😁", "garyScore": 67, "garyEmoji": "🫢", "diff": 5 },
+        { "score": 73, "emoji": "😁", "garyScore": 52, "garyEmoji": "🫣", "diff": 21 },
+        { "score": 5, "emoji": "👽", "garyScore": 82, "garyEmoji": "🌟", "diff": -77 }
+      ],
+      "finalScore": 536,
+      "garyFinalScore": 730,
+      "diff": -194,
+      "result": "loss",
+      "note": "Try that.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-10",
+      "guesses": [
+        { "score": 80, "emoji": "🤗", "garyScore": 92, "garyEmoji": "🏆", "diff": -12 },
+        { "score": 86, "emoji": "🎓", "garyScore": 98, "garyEmoji": "🔥", "diff": -12 },
+        { "score": 100, "emoji": "🎯", "garyScore": 98, "garyEmoji": "🔥", "diff": 2 },
+        { "score": 85, "emoji": "💫", "garyScore": 92, "garyEmoji": "🏆", "diff": -7 },
+        { "score": 93, "emoji": "🏆", "garyScore": 79, "garyEmoji": "🌞", "diff": 14 }
+      ],
+      "finalScore": 900,
+      "garyFinalScore": 899,
+      "diff": 1,
+      "result": "win",
+      "note": "Got better",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-12",
+      "guesses": [
+        { "score": 95, "emoji": "🏅", "garyScore": 93, "garyEmoji": "🏆", "diff": 2 },
+        { "score": 97, "emoji": "🔥", "garyScore": 86, "garyEmoji": "🎓", "diff": 11 },
+        { "score": 90, "emoji": "👑", "garyScore": 66, "garyEmoji": "😐", "diff": 24 },
+        { "score": 80, "emoji": "🌞", "garyScore": 60, "garyEmoji": "😨", "diff": 20 },
+        { "score": 89, "emoji": "🎉", "garyScore": 98, "garyEmoji": "🔥", "diff": -9 }
+      ],
+      "finalScore": 879,
+      "garyFinalScore": 785,
+      "diff": 94,
+      "result": "win",
+      "note": "Much better than the rest of the week.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-13",
+      "guesses": [
+        { "score": 99, "emoji": "🔥", "garyScore": 97, "garyEmoji": "🔥", "diff": 2 },
+        { "score": 55, "emoji": "🫣", "garyScore": 93, "garyEmoji": "🏆", "diff": -38 },
+        { "score": 69, "emoji": "🙃", "garyScore": 73, "garyEmoji": "😁", "diff": -4 },
+        { "score": 96, "emoji": "🔥", "garyScore": 80, "garyEmoji": "👏", "diff": 16 },
+        { "score": 85, "emoji": "💫", "garyScore": 87, "garyEmoji": "🎓", "diff": -2 }
+      ],
+      "finalScore": 835,
+      "garyFinalScore": 837,
+      "diff": -2,
+      "result": "loss",
+      "note": "Got lost in South America",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-14",
+      "guesses": [
+        { "score": 97, "emoji": "🔥", "garyScore": 99, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 96, "emoji": "🔥", "garyScore": 86, "garyEmoji": "🎓", "diff": 10 },
+        { "score": 93, "emoji": "🏆", "garyScore": 81, "garyEmoji": "✨", "diff": 12 },
+        { "score": 65, "emoji": "😐", "garyScore": 0, "garyEmoji": "🪿", "diff": 65 },
+        { "score": 72, "emoji": "😐", "garyScore": 79, "garyEmoji": "🌞", "diff": -7 }
+      ],
+      "finalScore": 790,
+      "garyFinalScore": 584,
+      "diff": 206,
+      "result": "win",
+      "note": "It started off so well",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-15",
+      "guesses": [
+        { "score": 89, "emoji": "🎉", "garyScore": 89, "garyEmoji": "🎉", "diff": 0 },
+        { "score": 99, "emoji": "🔥", "garyScore": 100, "garyEmoji": "🎯", "diff": -1 },
+        { "score": 80, "emoji": "👏", "garyScore": 80, "garyEmoji": "🤗", "diff": 0 },
+        { "score": 100, "emoji": "🎯", "garyScore": 93, "garyEmoji": "🏆", "diff": 7 },
+        { "score": 81, "emoji": "✨", "garyScore": 85, "garyEmoji": "💫", "diff": -4 }
+      ],
+      "finalScore": 891,
+      "garyFinalScore": 883,
+      "diff": 8,
+      "result": "win",
+      "note": "I'll have that.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-16",
+      "guesses": [
+        { "score": 99, "emoji": "🔥", "garyScore": 90, "garyEmoji": "👑", "diff": 9 },
+        { "score": 91, "emoji": "👑", "garyScore": 99, "garyEmoji": "🔥", "diff": -8 },
+        { "score": 81, "emoji": "✨", "garyScore": 96, "garyEmoji": "🔥", "diff": -15 },
+        { "score": 92, "emoji": "🏆", "garyScore": 97, "garyEmoji": "🔥", "diff": -5 },
+        { "score": 69, "emoji": "🤨", "garyScore": 100, "garyEmoji": "🎯", "diff": -31 }
+      ],
+      "finalScore": 835,
+      "garyFinalScore": 972,
+      "diff": -137,
+      "result": "loss",
+      "note": "Not as strong as you two",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-17",
+      "guesses": [
+        { "score": 86, "emoji": "🎓", "garyScore": 95, "garyEmoji": "🏅", "diff": -9 },
+        { "score": 83, "emoji": "🌟", "garyScore": 90, "garyEmoji": "👑", "diff": -7 },
+        { "score": 94, "emoji": "🏅", "garyScore": 90, "garyEmoji": "👑", "diff": 4 },
+        { "score": 71, "emoji": "🙂", "garyScore": 98, "garyEmoji": "🔥", "diff": -27 },
+        { "score": 69, "emoji": "🙃", "garyScore": 78, "garyEmoji": "🌞", "diff": -9 }
+      ],
+      "finalScore": 777,
+      "garyFinalScore": 893,
+      "diff": -116,
+      "result": "loss",
+      "note": "Lucky for some, not for me",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-18",
+      "guesses": [
+        { "score": 90, "emoji": "👑", "garyScore": 98, "garyEmoji": "🔥", "diff": -8 },
+        { "score": 91, "emoji": "👑", "garyScore": 88, "garyEmoji": "🎉", "diff": 3 },
+        { "score": 80, "emoji": "✨", "garyScore": 93, "garyEmoji": "🏆", "diff": -13 },
+        { "score": 84, "emoji": "💫", "garyScore": 88, "garyEmoji": "🎉", "diff": -4 },
+        { "score": 55, "emoji": "🫣", "garyScore": 75, "garyEmoji": "😂", "diff": -20 }
+      ],
+      "finalScore": 758,
+      "garyFinalScore": 861,
+      "diff": -103,
+      "result": "loss",
+      "note": "I'm sure I'm getting worse at this game",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-19",
+      "guesses": [
+        { "score": 80, "emoji": "🌞", "garyScore": 98, "garyEmoji": "🔥", "diff": -18 },
+        { "score": 87, "emoji": "🎓", "garyScore": 93, "garyEmoji": "🏆", "diff": -6 },
+        { "score": 80, "emoji": "✨", "garyScore": 78, "garyEmoji": "🌞", "diff": 2 },
+        { "score": 68, "emoji": "🫢", "garyScore": 67, "garyEmoji": "🫢", "diff": 1 },
+        { "score": 96, "emoji": "🔥", "garyScore": 93, "garyEmoji": "🏆", "diff": 3 }
+      ],
+      "finalScore": 819,
+      "garyFinalScore": 827,
+      "diff": -8,
+      "result": "loss",
+      "note": "Very average effort.",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-20",
+      "guesses": [
+        { "score": 80, "emoji": "🌞", "garyScore": 96, "garyEmoji": "🔥", "diff": -16 },
+        { "score": 80, "emoji": "👏", "garyScore": 93, "garyEmoji": "🏆", "diff": -13 },
+        { "score": 60, "emoji": "🤫", "garyScore": 73, "garyEmoji": "🤗", "diff": -13 },
+        { "score": 98, "emoji": "🔥", "garyScore": 88, "garyEmoji": "🎉", "diff": 10 },
+        { "score": 69, "emoji": "😁", "garyScore": 95, "garyEmoji": "🏅", "diff": -26 }
+      ],
+      "finalScore": 781,
+      "garyFinalScore": 884,
+      "diff": -103,
+      "result": "loss",
+      "note": "Very lame compared to you two rockstars",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-21",
+      "guesses": [
+        { "score": 96, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 100, "emoji": "🎯", "garyScore": 98, "garyEmoji": "🔥", "diff": 2 },
+        { "score": 95, "emoji": "🏅", "garyScore": 99, "garyEmoji": "🔥", "diff": -4 },
+        { "score": 97, "emoji": "🔥", "garyScore": 95, "garyEmoji": "🏅", "diff": 2 },
+        { "score": 60, "emoji": "🤫", "garyScore": 68, "garyEmoji": "🙂", "diff": -8 }
+      ],
+      "finalScore": 857,
+      "garyFinalScore": 881,
+      "diff": -24,
+      "result": "loss",
+      "note": "Getting better until Yemen",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-22",
+      "guesses": [
+        { "score": 95, "emoji": "🏅", "garyScore": 88, "garyEmoji": "🎉", "diff": 7 },
+        { "score": 88, "emoji": "🎉", "garyScore": 98, "garyEmoji": "🔥", "diff": -10 },
+        { "score": 80, "emoji": "🌞", "garyScore": 86, "garyEmoji": "🎓", "diff": -6 },
+        { "score": 98, "emoji": "🔥", "garyScore": 96, "garyEmoji": "🔥", "diff": 2 },
+        { "score": 88, "emoji": "🎉", "garyScore": 95, "garyEmoji": "🏅", "diff": -7 }
+      ],
+      "finalScore": 901,
+      "garyFinalScore": 931,
+      "diff": -30,
+      "result": "loss",
+      "note": "Reasonable score",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-23",
+      "guesses": [
+        { "score": 86, "emoji": "🎓", "garyScore": 80, "garyEmoji": "🤗", "diff": 6 },
+        { "score": 80, "emoji": "🌞", "garyScore": 80, "garyEmoji": "✨", "diff": 0 },
+        { "score": 94, "emoji": "🏅", "garyScore": 92, "garyEmoji": "🏆", "diff": 2 },
+        { "score": 96, "emoji": "🔥", "garyScore": 92, "garyEmoji": "🏆", "diff": 4 },
+        { "score": 95, "emoji": "🏅", "garyScore": 92, "garyEmoji": "🏆", "diff": 3 }
+      ],
+      "finalScore": 927,
+      "garyFinalScore": 896,
+      "diff": 31,
+      "result": "win",
+      "note": "I'll take that. How does it compare to the boss woman?",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-24",
+      "guesses": [
+        { "score": 65, "emoji": "😔", "garyScore": 91, "garyEmoji": "👑", "diff": -26 },
+        { "score": 95, "emoji": "🏅", "garyScore": 95, "garyEmoji": "🏅", "diff": 0 },
+        { "score": 92, "emoji": "🏆", "garyScore": 96, "garyEmoji": "🔥", "diff": -4 },
+        { "score": 87, "emoji": "🎓", "garyScore": 89, "garyEmoji": "🎉", "diff": -2 },
+        { "score": 54, "emoji": "😟", "garyScore": 86, "garyEmoji": "🎓", "diff": -32 }
+      ],
+      "finalScore": 767,
+      "garyFinalScore": 903,
+      "diff": -136,
+      "result": "loss",
+      "note": "Well that went shit",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-25",
+      "guesses": [
+        { "score": 76, "emoji": "🤗", "garyScore": 97, "garyEmoji": "🔥", "diff": -21 },
+        { "score": 95, "emoji": "🏅", "garyScore": 97, "garyEmoji": "🔥", "diff": -2 },
+        { "score": 88, "emoji": "🎉", "garyScore": 80, "garyEmoji": "🌞", "diff": 8 },
+        { "score": 92, "emoji": "🏆", "garyScore": 91, "garyEmoji": "👑", "diff": 1 },
+        { "score": 26, "emoji": "😒", "garyScore": 92, "garyEmoji": "🏆", "diff": -66 }
+      ],
+      "finalScore": 701,
+      "garyFinalScore": 903,
+      "diff": -202,
+      "result": "loss",
+      "note": "Well that last one threw me",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-26",
+      "guesses": [
+        { "score": 100, "emoji": "🎯", "garyScore": 100, "garyEmoji": "🎯", "diff": 0 },
+        { "score": 99, "emoji": "🔥", "garyScore": 98, "garyEmoji": "🔥", "diff": 1 },
+        { "score": 96, "emoji": "🔥", "garyScore": 74, "garyEmoji": "😂", "diff": 22 },
+        { "score": 65, "emoji": "🙃", "garyScore": 88, "garyEmoji": "🎉", "diff": -23 },
+        { "score": 0, "emoji": "🪿", "garyScore": 82, "garyEmoji": "🌟", "diff": -82 }
+      ],
+      "finalScore": 586,
+      "garyFinalScore": 856,
+      "diff": -270,
+      "result": "loss",
+      "note": "I went North Pole for that last one like a \"duck\" - clearly just woken up",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-27",
+      "guesses": [
+        { "score": 99, "emoji": "🔥", "garyScore": 99, "garyEmoji": "🔥", "diff": 0 },
+        { "score": 96, "emoji": "🔥", "garyScore": 90, "garyEmoji": "👑", "diff": 6 },
+        { "score": 72, "emoji": "😁", "garyScore": 77, "garyEmoji": "🤗", "diff": -5 },
+        { "score": 97, "emoji": "🔥", "garyScore": 23, "garyEmoji": "🧊", "diff": 74 },
+        { "score": 68, "emoji": "🤨", "garyScore": 51, "garyEmoji": "🫣", "diff": 17 }
+      ],
+      "finalScore": 834,
+      "garyFinalScore": 565,
+      "diff": 269,
+      "result": "win",
+      "note": "That literally went south with the long tail of Chile from my keep-it-centred guess",
+      "garyNote": null
+    },
+    {
+      "date": "2026-12-28",
+      "guesses": [
+        { "score": 97, "emoji": "🔥", "garyScore": 87, "garyEmoji": "🎓", "diff": 10 },
+        { "score": 99, "emoji": "🎯", "garyScore": 87, "garyEmoji": "🎓", "diff": 12 },
+        { "score": 95, "emoji": "🏅", "garyScore": 47, "garyEmoji": "😶", "diff": 48 },
+        { "score": 93, "emoji": "🏆", "garyScore": 82, "garyEmoji": "🌟", "diff": 11 },
+        { "score": 95, "emoji": "🏅", "garyScore": 88, "garyEmoji": "🎉", "diff": 7 }
+      ],
+      "finalScore": 950,
+      "garyFinalScore": 778,
+      "diff": 172,
+      "result": "win",
+      "note": "Phwoar! How does that compare to our teacher?",
+      "garyNote": null
     }
   ]
 }
