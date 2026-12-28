@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+templateClass: tmpl-home
+---
+{#- Latest posts live here, not in index.njk: layouts render after every
+    post's content, which the timeline summaries and images need. #}
+{{ content | safe }}
+
+<h2 class="home-heading">Latest posts</h2>
+
+{% set timelinePosts = collections.homeRecentPosts %}
+{% set timelineCompact = true %}
+{% include "timeline.njk" %}
+
+<p><a href="/posts/">See all posts</a></p>

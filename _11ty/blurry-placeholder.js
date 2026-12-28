@@ -27,8 +27,11 @@ const sharp = require("sharp");
 const { imageSizeFromFile: sizeOf } = require("image-size/fromFile");
 const DatauriParser = require("datauri/parser");
 const parser = new DatauriParser();
+const path = require("path");
+const sourcePath = require("./source-path");
 const readFile = promisify(require("fs").readFile);
 const writeFile = promisify(require("fs").writeFile);
+const mkdir = promisify(require("fs").mkdir);
 const exists = promisify(require("fs").exists);
 
 const PIXEL_TARGET = 60;
@@ -91,7 +94,18 @@ function getBitmapDimensions_(imgWidth, imgHeight) {
   return { width: Math.round(bitmapWidth), height: Math.round(bitmapHeight) };
 }
 
-module.exports = async function (src) {
+// Check the cache before the file system: a placeholder still being written
+// exists but is incomplete.
+const placeholders = new Map();
+
+module.exports = function (src) {
+  if (!placeholders.has(src)) {
+    placeholders.set(src, createPlaceholder(src));
+  }
+  return placeholders.get(src);
+};
+
+async function createPlaceholder(src) {
   const filename = "_site/" + src;
   const cachedName = filename + ".blurred";
   if (await exists(cachedName)) {
@@ -100,7 +114,7 @@ module.exports = async function (src) {
     });
   }
   // We wrap the blurred image in a SVG to avoid rasterizing the filter on each layout.
-  const dataURI = await getCachedDataURI(filename);
+  const dataURI = await getCachedDataURI(sourcePath(src));
   let svg = `<svg xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
                   viewBox="0 0 ${dataURI.width} ${dataURI.height}">
@@ -124,6 +138,7 @@ module.exports = async function (src) {
 
   console.log(src, "[SUCCESS]");
   const URI = `data:image/svg+xml;charset=utf-8,${svg}`;
+  await mkdir(path.dirname(cachedName), { recursive: true });
   await writeFile(cachedName, URI);
   return URI;
-};
+}

@@ -120,6 +120,8 @@ The site supports different content types with their own templates and collectio
 - Weeknotes (weekly updates)
 
 ### 2. **Image Optimization**
+- Transforms read originals from the repo via `_11ty/source-path.js`, never from the half-copied `_site` folder
+- Images are never upscaled, and each download and resize is shared between pages
 - Local caching of remote images
 - Responsive image srcsets
 - Blurred placeholders for progressive loading
@@ -246,7 +248,8 @@ A book log of 121 books, built at build time from frontmatter (no client-side fe
 
 ### Music (`/music/`)
 
-- `src/pages/music/index.njk` is a hub page listing sections as cards (currently one: Liked Music).
+- `src/pages/music/index.njk` is a hub page listing sections as cards (Liked Music and Listening).
+- `music/listening/index.html` is a self-contained page copied through untouched. It reads `/listening/plays.json`, built by the scripts in `tools/listening/` from the weekly Spotify sheets (plays from 1 October 2026) and refreshed by a daily scheduled task. `tools/listening/artist_ids.py` fills `listening/artists.json` (artist name to Spotify ID) so artists and songs play in the floating Spotify player.
 - `src/pages/music/liked.njk` plus `js/music-liked.js` render every Spotify liked track as a shelf of record sleeves. An IFTTT recipe adds a row to a public Google Sheet on each like, and the page reads that sheet in the browser on load, so new likes appear without a rebuild. Cover art is fetched per track from Spotify oEmbed and cached in `localStorage`. Styles are the `.record-*` classes in `css/main.css`.
 - Reading is static and build-time (updated by importing a Rambling Readers export); Music is live and client-side, because likes keep arriving.
 ### Micro posts (`/micro/`)
@@ -259,6 +262,16 @@ Short social-style posts, one file per post at `posts/micro/YYYY/YYYY-MM-DD-HHMM
 - **Time**: the `microStamp` filter in `.eleventy.js` formats the date and time in UK time (BST included). Posts dated with no time (midnight UTC, such as the YouTube sync) show the date only.
 - **Images**: put them in `img/assets/YYYY/MM/` and reference them as a Markdown image with alt text.
 - **Feed**: `feed/micro.njk` publishes `/micro/feed/feed.xml` (see "Feeds and social cards" below).
+
+## Homepage
+
+`index.njk` holds the homepage content and `_includes/layouts/homepage.njk` adds the latest posts, styled under `/* Homepage */` in `css/main.css`.
+
+- **Intro**: dark `.home-intro` panel; `<strong>` highlights key points.
+- **Company logos**: `.logo-grid`, three across. CSS turns any transparent logo black.
+- **Sub-heading**: set `subheading` in front matter to group it under the page title in the header (any page using the default heading).
+- **Featured projects**: `.showcase` fading carousel, one brand-coloured slide per project, with an inline script. To add a slide, add the link, a matching dot button and a `.showcase__slide--<name>` colour rule.
+- **Latest posts**: `_includes/timeline.njk` with `timelineCompact`, using the `postSection` and `postThumbnail` filters.
 
 ## Post indexes
 

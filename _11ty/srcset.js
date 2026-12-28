@@ -22,6 +22,9 @@
 const { promisify } = require("util");
 const exists = promisify(require("fs").exists);
 const sharp = require("sharp");
+const fs = require("fs");
+const path = require("path");
+const sourcePath = require("./source-path");
 
 /**
  * Generates sensible sizes for each image for use in a srcset.
@@ -64,11 +67,12 @@ module.exports = async function srcset(filename, format) {
     throw new Error(`sharp does not support ${format} output`);
   }
   try {
+    const sizes = await targetWidths(filename);
     const names = await Promise.all(
-      widths.map((w) => resize(filename, w, format))
+      sizes.map((w) => resize(filename, w, format))
     );
     return {
-      srcset: names.map((n, i) => `${n} ${widths[i]}w`).join(", "),
+      srcset: names.map((n, i) => `${n} ${sizes[i]}w`).join(", "),
       fallback: names[0],
     };
   } catch (error) {
@@ -82,12 +86,32 @@ module.exports = async function srcset(filename, format) {
   }
 };
 
-async function resize(filename, width, format) {
+// The standard widths, never wider than the original: an image narrower than the
+// largest one is offered at its own width instead.
+async function targetWidths(filename) {
+  const { autoOrient } = await sharp(sourcePath(filename)).metadata();
+  const largest = Math.min(autoOrient.width, widths[0]);
+  return [largest, ...widths.filter((w) => w < largest)];
+}
+
+// Many pages share an image, so share each resize too. The map is checked before
+// the file system, as a file still being written exists but is incomplete.
+const resizes = new Map();
+
+function resize(filename, width, format) {
   const out = sizedName(filename, width, format);
+  if (!resizes.has(out)) {
+    resizes.set(out, write(filename, out, width, format));
+  }
+  return resizes.get(out);
+}
+
+async function write(filename, out, width, format) {
   if (await exists("_site" + out)) {
     return out;
   }
-  await sharp("_site" + filename)
+  await fs.promises.mkdir(path.dirname("_site" + out), { recursive: true });
+  await sharp(sourcePath(filename))
     .rotate() // Manifest rotation from metadata
     .resize(width)
     [format]({
