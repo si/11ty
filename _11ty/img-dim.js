@@ -23,9 +23,26 @@ const { JSDOM } = require("jsdom");
 const { imageSizeFromFile: sizeOf } = require("image-size/fromFile");
 const blurryPlaceholder = require("./blurry-placeholder");
 const srcset = require("./srcset");
+const sharp = require("sharp");
 const sourcePath = require("./source-path");
 const path = require("path");
 const { gif2mp4 } = require("./video-gif");
+
+const transparency = {};
+
+/**
+ * True when the image has any see-through pixels. The blurry placeholder is an
+ * opaque background, so it would stay visible behind these images after load.
+ */
+function hasTransparency(filename) {
+  if (!(filename in transparency)) {
+    transparency[filename] = (async () => {
+      const { hasAlpha } = await sharp(filename).metadata();
+      return hasAlpha && !(await sharp(filename).stats()).isOpaque;
+    })();
+  }
+  return transparency[filename];
+}
 
 /**
  * Sets `width` and `height` on each image, adds blurry placeholder
@@ -93,11 +110,13 @@ const processImage = async (img, outputPath) => {
   if (img.tagName == "IMG") {
     img.setAttribute("decoding", "async");
     img.setAttribute("loading", "lazy");
-    img.setAttribute(
-      "style",
-      `background-size:cover;` +
-        `background-image:url("${await blurryPlaceholder(src)}")`
-    );
+    if (!(await hasTransparency("_site/" + src))) {
+      img.setAttribute(
+        "style",
+        `background-size:cover;` +
+          `background-image:url("${await blurryPlaceholder(src)}")`
+      );
+    }
     const doc = img.ownerDocument;
     const picture = doc.createElement("picture");
     const avif = doc.createElement("source");
