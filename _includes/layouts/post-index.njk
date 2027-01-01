@@ -10,9 +10,7 @@ descriptionAsSubheading: true
   { title: "Asides", url: "/asides/", section: "aside" },
   { title: "Micro", url: "/micro/", section: "micro" },
   { title: "Weeknotes", url: "/weeknotes/", section: "weeknotes" },
-  { title: "Portfolio", url: "/portfolio/", section: "portfolio" },
-  { title: "Reading", url: "/reading/", section: "reading" },
-  { title: "Countdown", url: "/countdown/", section: "countdown" }
+  { title: "Portfolio", url: "/portfolio/", section: "portfolio" }
 ] %}
 <nav class="post-index-nav{% for item in postIndexes %}{% if item.url == page.url %} section--{{ item.section }}{% endif %}{% endfor %}" aria-label="Post categories">
 {%- for item in postIndexes %}
