@@ -283,6 +283,18 @@ Short social-style posts, one file per post at `posts/micro/YYYY/YYYY-MM-DD-HHMM
 - **Featured projects**: `.showcase` fading carousel, one brand-coloured slide per project, with an inline script. To add a slide, add the link, a matching dot button and a `.showcase__slide--<name>` colour rule.
 - **Latest posts**: `_includes/timeline.njk` with `timelineCompact`, using the `postSection` and `postThumbnail` filters.
 
+## Now page
+
+`src/pages/now.md` publishes `/now/`. It should describe what Si is doing at the moment, so **keep it refreshed regularly** rather than letting it drift.
+
+- **When to check it**: whenever Si sets or changes their Okras (see `/okra/`), at the start of each quarter, and when drafting weeknotes. If "Last updated" is more than a month old, or something on the page is no longer true, tell Si and suggest the changes.
+- **Role**: the job line at the top. Keep it in step with `src/pages/about.md` and the career table in `src/pages/cv.md`.
+- **Making on the side**: should reflect the side projects in Si's current Okras. As of 1 January 2027 it is out of date (it still shows 2024 projects) and is waiting for the 2027 Okras.
+- **Goals**: the old fitness goals were removed on 1 January 2027. Add health goals back once they are in the Okras, with progress where there is a number to track.
+- **Entertainment**: planned, not built. The idea is a summary of recent books, music, films and TV from Si's logs, updated at build time.
+- **Do not invent goals, projects or progress.** Take them from Si's Okras, and ask Si for them if you cannot find them.
+- **Last updated**: change the date at the bottom whenever the content changes.
+
 ## Post indexes
 
 - **Blog menu item**: `archive.njk` publishes `/posts/` (titled "Blog", `eleventyNavigation` key `Blog`), listing every post from every category, newest first.
