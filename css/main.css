@@ -999,8 +999,8 @@ header nav a {
 #nav-menu a {
   display: block;
   text-align: center;
-  padding: 0.55em 1.5em;
-  font-size: 1.1rem;
+  padding: 0.7em 1.5em;
+  font-size: 1.35rem;
   line-height: 1.25;
   font-weight: 700;
   color: #181818;
@@ -1024,8 +1024,8 @@ header nav a {
 }
 #nav-menu .nav-menu-group a {
   flex: 0 1 auto;
-  padding: 0.4em 1em;
-  font-size: 0.95rem;
+  padding: 0.75em 1.25em;
+  font-size: 1.1rem;
   font-weight: 600;
   border-top: 0;
   border-bottom: 0;
