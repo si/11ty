@@ -1280,6 +1280,7 @@ a {
 /* One colour per post category, shared by the category tabs, the timelines and
    the homepage pills. Anything without one falls back to --primary. All are
    dark enough for white text. */
+.section--all { --section: var(--primary); }
 .section--blog { --section: #9b2f4f; }
 .section--aside { --section: #6b4c9a; }
 .section--micro { --section: #1f6f8b; }
@@ -1290,16 +1291,28 @@ a {
 
 /* Category links at the top of the post index pages */
 .post-index-nav {
+  /* One row of tabs. On small screens it runs edge to edge and scrolls. */
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5em;
-  margin-bottom: 1.5em;
+  gap: 0.2em;
+  margin: 0 -1.5em 1.5em;
+  padding: 0 1.5em;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-bottom: 3px solid var(--section, var(--primary));
+}
+
+.post-index-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .post-index-nav a {
-  display: inline-block;
-  padding: 0.4em 0.8em;
-  border-radius: 0.4em;
+  flex: none;
+  padding: 0.55em 0.8em;
+  border-radius: 0.5em 0.5em 0 0;
+  font-size: 0.9em;
+  white-space: nowrap;
   background: color-mix(in srgb, var(--section, var(--primary)) 10%, transparent);
   font-weight: 600;
   color: var(--section, var(--primary));
@@ -1316,6 +1329,26 @@ a {
 .post-index-nav a[aria-current="page"] {
   background: var(--section, var(--primary));
   color: #fff;
+}
+
+/* The row is clipped, so draw the focus ring inside the tab. */
+.post-index-nav a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+/* Wide enough for every tab: line the row up with the text. */
+@media (min-width: 42em) {
+  .post-index-nav {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+  }
+
+  .post-index-nav a {
+    padding: 0.55em 0.65em;
+    font-size: 0.8em;
+  }
 }
 
 /* Post timeline: a thin line down the left with a date circle per post. */
@@ -1369,6 +1402,7 @@ a {
 .post-timeline-body {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere; /* long URLs */
   padding-top: 0.35em;
 }
 
