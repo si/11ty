@@ -34,6 +34,7 @@ Certified Lean Kanban Foundation (**KMP** Level I & II)
 
 | Start | Title | Company | City |
 | --- | --- | --- | --- |
+| _Jan 2027_ | Head of Digital and Data | Warner Hotels | Hemel Hempstead (hybrid) |
 | _Dec 2023_ | Engineering Manager | Rightmove | Milton Keynes |
 | _Mar 2021_ | Engineering Manager | ASOS | Birmingham & London |
 | _Feb 2020_ | Delivery Lead | WorldFirst | London |
