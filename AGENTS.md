@@ -277,7 +277,10 @@ Short social-style posts, one file per post at `posts/micro/YYYY/YYYY-MM-DD-HHMM
 
 - **Blog menu item**: `archive.njk` publishes `/posts/` (titled "Blog", `eleventyNavigation` key `Blog`), listing every post from every category, newest first.
 - **Category indexes**: `/blog/`, `/asides/`, `/micro/`, `/weeknotes/` and `/portfolio/` are one-file pages (`blog/index.njk`, `weeknotes/index.njk` and so on) that set `collectionName` and use `_includes/layouts/post-index.njk`. `collections.weeknotesPosts` filters by the `weeknotes` category; the others filter by directory.
-- **Category links**: the layout shows a row of links to every index (plus `/reading/`) above the list, from the `postIndexes` array in `post-index.njk`. Add new categories there. Styles are `.post-index-nav` in `css/main.css`.
+- **Category links**: the layout shows a row of links to every index (plus `/reading/`) above the list, from the `postIndexes` array in `post-index.njk`. Add new categories there, with a `section`. Styles are `.post-index-nav` in `css/main.css`.
+- **Category colours**: the `.section--<name>` rules in `css/main.css` set one `--section` colour per category, used by the tabs, every timeline and the homepage pills. `<name>` is the folder under `posts/`. Keep them dark enough for white text.
+- **Site colours**: the seasonal palette (`--page`, `--ink`, `--primary`, `--panel`, `--accent` and so on) is the `:root` block at the top of `css/main.css`. If `--primary` changes, update `--primary-rgb` and the `theme-color` meta tag in `base.njk` too.
+- **Fonts**: Cormorant Garamond (600 italic only) for headings and Figtree for body text, loaded from Google Fonts in `base.njk` and set by the `--font-family-*` and `--heading-*` variables in the same `:root` block.
 
 ## Feeds and social cards
 

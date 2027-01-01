@@ -9,17 +9,17 @@ templateClass: tmpl-post
 
 {%- set postIndexes = [
   { title: "All posts", url: "/posts/" },
-  { title: "Blog", url: "/blog/" },
-  { title: "Asides", url: "/asides/" },
-  { title: "Micro", url: "/micro/" },
-  { title: "Weeknotes", url: "/weeknotes/" },
-  { title: "Portfolio", url: "/portfolio/" },
-  { title: "Reading", url: "/reading/" },
-  { title: "Countdown", url: "/countdown/" }
+  { title: "Blog", url: "/blog/", section: "blog" },
+  { title: "Asides", url: "/asides/", section: "aside" },
+  { title: "Micro", url: "/micro/", section: "micro" },
+  { title: "Weeknotes", url: "/weeknotes/", section: "weeknotes" },
+  { title: "Portfolio", url: "/portfolio/", section: "portfolio" },
+  { title: "Reading", url: "/reading/", section: "reading" },
+  { title: "Countdown", url: "/countdown/", section: "countdown" }
 ] %}
 <nav class="post-index-nav" aria-label="Post categories">
 {%- for item in postIndexes %}
-  <a href="{{ item.url | url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+  <a{% if item.section %} class="section--{{ item.section }}"{% endif %} href="{{ item.url | url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
 {%- endfor %}
 </nav>
 
