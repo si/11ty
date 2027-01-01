@@ -171,10 +171,10 @@ header:has(.cover-image-header) .header-content aside {
   z-index: 1;
   background-color: var(--primary);
   width: 100vw;
+  height: 3px;
   position: absolute;
   left: 0;
   top: 0;
-  bottom: 0;
   transform: translate(-100vw, 0);
   will-change: transform;
   pointer-events: none;
@@ -881,7 +881,8 @@ header nav {
   left: 0;
   width: 100vw;
   padding: 0.375em 1.5em;
-  background: hsla(0, 0%, 100%, 0.9);
+  /* See-through, so let clicks reach the page behind it. */
+  pointer-events: none;
   font-weight: 200;
   text-align: right;
 }
@@ -905,6 +906,24 @@ header nav img.site-logo-mark {
   width: 3.5em;
   height: 3.5em;
   border-radius: 999px;
+  /* The letters are cut out of the disc: keep them pale over dark content. */
+  background: var(--page);
+}
+/* The logo and burger sit back until they are used. */
+header nav a.site-logo,
+#burger-btn {
+  opacity: 0.6;
+  pointer-events: auto;
+  transition: opacity 0.2s ease;
+}
+header nav a.site-logo:hover,
+header nav a.site-logo:active,
+header nav a.site-logo:focus-visible,
+#burger-btn:hover,
+#burger-btn:active,
+#burger-btn:focus-visible,
+#burger-btn[aria-expanded="true"] {
+  opacity: 1;
 }
 header nav a {
   font-weight: 700;
@@ -915,13 +934,18 @@ header nav a {
 }
 /* Burger button */
 #burger-btn {
-  margin-left: auto;
-  background: none;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 0 0 auto;
+  /* Blends into the page, and keeps the lines visible over dark content. */
+  background: var(--page);
   border: none;
+  border-radius: 50%;
   cursor: pointer;
-  padding: 0.5em;
+  padding: 0 13px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 5px;
   align-items: flex-end;
   z-index: 2;
@@ -950,18 +974,19 @@ header nav a {
 /* Nav overlay menu */
 #nav-menu {
   position: fixed;
-  top: var(--nav-height);
+  top: 0;
   left: 0;
   width: 100vw;
-  height: calc(100vh - var(--nav-height));
-  background: hsla(0, 0%, 100%, 0.97);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--page);
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0.5rem 0 1.5rem;
+  padding: calc(var(--nav-height) + 0.5rem) 0 1.5rem;
   z-index: 500;
   transform: translateY(-100%);
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
