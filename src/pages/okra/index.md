@@ -6,7 +6,7 @@ image: "/img/assets/2026/12/okra-plant.png"
 imageAlt: "A stylised okra pod, the icon for Okra"
 eleventyNavigation:
   key: Okra
-  order: 6
+  order: 5
 ---
 
 <img class="okra-icon" src="/img/assets/2026/12/okra-plant.png" alt="A stylised okra pod, the icon for Okra" width="1000" height="1000">**Okra is OKRs with Actions.** Objectives, Key Results and Actions, which also happens to spell a vegetable. It's built on actions, a learning attitude, small experiments and quick feedback loops, with one aim: making sure OKRs are actually achievable.

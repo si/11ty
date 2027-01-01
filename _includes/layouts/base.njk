@@ -13,7 +13,7 @@
     <meta http-equiv="Content-Security-Policy" content="{{ csp.regular | safe }}">
     -->
     <link rel="icon" href="{{ '/img/si-disc.svg' | addHash }}" type="image/svg+xml">
-    <meta name="theme-color" content="#f9c412">
+    <meta name="theme-color" content="#2B5F8F">
     <meta name="robots" content="max-snippet:-1, max-image-preview: large, max-video-preview: -1">
     <title>{% if renderData.title or title %}{{ (renderData.title or title) | escape }}{% if page.url != '/' %} • {{ metadata.title | escape }}{% endif %}{% else %}{{ metadata.title | escape }}{% endif %}</title>
     <meta property="og:title" content="{% if renderData.title or title %}{{ (renderData.title or title) | escape }}{% if page.url != '/' %} • {{ metadata.title | escape }}{% endif %}{% else %}{{ metadata.title | escape }}{% endif %}">
@@ -75,7 +75,7 @@
     <link rel="preconnect" href="/" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    {% set googleFontsHref = "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" %}
+    {% set googleFontsHref = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" %}
     <link rel="preload" as="style" href="{{ googleFontsHref }}">
     <link rel="stylesheet" href="{{ googleFontsHref }}" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="{{ googleFontsHref }}"></noscript>
@@ -118,8 +118,10 @@
       </nav>
       {% block coverImage %}{% endblock %}
       <div class="header-content">
-        {#- Set `subheading` in front matter to group a sub-heading with the title. #}
-        {% block pageHeading %}<h1>{{ title }}</h1>{% if subheading %}<p class="page-subheading">{{ subheading }}</p>{% endif %}{% endblock %}
+        {#- Set `subheading` in front matter to group a sub-heading with the title.
+            Layouts can set `descriptionAsSubheading` to use the description. #}
+        {% set pageSubheading = subheading or (description if descriptionAsSubheading) %}
+        {% block pageHeading %}<h1>{{ title }}</h1>{% if pageSubheading %}<p class="page-subheading">{{ pageSubheading }}</p>{% endif %}{% endblock %}
         {% block extraArticleHeader %}{% endblock %}
       </div>
       <dialog id="message"></dialog>

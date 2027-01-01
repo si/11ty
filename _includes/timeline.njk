@@ -6,7 +6,7 @@
   {%- set td = post.date | timelineDate %}
   {%- set summary = post | feedSummary(110 if timelineCompact else 160) %}
   {%- set section = post.inputPath | postSection %}
-  <li class="post-timeline-item{% if timelineCompact %} post-timeline-item--{{ section }}{% endif %}">
+  <li class="post-timeline-item section--{{ section }}">
     <time class="post-timeline-date" datetime="{{ post.date | htmlDateString }}">
       <span class="visually-hidden">{{ post.date | readableDate }}</span>
       <span aria-hidden="true">{{ td.day }}</span>
@@ -17,7 +17,7 @@
     </time>
     <div class="post-timeline-body">
       {%- if timelineCompact %}
-      <span class="category-pill category-{{ section }}">{{ section }}</span>
+      <span class="category-pill">{{ section }}</span>
       {%- endif %}
       <a class="post-timeline-title" href="{{ post.url | url }}">{% if post.data.title %}{{ post.data.title }}{% else %}<code>{{ post.url }}</code>{% endif %}</a>
       {%- if summary %}

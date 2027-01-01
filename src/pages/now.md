@@ -3,14 +3,14 @@ title: "Now"
 date: 2019-12-13
 eleventyNavigation:
   key: Now
-  order: 3
+  order: 6
 ---
 
 ## Working around office hours…
 
 ![](images/IMG_9900.jpeg)
 
-**Engineering Manager** @ [Rightmove](http://rightmove.co.uk) in Milton Keynes (occasionally in London) since December 2023
+**Head of Digital and Data** @ [Warner Hotels](https://www.warnerhotels.co.uk/) since January 2027
 
 ## Making _on the side_…
 
@@ -46,24 +46,6 @@ On The Side Slack community and podcast about side projects
 
 </figcaption>
 
-## Fitness Goals
-
-#### Lose 3kg
-
-After a fitness hiatus over the summer (from a broken finger), I want to get back to 79kg
-
-**40%**  
-_(1.2 / 3kg)_
-
-#### Walk 500km
-
-Cover a total walking distance of 500km based on 468km in 2024.
-
-**6**3**%**  
-_(314 / 500 km)_
-
-## Watching
-
 * * *
 
-_Motivated by the [Now Page](https://nownownow.com/about) movement_. _Last updated: **16 October 2025**_
+_Motivated by the [Now Page](https://nownownow.com/about) movement_. _Last updated: **1 January 2027**_

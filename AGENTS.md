@@ -181,6 +181,16 @@ Configuration files:
 - **`_headers`** - HTTP headers configuration
 - **`_redirects`** - URL redirect rules
 
+### Pull request previews
+
+Cloudflare Pages builds a preview of every pull request. **Whenever you raise or update a PR, give Si the preview link along with the PR link.** The `cloudflare-workers-and-pages` bot posts it as a PR comment a few minutes after the push:
+
+```bash
+gh pr view <number> --json comments --jq '.comments[] | select(.author.login | startswith("cloudflare")) | .body'
+```
+
+Share the **Branch Preview URL**, which always shows the latest push, and link straight to the pages that changed. Check the comment says the deploy was successful for your latest commit first. If it is still building, say so rather than guessing the URL.
+
 ---
 
 ## Content Authoring
@@ -273,11 +283,26 @@ Short social-style posts, one file per post at `posts/micro/YYYY/YYYY-MM-DD-HHMM
 - **Featured projects**: `.showcase` fading carousel, one brand-coloured slide per project, with an inline script. To add a slide, add the link, a matching dot button and a `.showcase__slide--<name>` colour rule.
 - **Latest posts**: `_includes/timeline.njk` with `timelineCompact`, using the `postSection` and `postThumbnail` filters.
 
+## Now page
+
+`src/pages/now.md` publishes `/now/`. It should describe what Si is doing at the moment, so **keep it refreshed regularly** rather than letting it drift.
+
+- **When to check it**: whenever Si sets or changes their Okras (see `/okra/`), at the start of each quarter, and when drafting weeknotes. If "Last updated" is more than a month old, or something on the page is no longer true, tell Si and suggest the changes.
+- **Role**: the job line at the top. Keep it in step with `src/pages/about.md` and the career table in `src/pages/cv.md`.
+- **Making on the side**: should reflect the side projects in Si's current Okras. As of 1 January 2027 it is out of date (it still shows 2024 projects) and is waiting for the 2027 Okras.
+- **Goals**: the old fitness goals were removed on 1 January 2027. Add health goals back once they are in the Okras, with progress where there is a number to track.
+- **Entertainment**: planned, not built. The idea is a summary of recent books, music, films and TV from Si's logs, updated at build time.
+- **Do not invent goals, projects or progress.** Take them from Si's Okras, and ask Si for them if you cannot find them.
+- **Last updated**: change the date at the bottom whenever the content changes.
+
 ## Post indexes
 
 - **Blog menu item**: `archive.njk` publishes `/posts/` (titled "Blog", `eleventyNavigation` key `Blog`), listing every post from every category, newest first.
-- **Category indexes**: `/blog/`, `/asides/`, `/micro/`, `/weeknotes/` and `/portfolio/` are one-file pages (`blog/index.njk`, `weeknotes/index.njk` and so on) that set `collectionName` and use `_includes/layouts/post-index.njk`. `collections.weeknotesPosts` filters by the `weeknotes` category; the others filter by directory.
-- **Category links**: the layout shows a row of links to every index (plus `/reading/`) above the list, from the `postIndexes` array in `post-index.njk`. Add new categories there. Styles are `.post-index-nav` in `css/main.css`.
+- **Category indexes**: `/blog/`, `/asides/`, `/micro/`, `/weeknotes/` and `/portfolio/` are one-file pages (`blog/index.njk`, `weeknotes/index.njk` and so on) that set `collectionName` and use `_includes/layouts/post-index.njk`. `collections.weeknotesPosts` filters by the `weeknotes` category; the others filter by directory. Their `description` shows as the sub-heading under the title.
+- **Category links**: the layout shows a row of links to every index above the list (Reading and Countdown are left out on purpose, as they are not normal post types), from the `postIndexes` array in `post-index.njk`. Add new categories there, with a `section`. They are one row of tabs: all must fit the text column on desktop, and the row scrolls on small screens. Styles are `.post-index-nav` in `css/main.css`.
+- **Category colours**: the `.section--<name>` rules in `css/main.css` set one `--section` colour per category, used by the tabs, every timeline and the homepage pills. `<name>` is the folder under `posts/`. Keep them dark enough for white text.
+- **Site colours**: the seasonal palette (`--page`, `--ink`, `--primary`, `--panel`, `--accent` and so on) is the `:root` block at the top of `css/main.css`. If `--primary` changes, update `--primary-rgb` and the `theme-color` meta tag in `base.njk` too.
+- **Fonts**: Cormorant Garamond (600 italic only) for headings and Figtree for body text, loaded from Google Fonts in `base.njk` and set by the `--font-family-*` and `--heading-*` variables in the same `:root` block.
 
 ## Feeds and social cards
 

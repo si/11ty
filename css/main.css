@@ -1,13 +1,22 @@
 /* Color customization */
 :root {
-  --primary: #A0522D;
-  --primary-dark: #D89474;
+  /* Winter palette. Change the season here: the rest of the file uses these. */
+  --page: #F1F6FA;
+  --ink: #12202E;
+  --primary: #2B5F8F;
+  --primary-rgb: 43, 95, 143;
+  --primary-dark: #A9CBE6; /* button hover, with dark text */
+  --panel: #14283D;
+  --panel-text: #EAF3FA;
+  --accent: #8FCBF0; /* highlights on --panel */
   --habit-flag: #B45309;
   --habit-compare: #6B7280;
   --nav-height: 68px;
-  --font-family-base: "Inter", "Inter UI", -apple-system, sans-serif;
-  --font-family-heading: "Playfair Display", serif,
-    serif;
+  --font-family-base: "Figtree", -apple-system, sans-serif;
+  --font-family-heading: "Cormorant Garamond", serif;
+  --heading-weight: 600;
+  /* Cormorant has small lowercase letters, so scale headings up to match. */
+  --heading-size-adjust: 0.45;
 }
 
 .test-dead-code-elimination-sentinel {
@@ -162,10 +171,10 @@ header:has(.cover-image-header) .header-content aside {
   z-index: 1;
   background-color: var(--primary);
   width: 100vw;
+  height: 3px;
   position: absolute;
   left: 0;
   top: 0;
-  bottom: 0;
   transform: translate(-100vw, 0);
   will-change: transform;
   pointer-events: none;
@@ -564,7 +573,7 @@ th {
   vertical-align: top;
 }
 thead th {
-  border-bottom: 1px solid #f9c412;
+  border-bottom: 1px solid var(--primary);
 }
 table {
   display: table;
@@ -601,7 +610,7 @@ kbd {
   color: #7ec699;
 }
 mark {
-  background: #f9c412;
+  background: var(--primary);
   padding: 0 0.3em;
 }
 h1,
@@ -610,8 +619,10 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-family-heading);
+  font-size-adjust: var(--heading-size-adjust);
   font-style: italic;
+  font-weight: var(--heading-weight);
 }
 
 /* Article headings: centred with a subtle rule spanning the content width */
@@ -641,7 +652,7 @@ article h6::before, article h6::after {
 }
 
 a {
-  color: #f9c412;
+  color: var(--primary);
   text-decoration: none;
 }
 a:hover {
@@ -765,13 +776,13 @@ input[type="submit"][disabled] {
 button:not([disabled]),
 button[type="submit"],
 input[type="submit"] {
-  background: #f9c412;
+  background: var(--primary);
   color: #181818;
 }
 button:not([disabled]):hover,
 button[type="submit"]:hover,
 input[type="submit"]:hover {
-  background: #ba9005;
+  background: var(--primary-dark);
   color: #000;
 }
 input[type="color"],
@@ -819,8 +830,8 @@ video {
 }
 body {
   font-family: var(--font-family-base);
-  background: #FBF3E4;
-  color: #111111;
+  background: var(--page);
+  color: var(--ink);
 }
 section {
   margin-left: auto;
@@ -870,7 +881,8 @@ header nav {
   left: 0;
   width: 100vw;
   padding: 0.375em 1.5em;
-  background: hsla(0, 0%, 100%, 0.9);
+  /* See-through, so let clicks reach the page behind it. */
+  pointer-events: none;
   font-weight: 200;
   text-align: right;
 }
@@ -894,6 +906,24 @@ header nav img.site-logo-mark {
   width: 3.5em;
   height: 3.5em;
   border-radius: 999px;
+  /* The letters are cut out of the disc: keep them pale over dark content. */
+  background: var(--page);
+}
+/* The logo and burger sit back until they are used. */
+header nav a.site-logo,
+#burger-btn {
+  opacity: 0.85;
+  pointer-events: auto;
+  transition: opacity 0.2s ease;
+}
+header nav a.site-logo:hover,
+header nav a.site-logo:active,
+header nav a.site-logo:focus-visible,
+#burger-btn:hover,
+#burger-btn:active,
+#burger-btn:focus-visible,
+#burger-btn[aria-expanded="true"] {
+  opacity: 1;
 }
 header nav a {
   font-weight: 700;
@@ -904,13 +934,18 @@ header nav a {
 }
 /* Burger button */
 #burger-btn {
-  margin-left: auto;
-  background: none;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 0 0 auto;
+  /* Blends into the page, and keeps the lines visible over dark content. */
+  background: var(--page);
   border: none;
+  border-radius: 50%;
   cursor: pointer;
-  padding: 0.5em;
+  padding: 0 13px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 5px;
   align-items: flex-end;
   z-index: 2;
@@ -939,18 +974,19 @@ header nav a {
 /* Nav overlay menu */
 #nav-menu {
   position: fixed;
-  top: var(--nav-height);
+  top: 0;
   left: 0;
   width: 100vw;
-  height: calc(100vh - var(--nav-height));
-  background: hsla(0, 0%, 100%, 0.97);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--page);
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0.5rem 0 1.5rem;
+  padding: calc(var(--nav-height) + 0.5rem) 0 1.5rem;
   z-index: 500;
   transform: translateY(-100%);
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -963,8 +999,8 @@ header nav a {
 #nav-menu a {
   display: block;
   text-align: center;
-  padding: 0.55em 1.5em;
-  font-size: 1.1rem;
+  padding: 0.7em 1.5em;
+  font-size: 1.35rem;
   line-height: 1.25;
   font-weight: 700;
   color: #181818;
@@ -977,7 +1013,7 @@ header nav a {
 }
 #nav-menu a:hover {
   color: var(--primary);
-  background: rgba(160, 82, 45, 0.05);
+  background: rgba(var(--primary-rgb), 0.05);
 }
 /* Child items (e.g. Music, Reading under Habits) sit on one row, indented under their parent */
 #nav-menu .nav-menu-group {
@@ -988,8 +1024,8 @@ header nav a {
 }
 #nav-menu .nav-menu-group a {
   flex: 0 1 auto;
-  padding: 0.4em 1em;
-  font-size: 0.95rem;
+  padding: 0.75em 1.25em;
+  font-size: 1.1rem;
   font-weight: 600;
   border-top: 0;
   border-bottom: 0;
@@ -1013,10 +1049,13 @@ main {
   border-top: 0.5px solid #ccc;
 }
 footer {
-  background: rgba(0, 0, 0, 0.8);
-  color: #fff;
+  background: var(--panel);
+  color: var(--panel-text);
   padding: 3em;
   text-align: center;
+}
+footer a {
+  color: var(--accent);
 }
 footer > * {
   margin: 1.5em;
@@ -1056,10 +1095,10 @@ dd {
   margin-left: 2.25em;
 }
 dd + dt {
-  border-top: 1px solid #f9c412;
+  border-top: 1px solid var(--primary);
 }
 blockquote {
-  border-left: 1px solid #f9c412;
+  border-left: 1px solid var(--primary);
   padding: 0 1.5em;
   margin: 1.5em 0 1.5em 1.5em;
 }
@@ -1238,33 +1277,73 @@ a {
   text-decoration: none;
 }
 
+/* One colour per post category, shared by the category tabs, the timelines and
+   the homepage pills. Anything without one falls back to --primary. All are
+   dark enough for white text. */
+.section--all { --section: var(--primary); }
+.section--blog { --section: #9b2f4f; }
+.section--aside { --section: #6b4c9a; }
+.section--micro { --section: #1f6f8b; }
+.section--weeknotes { --section: #2f6b3a; }
+.section--portfolio { --section: #14283d; }
+.section--reading { --section: #7d5c22; }
+.section--countdown { --section: #4a5b6c; }
+
 /* Category links at the top of the post index pages */
 .post-index-nav {
+  /* One row of tabs. On small screens it runs edge to edge and scrolls. */
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5em;
-  margin-bottom: 1.5em;
+  gap: 0.2em;
+  margin: 0 -1.5em 1.5em;
+  padding: 0 1.5em;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-bottom: 3px solid var(--section, var(--primary));
+}
+
+.post-index-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .post-index-nav a {
-  display: inline-block;
-  padding: 0.4em 0.8em;
-  border-radius: 0.4em;
-  background: rgba(0, 0, 0, 0.05);
+  flex: none;
+  padding: 0.55em 0.8em;
+  border-radius: 0.5em 0.5em 0 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--section, var(--primary)) 10%, transparent);
   font-weight: 600;
-  color: var(--primary);
+  color: var(--section, var(--primary));
   text-decoration: none;
 }
 
 .post-index-nav a:hover,
 .post-index-nav a:focus-visible {
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--section, var(--primary));
+  color: #fff;
   text-decoration: none;
 }
 
 .post-index-nav a[aria-current="page"] {
-  background: var(--primary);
+  background: var(--section, var(--primary));
   color: #fff;
+}
+
+/* The row is clipped, so draw the focus ring inside the tab. */
+.post-index-nav a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+/* Wide enough for every tab: line the row up with the text. */
+@media (min-width: 42em) {
+  .post-index-nav {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+  }
 }
 
 /* Post timeline: a thin line down the left with a date circle per post. */
@@ -1304,9 +1383,9 @@ a {
   justify-content: center;
   width: var(--timeline-circle);
   height: var(--timeline-circle);
-  border: 2px solid var(--primary);
+  border: 2px solid var(--section, var(--primary));
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--section, var(--primary));
   color: #fff;
   font-size: 0.72rem;
   font-weight: 700;
@@ -1318,6 +1397,7 @@ a {
 .post-timeline-body {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere; /* long URLs */
   padding-top: 0.35em;
 }
 
@@ -1372,10 +1452,11 @@ header .header-content h1:has(+ .page-subheading) {
 
 .page-subheading {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-family-heading);
   font-size: 1.4rem;
+  font-size-adjust: var(--heading-size-adjust);
   font-style: italic;
-  font-weight: 700;
+  font-weight: var(--heading-weight);
   line-height: 1.3;
 }
 
@@ -1392,8 +1473,8 @@ article .home-heading {
 .home-intro {
   padding: 1.6em 1.6em 0.4em;
   border-radius: 0.8em;
-  background: #1f1a17;
-  color: #fbf3e4;
+  background: var(--panel);
+  color: var(--panel-text);
 }
 
 .home-intro p {
@@ -1407,13 +1488,13 @@ article .home-heading {
 }
 
 .home-intro strong {
-  color: #f9c412;
+  color: var(--accent);
 }
 
 .home-intro a {
-  color: #fbf3e4;
+  color: var(--panel-text);
   text-decoration: underline;
-  text-decoration-color: #f9c412;
+  text-decoration-color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
@@ -1421,8 +1502,8 @@ article .home-heading {
   display: inline-block;
   padding: 0.5em 1.1em;
   border-radius: 2em;
-  background: #f9c412;
-  color: #1f1a17;
+  background: var(--accent);
+  color: var(--panel);
   font-weight: 700;
   text-decoration: none;
 }
@@ -1644,25 +1725,16 @@ article .home-heading {
   }
 }
 
-/* Compact timeline on the homepage, coloured by category. */
+/* Compact timeline on the homepage. */
 .post-timeline--compact {
   --timeline-circle: 2.6rem;
-  --section: var(--primary);
 }
 
 .post-timeline--compact .post-timeline-item {
   padding-bottom: 1.25em;
 }
 
-.post-timeline-item--blog { --section: #a0522d; }
-.post-timeline-item--aside { --section: #6b4c9a; }
-.post-timeline-item--micro { --section: #1f6f8b; }
-.post-timeline-item--weeknotes { --section: #2f6b3a; }
-.post-timeline-item--portfolio { --section: #1f1a17; }
-
 .post-timeline--compact .post-timeline-date {
-  border-color: var(--section);
-  background: var(--section);
   font-size: 0.65rem;
 }
 
@@ -2826,7 +2898,7 @@ header:has(~ main .micro-post) {
 
 .read-cell {
   border-radius: 0.25em;
-  background: rgba(160, 82, 45, 0.06);
+  background: rgba(var(--primary-rgb), 0.06);
   color: #222;
 }
 
@@ -2834,10 +2906,10 @@ header:has(~ main .micro-post) {
   background: rgba(0, 0, 0, 0.04);
 }
 
-.read-cell--1 { background: rgba(160, 82, 45, 0.25); }
-.read-cell--2 { background: rgba(160, 82, 45, 0.5); }
-.read-cell--3 { background: rgba(160, 82, 45, 0.75); color: #fff; }
-.read-cell--4 { background: rgb(160, 82, 45); color: #fff; }
+.read-cell--1 { background: rgba(var(--primary-rgb), 0.25); }
+.read-cell--2 { background: rgba(var(--primary-rgb), 0.5); }
+.read-cell--3 { background: rgba(var(--primary-rgb), 0.75); color: #fff; }
+.read-cell--4 { background: var(--primary); color: #fff; }
 
 .read-seasons {
   display: grid;

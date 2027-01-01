@@ -1,27 +1,30 @@
 ---
 layout: layouts/base.njk
 templateClass: tmpl-post
+descriptionAsSubheading: true
 ---
 
-{% if description %}
-<p>{{ description }}</p>
-{% endif %}
-
 {%- set postIndexes = [
-  { title: "All posts", url: "/posts/" },
-  { title: "Blog", url: "/blog/" },
-  { title: "Asides", url: "/asides/" },
-  { title: "Micro", url: "/micro/" },
-  { title: "Weeknotes", url: "/weeknotes/" },
-  { title: "Portfolio", url: "/portfolio/" },
-  { title: "Reading", url: "/reading/" },
-  { title: "Countdown", url: "/countdown/" }
+  { title: "All posts", url: "/posts/", section: "all" },
+  { title: "Blog", url: "/blog/", section: "blog" },
+  { title: "Asides", url: "/asides/", section: "aside" },
+  { title: "Micro", url: "/micro/", section: "micro" },
+  { title: "Weeknotes", url: "/weeknotes/", section: "weeknotes" },
+  { title: "Portfolio", url: "/portfolio/", section: "portfolio" }
 ] %}
-<nav class="post-index-nav" aria-label="Post categories">
+<nav class="post-index-nav{% for item in postIndexes %}{% if item.url == page.url %} section--{{ item.section }}{% endif %}{% endfor %}" aria-label="Post categories">
 {%- for item in postIndexes %}
-  <a href="{{ item.url | url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+  <a class="section--{{ item.section }}" href="{{ item.url | url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
 {%- endfor %}
 </nav>
+<script>
+  // Bring the current tab into view where the row is too long for the screen.
+  (function () {
+    var nav = document.querySelector(".post-index-nav");
+    var tab = nav.querySelector("[aria-current]");
+    if (tab) nav.scrollLeft = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+  })();
+</script>
 
 {% set timelinePosts = collections[collectionName] %}
 {% include "timeline.njk" %}
