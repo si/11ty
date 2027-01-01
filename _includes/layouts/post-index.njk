@@ -1,11 +1,8 @@
 ---
 layout: layouts/base.njk
 templateClass: tmpl-post
+descriptionAsSubheading: true
 ---
-
-{% if description %}
-<p>{{ description }}</p>
-{% endif %}
 
 {%- set postIndexes = [
   { title: "All posts", url: "/posts/", section: "all" },

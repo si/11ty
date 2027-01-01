@@ -912,7 +912,7 @@ header nav img.site-logo-mark {
 /* The logo and burger sit back until they are used. */
 header nav a.site-logo,
 #burger-btn {
-  opacity: 0.6;
+  opacity: 0.85;
   pointer-events: auto;
   transition: opacity 0.2s ease;
 }
