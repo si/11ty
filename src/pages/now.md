@@ -10,7 +10,7 @@ eleventyNavigation:
 
 ![](images/IMG_9900.jpeg)
 
-**Engineering Manager** @ [Rightmove](http://rightmove.co.uk) in Milton Keynes (occasionally in London) since December 2023
+**Head of Digital and Data** @ [Warner Hotels](https://www.warnerhotels.co.uk/) since January 2027
 
 ## Making _on the side_…
 
