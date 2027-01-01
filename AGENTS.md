@@ -181,6 +181,16 @@ Configuration files:
 - **`_headers`** - HTTP headers configuration
 - **`_redirects`** - URL redirect rules
 
+### Pull request previews
+
+Cloudflare Pages builds a preview of every pull request. **Whenever you raise or update a PR, give Si the preview link along with the PR link.** The `cloudflare-workers-and-pages` bot posts it as a PR comment a few minutes after the push:
+
+```bash
+gh pr view <number> --json comments --jq '.comments[] | select(.author.login | startswith("cloudflare")) | .body'
+```
+
+Share the **Branch Preview URL**, which always shows the latest push, and link straight to the pages that changed. Check the comment says the deploy was successful for your latest commit first. If it is still building, say so rather than guessing the URL.
+
 ---
 
 ## Content Authoring
