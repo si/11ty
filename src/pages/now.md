@@ -46,8 +46,6 @@ On The Side Slack community and podcast about side projects
 
 </figcaption>
 
-## Watching
-
 * * *
 
 _Motivated by the [Now Page](https://nownownow.com/about) movement_. _Last updated: **1 January 2027**_
